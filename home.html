@@ -1,263 +1,432 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-     <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRT Creator — Frame-Accurate Subtitle Editor in Your Browser</title>
+<meta name="description" content="Create, sync, and export SRT subtitle files directly in your browser. No signup, no uploads — your video and captions never leave your device. Free frame-accurate subtitle editor.">
+<meta name="keywords" content="SRT file creator, online subtitle editor, create SRT files, edit subtitles online, free SRT editor, SRT maker, subtitle generator, subtitle timing editor">
+<meta name="author" content="SRT Creator">
+<link rel="canonical" href="https://www.srtcreator.com/">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="SRT Creator — Frame-Accurate Subtitle Editor">
+<meta property="og:description" content="Create, sync, and export SRT files in your browser. No signup, no uploads, nothing leaves your device.">
+<meta property="og:url" content="https://www.srtcreator.com/">
+<meta property="og:site_name" content="SRT Creator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SRT Creator — Frame-Accurate Subtitle Editor">
+<meta name="twitter:description" content="Create, sync, and export SRT files in your browser. Nothing leaves your device.">
+
+<link rel="icon" type="image/x-icon" href="vector/favicon.ico">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SRT Creator",
+  "url": "https://www.srtcreator.com/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Browser-based SRT subtitle editor for creating, timing, and exporting subtitle files without uploading video or creating an account."
+}
 </script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'AW-412154504');
 </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRT File Creator | Free Online Subtitle Editor</title>
-    <meta name="description" content="SRTCreator.com is your ultimate online subtitle editor! Create, edit, and save SRT files effortlessly for videos. Free, user-friendly, and perfect for enhancing accessibility and engagement.">
-    <meta name="keywords" content="SRT file creator, online subtitle editor, create SRT files, edit subtitles online, free SRT editor, SRT maker, subtitle generator, online SRT maker, subtitle file editor, create subtitles, add subtitles, SRT file generator, subtitle editing tool, free online subtitle maker, convert text to SRT, online subtitle creator, web-based subtitle editor, subtitle timing editor">
-    <meta name="author" content="SRTCreator.com">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/x-icon" href="vector/favicon.ico">
+
+<style>
+  :root{
+    --bg:        #FAFAF8;
+    --surface:   #F1F0EC;
+    --ink:       #1B1C1E;
+    --ink-soft:  #55585E;
+    --line:      #DEDCD5;
+    --accent:    #24506E;
+    --accent-ink:#FFFFFF;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --radius: 3px;
+    --max: 1120px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+  img,svg{ max-width:100%; display:block; }
+  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: saturate(140%) blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height: 60px;
+  }
+  .logo{
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-decoration:none;
+    display:flex; align-items:center; gap:6px;
+  }
+  .logo .bracket{ color: var(--ink-soft); font-weight:400; }
+  nav.links{ display:flex; align-items:center; gap: 4px; }
+  nav.links a{
+    text-decoration:none; font-size: 14px; color: var(--ink-soft);
+    padding: 8px 12px; border-radius: var(--radius);
+  }
+  nav.links a:hover{ color: var(--ink); background: var(--surface); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 14px; font-weight: 600;
+    padding: 9px 16px; border-radius: var(--radius);
+    text-decoration:none; border:1px solid var(--accent);
+    transition: background-color .15s ease;
+  }
+  .btn:hover{ background:#1c3f57; }
+  .btn-ghost{
+    background: transparent; color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover{ background: var(--surface); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 88px 0 72px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items:center;
+  }
+  .eyebrow{
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent);
+    display:flex; align-items:center; gap:8px; margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content:""; width:6px; height:6px; background: var(--accent); border-radius:50%;
+  }
+  h1{
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+  }
+  .hero p.lede{
+    font-size: 17px; color: var(--ink-soft); max-width: 46ch; margin: 0 0 32px;
+  }
+  .hero-cta{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 22px; }
+  .fineprint{
+    font-family: var(--mono); font-size: 12px; color: var(--ink-soft);
+  }
+
+  /* ---------- Mock subtitle track (signature element) ---------- */
+  .track-panel{
+    background: var(--ink);
+    border-radius: var(--radius);
+    border: 1px solid #2a2c2f;
+    overflow: hidden;
+    font-family: var(--mono);
+  }
+  .track-bar{
+    display:flex; align-items:center; gap:8px;
+    padding: 10px 14px; border-bottom: 1px solid #2a2c2f;
+  }
+  .dot{ width:8px; height:8px; border-radius:50%; background:#4a4d51; }
+  .track-bar .file{ color:#9a9da2; font-size:12px; margin-left:4px; }
+  .cue-list{ padding: 6px 0; }
+  .cue{
+    display:grid; grid-template-columns: 28px 168px 1fr;
+    gap: 12px; padding: 10px 14px; align-items:center;
+    border-left: 2px solid transparent;
+  }
+  .cue.active{
+    background: #202226; border-left-color: var(--accent);
+  }
+  .cue .idx{ color:#5c5f64; font-size:12px; }
+  .cue .tc{ color:#7fb3d5; font-size:12px; white-space:nowrap; }
+  .cue.active .tc{ color:#bcdcf0; }
+  .cue .txt{ color:#d7d8da; font-size:13px; font-family: var(--sans); }
+  .cue.active .txt{ color:#fff; }
+  .waveform{
+    display:flex; align-items:flex-end; gap:2px; height:34px;
+    padding: 12px 14px 16px; border-top: 1px solid #2a2c2f;
+  }
+  .waveform span{
+    flex:1; background:#3a3d41; border-radius: 1px;
+  }
+  .waveform span.hot{ background: var(--accent); }
+
+  /* ---------- Sections ---------- */
+  section{ padding: 72px 0; border-bottom: 1px solid var(--line); }
+  .section-head{ max-width: 620px; margin-bottom: 44px; }
+  h2{
+    font-size: clamp(24px, 2.6vw, 30px);
+    letter-spacing: -0.015em; margin: 0 0 10px;
+  }
+  .section-head p{ color: var(--ink-soft); font-size: 15.5px; margin:0; }
+
+  .steps{
+    display:grid; grid-template-columns: repeat(4,1fr); gap: 0;
+    border: 1px solid var(--line); border-radius: var(--radius); overflow:hidden;
+  }
+  .step{
+    padding: 26px 22px; background: var(--bg);
+    border-right: 1px solid var(--line);
+  }
+  .step:last-child{ border-right:none; }
+  .step .num{
+    font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 14px;
+  }
+  .step h3{ font-size: 16px; margin: 0 0 8px; }
+  .step p{ font-size: 13.5px; color: var(--ink-soft); margin:0; }
+
+  .feature-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow:hidden;
+  }
+  .feature{ background: var(--bg); padding: 26px; }
+  .feature h3{
+    font-size: 15px; margin: 0 0 8px; display:flex; align-items:center; gap:8px;
+  }
+  .feature h3 .tag{
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    border:1px solid var(--line); border-radius: var(--radius); padding: 2px 6px;
+  }
+  .feature p{ font-size: 13.5px; color: var(--ink-soft); margin:0; }
+
+  .privacy{
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 32px; display:grid; grid-template-columns: 1fr auto; gap: 24px; align-items:center;
+  }
+  .privacy h3{ margin:0 0 8px; font-size: 18px; }
+  .privacy p{ margin:0; color: var(--ink-soft); font-size: 14.5px; max-width:56ch; }
+  .privacy .badge{
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: var(--radius); padding: 6px 12px;
+    white-space:nowrap;
+  }
+
+  .cta-final{ text-align:center; padding: 84px 0; border-bottom:none; }
+  .cta-final h2{ margin-bottom: 14px; }
+  .cta-final p{ color: var(--ink-soft); margin: 0 0 28px; }
+
+  footer{ padding: 32px 0 40px; }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 12px;
+  }
+  .footer-row p{ font-size: 13px; color: var(--ink-soft); margin:0; }
+  .footer-links{ display:flex; gap: 18px; }
+  .footer-links a{ font-size: 13px; color: var(--ink-soft); text-decoration:none; }
+  .footer-links a:hover{ color: var(--ink); }
+
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .steps{ grid-template-columns: 1fr 1fr; }
+    .step{ border-bottom:1px solid var(--line); }
+    .feature-grid{ grid-template-columns: 1fr; }
+    .privacy{ grid-template-columns: 1fr; text-align:left; }
+  }
+  @media (max-width: 640px){
+    nav.links a:not(.always-show){ display:none; }
+    .steps{ grid-template-columns: 1fr; }
+    .cue{ grid-template-columns: 22px 120px 1fr; }
+    .hero{ padding: 56px 0 48px; }
+  }
+</style>
 </head>
 <body>
-    <header>
-     <div class="logo">SRT Creator</div>
-        <nav>
-            <ul>
-                <li class="hide-mobile"><a href="/home">Home</a></li>
-                <li><a href="/about.html">About</a></li>
-                <li><a href="/contact.html">Contact</a></li>
-                <li><a href="https://creator.srtcreator.com">Go to Creator</a></li>
-                
-            </ul>
-        </nav>
-    </header>
-<main>
-    <section class="hero">
-        <h1>Create and Edit Subtitles Effortlessly</h1>
-        <p>Your go-to tool for generating and editing SRT files.</p>
-        <a href="https://creator.srtcreator.com" class="cta-button">Start Creating Subtitles</a>
-    </section>
 
-    <section class="features">
-        <h2>Why Choose Our Subtitle Creator?</h2>
-        <ul class="feature-list">
-            <li>
-                <span class="icon">✔️</span>
-                <span>User-Friendly Interface</span>
-            </li>
-            <li>
-                <span class="icon">✔️</span>
-                <span>Import & Export SRT files easily</span>
-            </li>
-            <li>
-                <span class="icon">✔️</span>
-                <span>No Signup or Login Required</span>
-            </li>
-            <li>
-                <span class="icon">✔️</span>
-                <span>Auto-save projects locally for seamless editing after browser closure</span>
-            </li>
-        </ul>
-    </section>
-</main>
-    <footer>
-        <div class="footer-content">
-            <p>© 2025 SRT Creator. All rights reserved.</p>
-            <nav>
-                <ul>
-                    <li><a href="/privacy.html">Privacy Policy</a></li>
-                    
-                </ul>
-            </nav>
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links">
+      <a href="/home">Home</a>
+      <a href="#features">Features</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Browser-based · No install</div>
+        <h1>Frame-accurate subtitles, edited entirely in your browser.</h1>
+        <p class="lede">Import a script, sync every cue to the frame, and export a clean .srt file. No account, no upload to a server, no watching a progress bar.</p>
+        <div class="hero-cta">
+          <a href="https://creator.srtcreator.com" class="btn">Open the editor →</a>
+          <a href="#features" class="btn btn-ghost">See how it works</a>
         </div>
-    </footer>
-    <script>
-        document.querySelector('.logo').addEventListener('click', function() {
-            window.location.href = '/home';
-        });
-    </script>
+        <div class="fineprint">$ no signup — no file leaves your device</div>
+      </div>
+
+      <div class="track-panel" aria-hidden="true">
+        <div class="track-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="file">episode_04_final.srt</span>
+        </div>
+        <div class="cue-list">
+          <div class="cue">
+            <span class="idx">12</span>
+            <span class="tc">00:02:14,200</span>
+            <span class="txt">You're not seeing the whole picture.</span>
+          </div>
+          <div class="cue active">
+            <span class="idx">13</span>
+            <span class="tc">00:02:16,800</span>
+            <span class="txt">Neither are you — that's the point.</span>
+          </div>
+          <div class="cue">
+            <span class="idx">14</span>
+            <span class="tc">00:02:19,050</span>
+            <span class="txt">Then show me.</span>
+          </div>
+        </div>
+        <div class="waveform">
+          <span style="height:30%"></span><span style="height:55%"></span><span style="height:20%"></span>
+          <span style="height:70%" class="hot"></span><span style="height:90%" class="hot"></span>
+          <span style="height:60%" class="hot"></span><span style="height:35%"></span><span style="height:50%"></span>
+          <span style="height:25%"></span><span style="height:65%"></span><span style="height:40%"></span>
+          <span style="height:55%"></span><span style="height:20%"></span><span style="height:45%"></span>
+          <span style="height:30%"></span><span style="height:15%"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Four steps from raw text to a finished track</h2>
+        <p>The editor follows the same workflow you'd already use — nothing to learn, nothing to configure first.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Import</h3>
+          <p>Load an existing .srt, or start a track from a blank cue list.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>Time each cue</h3>
+          <p>Set in and out points against the waveform, down to the millisecond.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>Edit the text</h3>
+          <p>Adjust wording and line breaks inline, with live character limits.</p>
+        </div>
+        <div class="step">
+          <div class="num">04</div>
+          <h3>Export</h3>
+          <p>Download a standards-compliant .srt file, ready for any player.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Built for people who edit subtitles often</h2>
+        <p>Not a demo, not a gimmick — the details that matter when you're doing this every week.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>Millisecond timing <span class="tag">precise</span></h3>
+          <p>Nudge cue timing with keyboard shortcuts instead of dragging a slider by eye.</p>
+        </div>
+        <div class="feature">
+          <h3>Auto-save <span class="tag">local</span></h3>
+          <p>Your project saves to local browser storage as you work. Close the tab, come back later.</p>
+        </div>
+        <div class="feature">
+          <h3>Standard .srt output <span class="tag">compatible</span></h3>
+          <p>Exports plain SRT files that open correctly in every editor and player.</p>
+        </div>
+        <div class="feature">
+          <h3>No account <span class="tag">zero setup</span></h3>
+          <p>Open the link and start editing. Nothing to register, nothing to verify.</p>
+        </div>
+        <div class="feature">
+          <h3>Keyboard-first <span class="tag">fast</span></h3>
+          <p>Move between cues, split lines, and re-time segments without touching the mouse.</p>
+        </div>
+        <div class="feature">
+          <h3>Character limits <span class="tag">readable</span></h3>
+          <p>Live line-length warnings so captions stay readable at normal reading speed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="privacy">
+        <div>
+          <h3>Your video and captions stay on your device</h3>
+          <p>Files are processed locally in your browser. Nothing is uploaded to a server, so there's nothing of yours sitting on ours.</p>
+        </div>
+        <a href="/privacy.html" class="badge">Read the privacy policy →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="wrap">
+      <h2>Open the editor and start timing your first cue.</h2>
+      <p>Free to use. No signup required.</p>
+      <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
-<style>
-* {
-    box-sizing: border-box;
-}
-
-html{
-    overflow-x: hidden;
-}
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f0f8ff; /* Light background */
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-header {
-    background-color: #003366; /* Dark blue */
-    color: white;
-    padding: 10px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    flex-wrap: wrap;
-    max-width: 100%;
-}
-
-.logo {
-    font-size: 22px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-nav ul {
-    list-style: none;
-    display: flex; 
-    justify-content: center;
-}
-
-nav ul li {
-    margin: 0 12px;
-    
-}
-
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    padding: 10px 15px;
-    border-radius: 5px;
-    transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for hover effects */
-}
-
-nav ul li a:hover {
-    background-color: #ffffff; /* Change background on hover */
-    color: #003366; /* Change text color on hover */
-}
-
-.hero {
-    background: linear-gradient(to bottom, #0066cc, #003366); /* Blue gradient */
-    color: white;
-    text-align: center;
-    padding: 50px 20px;
-    max-width: 100%;
-}
-
-.cta-button {
-    background-color: #ffcc00; /* Yellow button */
-    color: #003366; /* Dark blue text */
-    padding: 10px 20px;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-    transition: transform 0.3s ease; /* Smooth scaling effect */
-}
-
-.cta-button:hover {
-    transform: scale(1.05); /* Scale up on hover */
-}
-
-.features {
-    padding: 20px;
-    text-align: center;
-    max-width: 100%;
-}
-
-.features h2 {
-    color: #003366; /* Dark blue */
-}
-
-.feature-list {
-    list-style: none;
-    padding: 0;
-}
-
-.feature-list li {
-    margin: 10px 0;
-    font-size: 18px;
-}
-
-.icon {
-    margin-right: 10px;
-}
-
-footer {
-    background-color: #003366; /* Dark blue */
-    color: white;
-    text-align: center;
-    padding: 20px 0;
-    position: relative; /* Ensure footer is positioned correctly */
-    bottom: 0;
-    width: 100%;
-    flex-wrap: wrap;
-    overflow: hidden;
-    
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 100%; /* Limit the width of the footer content */
-    margin: 0 auto; /* Center the footer content */
-    padding: 0 10px; /* Add padding to the sides */
-    flex-wrap: wrap;
-    width: 100%;
-    flex-direction: column;
-}
-
-footer nav ul {
-    list-style: none;
-    display: flex;
-    align-items: center;
-}
-
-footer nav ul li {
-    margin: 0 15px;
-}
-
-footer nav ul li a {
-    color: white;
-    text-decoration: none;
-    transition: color 0.3s ease; /* Smooth transition for hover effects */
-}
-
-footer nav ul li a:hover {
-    color: #003366; /* Change text color on hover */
-}
-
-main{
-    flex: 1;
-}
-
-@media (max-width: 768px) {
-    /* .hide-mobile {
-        display: none;
-    } */
-
-     nav ul {
-        font-size: 14;
-        display: flex;
-        justify-content: flex-start;
-        padding:0 10px;
-        margin-left: 0;
-    }
-
-    .logo {
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    width: 100%;
-    display: none;
-
-   
-   
-}
-}
-</style>

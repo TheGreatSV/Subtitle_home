@@ -1,163 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — SRT Creator</title>
+<meta name="description" content="Get in touch with the SRT Creator team for support, feedback, or questions about the subtitle editor.">
+<link rel="canonical" href="https://www.srtcreator.com/contact.html">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — SRT Creator">
+<meta property="og:description" content="Get in touch with the SRT Creator team.">
+<meta property="og:url" content="https://www.srtcreator.com/contact.html">
+<meta property="og:site_name" content="SRT Creator">
+
+<link rel="icon" type="image/x-icon" href="vector/favicon.ico">
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'AW-412154504');
 </script>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - SRT Creator</title>
-    <link rel="icon" type="image/x-icon" href="vector/favicon.ico">
+<style>
+  :root{
+    --bg:        #FAFAF8;
+    --surface:   #F1F0EC;
+    --ink:       #1B1C1E;
+    --ink-soft:  #55585E;
+    --line:      #DEDCD5;
+    --accent:    #24506E;
+    --accent-ink:#FFFFFF;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --radius: 3px;
+    --max: 1120px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height:1.5;
+    -webkit-font-smoothing: antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  a{ color: inherit; }
+  .wrap{ max-width: var(--max); margin:0 auto; padding: 0 24px; }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+
+  header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: saturate(140%) blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo{
+    font-family: var(--mono); font-size:15px; font-weight:600; letter-spacing:-0.02em;
+    text-decoration:none; display:flex; align-items:center; gap:6px;
+  }
+  .logo .bracket{ color: var(--ink-soft); font-weight:400; }
+  nav.links{ display:flex; align-items:center; gap:4px; }
+  nav.links a{
+    text-decoration:none; font-size:14px; color: var(--ink-soft);
+    padding: 8px 12px; border-radius: var(--radius);
+  }
+  nav.links a:hover{ color: var(--ink); background: var(--surface); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--accent); color: var(--accent-ink);
+    font-size:14px; font-weight:600; padding: 9px 16px; border-radius: var(--radius);
+    text-decoration:none; border:1px solid var(--accent);
+    transition: background-color .15s ease;
+  }
+  .btn:hover{ background:#1c3f57; }
+
+  main{ flex:1; }
+
+  .page-head{ padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  .eyebrow{
+    font-family: var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:16px;
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; background: var(--accent); border-radius:50%; }
+  h1{ font-size: clamp(28px, 3.6vw, 40px); letter-spacing:-0.02em; margin:0 0 14px; }
+  .page-head p.lede{ font-size:16px; color: var(--ink-soft); max-width:56ch; margin:0; }
+
+  .content{ padding: 56px 0 80px; }
+  .contact-panel{
+    max-width: 520px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow:hidden; font-family: var(--mono);
+  }
+  .panel-bar{
+    display:flex; align-items:center; gap:8px; padding:10px 14px;
+    border-bottom: 1px solid var(--line); background: var(--bg);
+  }
+  .panel-bar .dot{ width:8px; height:8px; border-radius:50%; background:#c9c7bd; }
+  .panel-bar .file{ color: var(--ink-soft); font-size:12px; margin-left:4px; }
+  .panel-body{ padding: 28px; }
+  .panel-body .row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 14px 0; border-top: 1px solid var(--line);
+  }
+  .panel-body .row:first-child{ border-top:none; padding-top:0; }
+  .panel-body .row .k{ font-size:12px; color: var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; }
+  .panel-body .row .v{ font-size:14px; color: var(--ink); }
+  .panel-body .row a.v{ text-decoration:none; color: var(--accent); }
+  .panel-body .row a.v:hover{ text-decoration:underline; }
+  .note{ font-family: var(--sans); font-size: 13.5px; color: var(--ink-soft); margin-top:24px; max-width:56ch; }
+
+  footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-row p{ font-size:13px; color: var(--ink-soft); margin:0; }
+  .footer-links{ display:flex; gap:18px; }
+  .footer-links a{ font-size:13px; color: var(--ink-soft); text-decoration:none; }
+  .footer-links a:hover{ color: var(--ink); }
+
+  @media (max-width: 640px){
+    nav.links a:not(.always-show){ display:none; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <div class="logo">SRT Creator</div>
-        <nav>
-            <ul>
-                <li><a href="/home">Home</a></li>
-                <li><a href="/about.html">About</a></li>
-                <li><a href="/contact.html">Contact</a></li>
-                <li><a href="https://creator.srtcreator.com">Go to Creator</a></li>
-            </ul>
-        </nav>
-    </header>
+
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links">
+      <a href="/home">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-    <section class="contact">
-        <h1>Contact Us</h1>
-        <p>If you have any questions or need assistance, feel free to reach out to us!</p>
-        <p>You can contact us via email at:</p>
-        <p class="email">contact@srtcreator.com</p>
-    </section>
-</main>
-    <footer>
-        <div class="footer-content">
-            <p>© 2025 SRT Creator. All rights reserved.</p>
-            <nav>
-                <ul>
-                    <li><a href="/privacy.html">Privacy Policy</a></li>
-                    
-                </ul>
-            </nav>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h1>Questions, feedback, or something broken?</h1>
+      <p class="lede">Reach out directly — we read every message.</p>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="wrap">
+      <div class="contact-panel">
+        <div class="panel-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="file">contact.txt</span>
         </div>
-    </footer>
+        <div class="panel-body">
+          <div class="row">
+            <span class="k">Email</span>
+            <a class="v" href="mailto:contact@srtcreator.com">contact@srtcreator.com</a>
+          </div>
+          <div class="row">
+            <span class="k">Response time</span>
+            <span class="v">Usually within a day or two</span>
+          </div>
+          <div class="row">
+            <span class="k">Best for</span>
+            <span class="v">Bug reports, feature requests, general questions</span>
+          </div>
+        </div>
+      </div>
+      <p class="note">Since your subtitle files never leave your browser, we won't be able to see your project when you write in — feel free to describe or attach a screenshot of what you're running into.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
-
-<style>
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f0f8ff; /* Light background */
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-main{
-    flex: 1;
-}
-
-header {
-    background-color: #003366; /* Dark blue */
-    color: white;
-    padding: 10px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-}
-
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-}
-
-nav ul {
-    list-style: none;
-    display: flex;
-}
-
-nav ul li {
-    margin: 0 15px;
-}
-
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    padding: 10px 15px;
-    border-radius: 5px;
-    transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for hover effects */
-}
-
-nav ul li a:hover {
-    background-color: #ffffff; /* Change background on hover */
-    color: #003366; /* Change text color on hover */
-}
-
-.contact {
-    padding: 50px 20px;
-    text-align: center;
-}
-
-.contact h1 {
-    color: #003366; /* Dark blue */
-}
-
-.contact p {
-    font-size: 18px;
-    margin: 10px 0;
-}
-
-.email {
-    font-size: 20px;
-    font-weight: bold;
-    color: #003366; /* Dark blue */
-}
-
-footer {
-    background-color: #003366; /* Dark blue */
-    color: white;
-    text-align: center;
-    padding: 20px 0;
-    position: relative; /* Ensure footer is positioned correctly */
-    bottom: 0;
-    width: 100%;
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1200px; /* Limit the width of the footer content */
-    margin: 0 auto; /* Center the footer content */
-    padding: 0 20px; /* Add padding to the sides */
-}
-
-footer nav ul {
-    list-style: none;
-    display: flex;
-}
-
-footer nav ul li {
-    margin: 0 15px;
-}
-
-footer nav ul li a {
-    color: white;
-    text-decoration: none;
-    transition: color 0.3s ease; /* Smooth transition for hover effects */
-}
-
-footer nav ul li a:hover {
-    color: #ffcc00; /* Change text color on hover */
-}
-</style>
