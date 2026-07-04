@@ -1,0 +1,31 @@
+# SRT Creator - Documentation and Technical Overview
+
+SRT Creator is a professional-grade web-based subtitle editor.
+
+## Project Structure
+- Landing Page: Static marketing site focusing on tool value.
+- Editor Tool (creator.srtcreator.com): React-based application.
+
+## Key Features
+- Online SRT File Creation & Editing.
+- Browser-based local auto-save for project persistence.
+- Whisper-based AI transcription integration.
+- Error detection (Overlap, Sequence validation, Duration warnings).
+- Import/Export functionality.
+
+## Core Logic Reference
+- Error Detection: 
+  - Validates Start Time vs End Time.
+  - Checks for overlap between sequential cues.
+  - Monitors cue duration (minimum 500ms).
+- Subtitle State Management: 
+  - React state with `localStorage` persistence.
+
+## Development Guidelines
+- Performance: Use Web Workers for large file parsing.
+- UI: Use "Data-First" aesthetic; prioritize legibility and desktop-grade keyboard shortcuts.
+- Mobile: Maintain 44x44px min touch-target size for timeline controls.
+
+## Relevant Links
+- Tool Interface: https://creator.srtcreator.com/
+- Documentation/API: [Link to your internal docs if they exist]

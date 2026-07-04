@@ -1,0 +1,14 @@
+# Allow all crawlers
+User-agent: *
+
+# Crawl the main site
+Allow: /
+
+# Exclude dynamic app routes if they don't need SEO
+Disallow: /api/
+Disallow: /creator/
+Disallow: /temp/
+
+# Point to your LLM documentation
+Sitemap: https://www.srtcreator.com/sitemap.xml
+LLM-Doc: https://www.srtcreator.com/llms.txt
