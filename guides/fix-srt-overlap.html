@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Professional's Guide to Fixing SRT Overlap Errors — SRT Creator</title>
+<meta name="description" content="Fix SRT overlap errors and timing issues in seconds. Learn how SRT Creator's validation engine ensures frame-perfect subtitles.">
+<link rel="canonical" href="https://www.srtcreator.com/guides/fix-srt-overlap.html">
+<link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+
+<style>
+  :root{
+    --bg: #FAFAF8; --surface: #F1F0EC; --ink: #1B1C1E; --ink-soft: #55585E;
+    --line: #DEDCD5; --accent: #24506E; --accent-ink: #FFFFFF;
+    --mono: ui-monospace, "SF Mono", monospace; --sans: -apple-system, sans-serif;
+    --radius: 3px; --max: 1120px;
+  }
+  *{ box-sizing: border-box; }
+  body{ margin:0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height:1.5; }
+  .wrap{ max-width: var(--max); margin:0 auto; padding: 0 24px; }
+  header{ position: sticky; top:0; background: rgba(250,250,248,0.92); border-bottom: 1px solid var(--line); padding: 15px 0; }
+  .logo{ font-family: var(--mono); font-size:15px; font-weight:600; text-decoration:none; color: var(--ink); }
+  .prose{ padding: 56px 0 80px; max-width: 700px; margin: 0 auto; }
+  .prose h1{ font-size: 40px; margin-bottom: 20px; }
+  .prose h2{ margin: 40px 0 16px; font-size: 24px; }
+  .prose h3{ margin: 30px 0 12px; font-size: 18px; color: var(--accent); }
+  .prose p{ margin-bottom: 20px; color: var(--ink); font-size: 16px; }
+  .prose code{ font-family: var(--mono); background: var(--surface); padding: 2px 4px; border-radius: var(--radius); }
+  .btn{ display:inline-block; background: var(--accent); color: var(--accent-ink); padding: 12px 20px; border-radius: var(--radius); text-decoration: none; font-weight: 600; }
+  footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><a href="/home" class="logo">[SRT Creator]</a></div>
+</header>
+
+<main class="wrap prose">
+    <h1>The Professional's Guide to Fixing SRT Overlap Errors</h1>
+    <p>Subtitle timing is a craft. When you’re localizing a feature-length film or syncing a complex tutorial, even a 50-millisecond timing conflict can cause your subtitles to flicker, skip, or disappear entirely. Here is how SRT Creator identifies and helps you resolve these critical timing issues.</p>
+
+    <h2>Why SRT Overlaps Happen</h2>
+    <p>Overlap errors occur when the <code>end time</code> of <code>Cue A</code> is greater than the <code>start time</code> of <code>Cue B</code>[cite: 3]. While humans can easily read two lines of text appearing simultaneously, standard video players—such as VLC, Premiere Pro, or YouTube’s engine—treat this as a logic conflict. When the player cannot determine priority, it often drops both cues, leading to a broken viewing experience.</p>
+    
+    <p>Common causes include:</p>
+    <ul>
+        <li><strong>Manual Entry Errors:</strong> Typing timestamps by hand often leads to accidental overlap.</li>
+        <li><strong>Copy-Paste Drift:</strong> Duplicating a cue and forgetting to adjust both the start and end times.</li>
+        <li><strong>Transcription Lag:</strong> Using generic AI transcription tools that aren't optimized for frame-accurate breaks.</li>
+    </ul>
+
+    <h2>Technical Detection: Our Validation Standard</h2>
+    <p>Before fixing an error, you must be able to categorize it. SRT Creator’s internal validation engine is designed to flag three professional-grade timing issues to ensure your files remain standards-compliant[cite: 3]:</p>
+    
+    <h3>1. Incorrect Sequence (Internal Errors)</h3>
+    <p>Our validator checks every cue individually to ensure the <code>start time</code> is not set after the <code>end time</code>. A subtitle with an inverted sequence is technically "broken" and will not render on any playback platform.</p>
+
+    <h3>2. Hard Overlaps</h3>
+    <p>This is the most common cause of subtitle flickering. When the <code>currentEnd</code> time of a subtitle is greater than the <code>nextStart</code> time of the following cue, the editor flags a logic conflict. Our validator identifies both cues involved in the overlap, allowing you to see the exact point where the timing breaks.</p>
+
+    <h3>3. Duration Warnings</h3>
+    <p>Professional subtitles are about readability, not just text. Standard industry practice dictates that a cue staying on screen for less than 500ms is unreadable for the average viewer. SRT Creator flags these "Duration Warnings" automatically, ensuring your content meets professional accessibility standards.</p>
+
+    <h2>The "Gap-Fill" Workflow</h2>
+    <p>Instead of deleting cues, adopt this professional editing sequence:</p>
+    <ol>
+        <li><strong>Scan & Visualize:</strong> Trigger the <code>checkSubtitleErrors</code> function to instantly highlight all conflicted cues in your project.</li>
+        <li><strong>Adjust the Anchor:</strong> When fixing an overlap, <strong>always shift the end time of the preceding cue</strong> rather than shifting the start time of the subsequent cue. This prevents the "clipping" of dialogue that often confuses viewers.</li>
+        <li><strong>Check for "Ghost" Cues:</strong> If a scan reveals a large, illogical overlap, look for an empty or redundant cue hidden between your dialogue lines.</li>
+        <li><strong>Verify Flow:</strong> Ensure there is at least a 100ms gap between cues if possible; this "breathing room" allows the eye to reset between lines.</li>
+    </ol>
+
+    <h2>Why Automation Beats Manual Editing</h2>
+    <p>Manually checking a 40-minute SRT file for overlaps is not just tedious—it is prone to human error. By automating this process, you ensure every export is standards-compliant[cite: 3]. Because your files never leave your browser, you can perform these scans on sensitive or confidential project files with complete peace of mind[cite: 4].</p>
+
+    <div style="margin-top: 40px; background: var(--surface); padding: 32px; border-radius: var(--radius);">
+      <h3>Stop fixing sync issues by eye.</h3>
+      <p>Use the SRT Creator professional validation suite to ensure your next project is frame-perfect.</p>
+      <a href="https://creator.srtcreator.com" class="btn">Open the Editor →</a>
+    </div>
+</main>
+
+<footer>
+    <div class="wrap">© 2026 SRT Creator. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
