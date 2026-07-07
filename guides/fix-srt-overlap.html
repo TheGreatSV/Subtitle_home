@@ -3,86 +3,314 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Professional's Guide to Fixing SRT Overlap Errors — SRT Creator</title>
-<meta name="description" content="Fix SRT overlap errors and timing issues in seconds. Learn how SRT Creator's validation engine ensures frame-perfect subtitles.">
-<link rel="canonical" href="https://www.srtcreator.com/guides/fix-srt-overlap.html">
+<title>How to Fix SRT Overlap and Timing Errors — SRT Creator</title>
+<meta name="description" content="A practical guide to fixing SRT overlap and sequence errors: why they happen, how to tell them apart, and the editing workflow that fixes them without breaking dialogue flow.">
+<link rel="canonical" href="https://www.srtcreator.com/blog/fix-srt-overlap-errors.html">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Fix SRT Overlap and Timing Errors">
+<meta property="og:description" content="Why subtitle overlap errors happen, how to tell them apart, and the editing workflow that fixes them without breaking dialogue flow.">
+<meta property="og:url" content="https://www.srtcreator.com/blog/fix-srt-overlap-errors.html">
+<meta property="og:site_name" content="SRT Creator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to Fix SRT Overlap and Timing Errors">
+<meta name="twitter:description" content="Why subtitle overlap errors happen and the editing workflow that fixes them without breaking dialogue flow.">
+
 <link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Fix SRT Overlap and Timing Errors",
+  "description": "Why subtitle overlap errors happen, how to categorize them, and the editing workflow that fixes them without breaking dialogue flow.",
+  "author": { "@type": "Organization", "name": "SRT Creator" },
+  "publisher": { "@type": "Organization", "name": "SRT Creator" },
+  "mainEntityOfPage": "https://www.srtcreator.com/blog/fix-srt-overlap-errors.html",
+  "datePublished": "2026-07-07",
+  "dateModified": "2026-07-07"
+}
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-412154504');
+</script>
 
 <style>
   :root{
-    --bg: #FAFAF8; --surface: #F1F0EC; --ink: #1B1C1E; --ink-soft: #55585E;
-    --line: #DEDCD5; --accent: #24506E; --accent-ink: #FFFFFF;
-    --mono: ui-monospace, "SF Mono", monospace; --sans: -apple-system, sans-serif;
-    --radius: 3px; --max: 1120px;
+    --bg:        #FAFAF8;
+    --surface:   #F1F0EC;
+    --ink:       #1B1C1E;
+    --ink-soft:  #55585E;
+    --line:      #DEDCD5;
+    --accent:    #24506E;
+    --accent-ink:#FFFFFF;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --radius: 3px;
+    --max: 1120px;
   }
   *{ box-sizing: border-box; }
-  body{ margin:0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height:1.5; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height:1.6;
+    -webkit-font-smoothing: antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  a{ color: var(--accent); }
   .wrap{ max-width: var(--max); margin:0 auto; padding: 0 24px; }
-  header{ position: sticky; top:0; background: rgba(250,250,248,0.92); border-bottom: 1px solid var(--line); padding: 15px 0; }
-  .logo{ font-family: var(--mono); font-size:15px; font-weight:600; text-decoration:none; color: var(--ink); }
-  .prose{ padding: 56px 0 80px; max-width: 700px; margin: 0 auto; }
-  .prose h1{ font-size: 40px; margin-bottom: 20px; }
-  .prose h2{ margin: 40px 0 16px; font-size: 24px; }
-  .prose h3{ margin: 30px 0 12px; font-size: 18px; color: var(--accent); }
-  .prose p{ margin-bottom: 20px; color: var(--ink); font-size: 16px; }
-  .prose code{ font-family: var(--mono); background: var(--surface); padding: 2px 4px; border-radius: var(--radius); }
-  .btn{ display:inline-block; background: var(--accent); color: var(--accent-ink); padding: 12px 20px; border-radius: var(--radius); text-decoration: none; font-weight: 600; }
-  footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-soft); }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+
+  header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: saturate(140%) blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo{
+    font-family: var(--mono); font-size:15px; font-weight:600; letter-spacing:-0.02em;
+    text-decoration:none; color: var(--ink); display:flex; align-items:center; gap:6px;
+  }
+  .logo .bracket{ color: var(--ink-soft); font-weight:400; }
+  nav.links{ display:flex; align-items:center; gap:4px; }
+  nav.links a{
+    text-decoration:none; font-size:14px; color: var(--ink-soft);
+    padding: 8px 12px; border-radius: var(--radius);
+  }
+  nav.links a:hover{ color: var(--ink); background: var(--surface); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--accent); color: var(--accent-ink) !important;
+    font-size:14px; font-weight:600; padding: 9px 16px; border-radius: var(--radius);
+    text-decoration:none; border:1px solid var(--accent);
+    transition: background-color .15s ease;
+  }
+  .btn:hover{ background:#1c3f57; color: var(--accent-ink); }
+
+  main{ flex:1; }
+
+  .article-head{ padding: 56px 0 36px; border-bottom: 1px solid var(--line); }
+  .breadcrumb{ font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-bottom: 18px; }
+  .breadcrumb a{ color: var(--ink-soft); text-decoration:none; }
+  .breadcrumb a:hover{ color: var(--accent); }
+  .eyebrow{
+    font-family: var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:16px;
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; background: var(--accent); border-radius:50%; }
+  h1{ font-size: clamp(28px, 4vw, 42px); letter-spacing:-0.02em; margin:0 0 16px; max-width: 22ch; }
+  .article-meta{ display:flex; gap: 16px; flex-wrap:wrap; font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); }
+  .article-lede{ font-size: 17px; color: var(--ink-soft); max-width: 62ch; margin: 18px 0 0; }
+
+  .article-body{ padding: 44px 0 20px; }
+  .article-grid{ display:grid; grid-template-columns: 200px 1fr; gap: 48px; align-items:start; }
+
+  .toc{ position: sticky; top: 84px; border-left: 1px solid var(--line); padding-left: 16px; }
+  .toc .label{
+    font-family: var(--mono); font-size:11px; color: var(--ink-soft);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;
+  }
+  .toc ul{ list-style:none; margin:0; padding:0; }
+  .toc li{ margin-bottom: 10px; }
+  .toc a{ color: var(--ink-soft); text-decoration:none; font-size: 13px; }
+  .toc a:hover{ color: var(--accent); }
+
+  .prose{ max-width: 72ch; }
+  .prose h2{ font-size: clamp(20px, 2.2vw, 25px); letter-spacing:-0.015em; margin: 40px 0 14px; scroll-margin-top: 84px; }
+  .prose h2:first-child{ margin-top: 0; }
+  .prose h3{ font-size: 17px; margin: 26px 0 10px; color: var(--accent); }
+  .prose p{ font-size: 15.5px; color: var(--ink); margin: 0 0 16px; }
+  .prose ul, .prose ol{ margin: 0 0 16px; padding-left: 22px; }
+  .prose li{ font-size: 15.5px; margin-bottom: 8px; }
+  .prose strong{ color: var(--ink); }
+  .prose code{
+    font-family: var(--mono); font-size: 13.5px; background: var(--surface);
+    padding: 2px 5px; border-radius: var(--radius); color: var(--ink);
+  }
+
+  .callout{
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; margin: 24px 0;
+  }
+  .callout .k{
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    text-transform: uppercase; letter-spacing:.06em; margin-bottom: 8px;
+  }
+  .callout p{ margin:0; font-size:14.5px; color: var(--ink-soft); }
+  .callout p + p{ margin-top: 8px; }
+
+  .code-block{
+    background: var(--ink); color: #d7d8da; border-radius: var(--radius);
+    padding: 16px 18px; font-family: var(--mono); font-size: 13px; line-height:1.7;
+    overflow-x: auto; margin: 20px 0;
+  }
+  .code-block .tc{ color: #7fb3d5; }
+  .code-block .bad{ color: #ff8b88; }
+  .code-block .ok{ color: #8fd19e; }
+
+  .inline-cta{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; margin: 32px 0;
+  }
+  .inline-cta p{ margin:0; font-size:14.5px; color: var(--ink-soft); max-width:44ch; }
+  .inline-cta strong{ color: var(--ink); }
+
+  .cta-final{ text-align:center; padding: 72px 0 84px; border-top: 1px solid var(--line); }
+  .cta-final h2{ font-size: clamp(22px,2.6vw,28px); margin: 0 0 12px; letter-spacing:-0.015em; }
+  .cta-final p{ color: var(--ink-soft); margin: 0 0 26px; }
+
+  footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-row p{ font-size:13px; color: var(--ink-soft); margin:0; }
+  .footer-links{ display:flex; gap:18px; }
+  .footer-links a{ font-size:13px; color: var(--ink-soft); text-decoration:none; }
+  .footer-links a:hover{ color: var(--ink); }
+
+  @media (max-width: 860px){
+    .article-grid{ grid-template-columns: 1fr; }
+    .toc{ position:static; border-left:none; border-bottom:1px solid var(--line); padding-left:0; padding-bottom:20px; margin-bottom: 8px; }
+    .toc ul{ display:flex; flex-wrap:wrap; gap: 6px 16px; }
+    nav.links a:not(.always-show){ display:none; }
+  }
+  @media (max-width: 480px){
+    .inline-cta{ flex-direction:column; align-items:flex-start; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap"><a href="/home" class="logo">[SRT Creator]</a></div>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links">
+      <a href="/home">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
 </header>
 
-<main class="wrap prose">
-    <h1>The Professional's Guide to Fixing SRT Overlap Errors</h1>
-    <p>Subtitle timing is a craft. When you’re localizing a feature-length film or syncing a complex tutorial, even a 50-millisecond timing conflict can cause your subtitles to flicker, skip, or disappear entirely. Here is how SRT Creator identifies and helps you resolve these critical timing issues.</p>
+<main>
+  <article>
+    <section class="article-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="/home">Home</a> / <a href="/blog">Blog</a> / Fixing Overlap Errors</div>
+        <div class="eyebrow">Guide</div>
+        <h1>How to Fix SRT Overlap and Timing Errors</h1>
+        <p class="article-lede">A 50-millisecond timing conflict is enough to make a subtitle flicker or disappear entirely. Here's why overlaps happen, how to tell the different error types apart, and how to fix them without clipping dialogue.</p>
+        <div class="article-meta">
+          <span>6 min read</span>
+          <span>Updated July 2026</span>
+        </div>
+      </div>
+    </section>
 
-    <h2>Why SRT Overlaps Happen</h2>
-    <p>Overlap errors occur when the <code>end time</code> of <code>Cue A</code> is greater than the <code>start time</code> of <code>Cue B</code>[cite: 3]. While humans can easily read two lines of text appearing simultaneously, standard video players—such as VLC, Premiere Pro, or YouTube’s engine—treat this as a logic conflict. When the player cannot determine priority, it often drops both cues, leading to a broken viewing experience.</p>
-    
-    <p>Common causes include:</p>
-    <ul>
-        <li><strong>Manual Entry Errors:</strong> Typing timestamps by hand often leads to accidental overlap.</li>
-        <li><strong>Copy-Paste Drift:</strong> Duplicating a cue and forgetting to adjust both the start and end times.</li>
-        <li><strong>Transcription Lag:</strong> Using generic AI transcription tools that aren't optimized for frame-accurate breaks.</li>
-    </ul>
+    <section class="article-body">
+      <div class="wrap article-grid">
+        <nav class="toc">
+          <div class="label">On this page</div>
+          <ul>
+            <li><a href="#why">Why overlaps happen</a></li>
+            <li><a href="#types">Three types of timing error</a></li>
+            <li><a href="#workflow">The fix-it workflow</a></li>
+            <li><a href="#automation">Why automation helps</a></li>
+          </ul>
+        </nav>
 
-    <h2>Technical Detection: Our Validation Standard</h2>
-    <p>Before fixing an error, you must be able to categorize it. SRT Creator’s internal validation engine is designed to flag three professional-grade timing issues to ensure your files remain standards-compliant[cite: 3]:</p>
-    
-    <h3>1. Incorrect Sequence (Internal Errors)</h3>
-    <p>Our validator checks every cue individually to ensure the <code>start time</code> is not set after the <code>end time</code>. A subtitle with an inverted sequence is technically "broken" and will not render on any playback platform.</p>
+        <div class="prose">
+          <section id="why">
+            <h2>Why SRT overlaps happen</h2>
+            <p>An overlap error occurs when the <code>end time</code> of one cue is later than the <code>start time</code> of the next cue. A person reading two lines of text at once wouldn't think twice about it, but most video players treat this as a conflict they can't resolve — VLC, Premiere Pro, and YouTube's player will often drop one or both cues rather than guess which should take priority.</p>
+            <p>In practice, overlaps almost always come from one of three places:</p>
+            <ul>
+              <li><strong>Manual entry errors</strong> — typing timestamps by hand is an easy way to accidentally let one cue run past the next one's start.</li>
+              <li><strong>Copy-paste drift</strong> — duplicating a cue as a starting point for the next line, then adjusting only one of the two timestamps.</li>
+              <li><strong>Machine transcription output</strong> — auto-generated transcripts are frequently timed loosely and need a manual pass before they're usable as subtitles.</li>
+            </ul>
+          </section>
 
-    <h3>2. Hard Overlaps</h3>
-    <p>This is the most common cause of subtitle flickering. When the <code>currentEnd</code> time of a subtitle is greater than the <code>nextStart</code> time of the following cue, the editor flags a logic conflict. Our validator identifies both cues involved in the overlap, allowing you to see the exact point where the timing breaks.</p>
+          <section id="types">
+            <h2>Three types of timing error, and how to tell them apart</h2>
+            <p>Before fixing anything, it helps to know which of these you're actually looking at — the fix is different for each.</p>
 
-    <h3>3. Duration Warnings</h3>
-    <p>Professional subtitles are about readability, not just text. Standard industry practice dictates that a cue staying on screen for less than 500ms is unreadable for the average viewer. SRT Creator flags these "Duration Warnings" automatically, ensuring your content meets professional accessibility standards.</p>
+            <h3>1. Incorrect sequence</h3>
+            <p>This is when a single cue's own start time is later than its own end time — nothing to do with neighboring cues, just an internal contradiction. It's usually a typo (a digit transposed while typing the timestamp) and it will not render on any player.</p>
+            <div class="code-block">
+<span class="bad">00:00:14,800 --> 00:00:12,300</span>&nbsp;&nbsp;<span style="color:#6b7684">// end time is before start time</span>
+            </div>
 
-    <h2>The "Gap-Fill" Workflow</h2>
-    <p>Instead of deleting cues, adopt this professional editing sequence:</p>
-    <ol>
-        <li><strong>Scan & Visualize:</strong> Trigger the <code>checkSubtitleErrors</code> function to instantly highlight all conflicted cues in your project.</li>
-        <li><strong>Adjust the Anchor:</strong> When fixing an overlap, <strong>always shift the end time of the preceding cue</strong> rather than shifting the start time of the subsequent cue. This prevents the "clipping" of dialogue that often confuses viewers.</li>
-        <li><strong>Check for "Ghost" Cues:</strong> If a scan reveals a large, illogical overlap, look for an empty or redundant cue hidden between your dialogue lines.</li>
-        <li><strong>Verify Flow:</strong> Ensure there is at least a 100ms gap between cues if possible; this "breathing room" allows the eye to reset between lines.</li>
-    </ol>
+            <h3>2. Overlap between cues</h3>
+            <p>This is the most common cause of flickering: cue A's end time lands after cue B's start time.</p>
+            <div class="code-block">
+1<br>
+<span class="bad">00:00:10,000 --> 00:00:13,500</span><br>
+First line of dialogue.<br>
+<br>
+2<br>
+<span class="bad">00:00:13,000 --> 00:00:15,000</span>&nbsp;&nbsp;<span style="color:#6b7684">// starts before cue 1 ends</span><br>
+Second line of dialogue.
+            </div>
 
-    <h2>Why Automation Beats Manual Editing</h2>
-    <p>Manually checking a 40-minute SRT file for overlaps is not just tedious—it is prone to human error. By automating this process, you ensure every export is standards-compliant[cite: 3]. Because your files never leave your browser, you can perform these scans on sensitive or confidential project files with complete peace of mind[cite: 4].</p>
+            <h3>3. Duration warnings</h3>
+            <p>Not a hard error, but a readability problem: a cue that's on screen for well under a second is often gone before a viewer can finish reading it. This shows up most often on short exclamations or interjections that got auto-timed to match a very brief audio clip.</p>
+          </section>
 
-    <div style="margin-top: 40px; background: var(--surface); padding: 32px; border-radius: var(--radius);">
-      <h3>Stop fixing sync issues by eye.</h3>
-      <p>Use the SRT Creator professional validation suite to ensure your next project is frame-perfect.</p>
-      <a href="https://creator.srtcreator.com" class="btn">Open the Editor →</a>
-    </div>
+          <div class="inline-cta">
+            <p><strong>Catch all three automatically.</strong> Scan a full track for overlaps, sequence errors, and short cues in one pass — free, in your browser.</p>
+            <a href="https://creator.srtcreator.com" class="btn">Open the editor →</a>
+          </div>
+
+          <section id="workflow">
+            <h2>The fix-it workflow</h2>
+            <p>Once you know which cues are flagged, resolve them in this order rather than deleting and retyping from scratch:</p>
+            <ol>
+              <li><strong>Scan the whole track first.</strong> Fix issues in a batch rather than one at a time as you notice them — an early fix can sometimes shift what counts as an overlap further down the track.</li>
+              <li><strong>Adjust the earlier cue's end time, not the later cue's start time.</strong> Pulling the first cue's end time back preserves when the second line of dialogue actually starts. Pushing the second cue's start time later instead can make it feel out of sync with the audio.</li>
+              <li><strong>Check for accidental duplicate cues.</strong> A large, clearly-wrong overlap is often a sign that the same line got added twice with slightly different timing, rather than a genuine timing conflict.</li>
+              <li><strong>Leave a small gap between cues where you can.</strong> A brief gap — even just a couple of frames — gives the eye a moment to reset between lines and avoids a "stuck" flicker some players introduce on instantaneous cue changes.</li>
+            </ol>
+          </section>
+
+          <section id="automation">
+            <h2>Why automated checking beats scanning by eye</h2>
+            <p>Manually reading through a 40-minute subtitle track looking for overlapping timestamps is slow and easy to get wrong — the errors that matter most are usually a handful of milliseconds, not something you'll reliably catch by eye. An automated check flags every conflict in the file in one pass, and consistently applies the same rules a video player will apply on playback.</p>
+            <p>Since a browser-based editor can run that check entirely on your device, you can validate a confidential or unreleased project without uploading it anywhere.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-final">
+      <div class="wrap">
+        <h2>Stop hunting for overlaps by eye.</h2>
+        <p>Run a full timing check on your track in seconds, free, with nothing uploaded.</p>
+        <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+      </div>
+    </section>
+  </article>
 </main>
 
 <footer>
-    <div class="wrap">© 2026 SRT Creator. All rights reserved.</div>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
 </footer>
 
 </body>

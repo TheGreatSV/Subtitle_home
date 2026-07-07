@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Create an SRT File From Scratch (Free, No Software Install) — SRT Creator</title>
+<meta name="description" content="A complete, no-fluff guide to creating an SRT subtitle file from scratch: the exact format, timing rules, common mistakes, and a free browser-based way to do it without installing anything.">
+<link rel="canonical" href="https://www.srtcreator.com/blog/how-to-create-srt-file-from-scratch.html">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Create an SRT File From Scratch (Free, No Software Install)">
+<meta property="og:description" content="The exact SRT format, timing rules, common mistakes, and a free browser-based way to build subtitle files without installing anything.">
+<meta property="og:url" content="https://www.srtcreator.com/blog/how-to-create-srt-file-from-scratch.html">
+<meta property="og:site_name" content="SRT Creator">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to Create an SRT File From Scratch">
+<meta name="twitter:description" content="The exact format, timing rules, and a free browser-based way to build SRT files without installing anything.">
+
+<link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Create an SRT File From Scratch (Free, No Software Install)",
+  "description": "A complete guide to the SRT subtitle format, timing rules, common mistakes, and how to build one in your browser for free.",
+  "author": { "@type": "Organization", "name": "SRT Creator" },
+  "publisher": { "@type": "Organization", "name": "SRT Creator" },
+  "mainEntityOfPage": "https://www.srtcreator.com/blog/how-to-create-srt-file-from-scratch.html",
+  "datePublished": "2026-07-07",
+  "dateModified": "2026-07-07"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does SRT stand for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "SRT stands for SubRip Subtitle, named after the SubRip software originally used to rip subtitle streams from DVDs. Despite the name, you don't need SubRip or any DVD to create one today — it's just a plain text format." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I create an SRT file in a plain text editor?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. An SRT file is plain UTF-8 text, so Notepad, TextEdit, or any code editor can create one. The catch is timing each cue by hand against the video, which is where a browser-based editor with a video preview saves the most time." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why won't my SRT file show up in my video player?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The most common causes are: the file isn't saved with a .srt extension, the blank line between cues is missing, the arrow between timestamps isn't exactly '-->', or the file is saved with a byte-order mark that confuses the parser." }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the difference between SRT and VTT?",
+      "acceptedAnswer": { "@type": "Answer", "text": "They're structurally similar. VTT (WebVTT) is the web standard used by HTML5 video and supports more styling, while SRT is the older, simpler format most video players and editing software accept. Most tools can convert between the two." }
+    }
+  ]
+}
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-412154504');
+</script>
+
+<style>
+  :root{
+    --bg:        #FAFAF8;
+    --surface:   #F1F0EC;
+    --ink:       #1B1C1E;
+    --ink-soft:  #55585E;
+    --line:      #DEDCD5;
+    --accent:    #24506E;
+    --accent-ink:#FFFFFF;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --radius: 3px;
+    --max: 1120px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height:1.6;
+    -webkit-font-smoothing: antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  a{ color: var(--accent); }
+  .wrap{ max-width: var(--max); margin:0 auto; padding: 0 24px; }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+
+  header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: saturate(140%) blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo{
+    font-family: var(--mono); font-size:15px; font-weight:600; letter-spacing:-0.02em;
+    text-decoration:none; color: var(--ink); display:flex; align-items:center; gap:6px;
+  }
+  .logo .bracket{ color: var(--ink-soft); font-weight:400; }
+  nav.links{ display:flex; align-items:center; gap:4px; }
+  nav.links a{
+    text-decoration:none; font-size:14px; color: var(--ink-soft);
+    padding: 8px 12px; border-radius: var(--radius);
+  }
+  nav.links a:hover{ color: var(--ink); background: var(--surface); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--accent); color: var(--accent-ink) !important;
+    font-size:14px; font-weight:600; padding: 9px 16px; border-radius: var(--radius);
+    text-decoration:none; border:1px solid var(--accent);
+    transition: background-color .15s ease;
+  }
+  .btn:hover{ background:#1c3f57; color: var(--accent-ink); }
+
+  main{ flex:1; }
+
+  /* Article head */
+  .article-head{ padding: 56px 0 36px; border-bottom: 1px solid var(--line); }
+  .breadcrumb{
+    font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-bottom: 18px;
+  }
+  .breadcrumb a{ color: var(--ink-soft); text-decoration:none; }
+  .breadcrumb a:hover{ color: var(--accent); }
+  .eyebrow{
+    font-family: var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:16px;
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; background: var(--accent); border-radius:50%; }
+  h1{ font-size: clamp(28px, 4vw, 42px); letter-spacing:-0.02em; margin:0 0 16px; max-width: 22ch; }
+  .article-meta{
+    display:flex; gap: 16px; flex-wrap:wrap;
+    font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft);
+  }
+  .article-lede{ font-size: 17px; color: var(--ink-soft); max-width: 62ch; margin: 18px 0 0; }
+
+  /* Article body */
+  .article-body{ padding: 44px 0 20px; }
+  .article-grid{ display:grid; grid-template-columns: 200px 1fr; gap: 48px; align-items:start; }
+
+  .toc{ position: sticky; top: 84px; border-left: 1px solid var(--line); padding-left: 16px; }
+  .toc .label{
+    font-family: var(--mono); font-size:11px; color: var(--ink-soft);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;
+  }
+  .toc ul{ list-style:none; margin:0; padding:0; }
+  .toc li{ margin-bottom: 10px; }
+  .toc a{ color: var(--ink-soft); text-decoration:none; font-size: 13px; }
+  .toc a:hover{ color: var(--accent); }
+
+  .prose{ max-width: 72ch; }
+  .prose h2{
+    font-size: clamp(20px, 2.2vw, 25px); letter-spacing:-0.015em;
+    margin: 40px 0 14px; scroll-margin-top: 84px;
+  }
+  .prose h2:first-child{ margin-top: 0; }
+  .prose h3{ font-size: 17px; margin: 26px 0 10px; }
+  .prose p{ font-size: 15.5px; color: var(--ink); margin: 0 0 16px; }
+  .prose ul, .prose ol{ margin: 0 0 16px; padding-left: 22px; }
+  .prose li{ font-size: 15.5px; margin-bottom: 8px; }
+  .prose strong{ color: var(--ink); }
+
+  .callout{
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; margin: 24px 0;
+  }
+  .callout .k{
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    text-transform: uppercase; letter-spacing:.06em; margin-bottom: 8px;
+  }
+  .callout p{ margin:0; font-size:14.5px; color: var(--ink-soft); }
+  .callout p + p{ margin-top: 8px; }
+
+  .code-block{
+    background: var(--ink); color: #d7d8da; border-radius: var(--radius);
+    padding: 18px 20px; font-family: var(--mono); font-size: 13px; line-height:1.7;
+    overflow-x: auto; margin: 20px 0;
+  }
+  .code-block .tc{ color: #7fb3d5; }
+  .code-block .idx{ color: #5c5f64; }
+
+  .compare-table{ width:100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  .compare-table th, .compare-table td{
+    border: 1px solid var(--line); padding: 10px 12px; text-align:left;
+  }
+  .compare-table th{ background: var(--surface); font-size:12px; text-transform:uppercase; letter-spacing:.04em; color: var(--ink-soft); }
+
+  .inline-cta{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; margin: 32px 0;
+  }
+  .inline-cta p{ margin:0; font-size:14.5px; color: var(--ink-soft); max-width:44ch; }
+  .inline-cta strong{ color: var(--ink); }
+
+  .faq-item{ border-top: 1px solid var(--line); padding: 18px 0; }
+  .faq-item:first-child{ border-top:none; padding-top:0; }
+  .faq-item h3{ margin: 0 0 8px; font-size: 16px; }
+  .faq-item p{ margin:0; }
+
+  .cta-final{ text-align:center; padding: 72px 0 84px; border-top: 1px solid var(--line); }
+  .cta-final h2{ font-size: clamp(22px,2.6vw,28px); margin: 0 0 12px; letter-spacing:-0.015em; }
+  .cta-final p{ color: var(--ink-soft); margin: 0 0 26px; }
+
+  footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-row p{ font-size:13px; color: var(--ink-soft); margin:0; }
+  .footer-links{ display:flex; gap:18px; }
+  .footer-links a{ font-size:13px; color: var(--ink-soft); text-decoration:none; }
+  .footer-links a:hover{ color: var(--ink); }
+
+  @media (max-width: 860px){
+    .article-grid{ grid-template-columns: 1fr; }
+    .toc{ position:static; border-left:none; border-bottom:1px solid var(--line); padding-left:0; padding-bottom:20px; margin-bottom: 8px; }
+    .toc ul{ display:flex; flex-wrap:wrap; gap: 6px 16px; }
+    nav.links a:not(.always-show){ display:none; }
+  }
+  @media (max-width: 480px){
+    .inline-cta{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links">
+      <a href="/home">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article>
+    <section class="article-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="/home">Home</a> / <a href="/blog">Blog</a> / How to Create an SRT File</div>
+        <div class="eyebrow">Guide</div>
+        <h1>How to Create an SRT File From Scratch — No Software Install</h1>
+        <p class="article-lede">The exact format, the timing rules that actually matter, the mistakes that break playback, and the fastest way to build one without installing anything.</p>
+        <div class="article-meta">
+          <span>9 min read</span>
+          <span>Updated July 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-body">
+      <div class="wrap article-grid">
+        <nav class="toc">
+          <div class="label">On this page</div>
+          <ul>
+            <li><a href="#what-is-srt">What an SRT file is</a></li>
+            <li><a href="#anatomy">Anatomy of a cue</a></li>
+            <li><a href="#by-hand">Writing one by hand</a></li>
+            <li><a href="#mistakes">Mistakes that break it</a></li>
+            <li><a href="#timing-rules">Timing rules that matter</a></li>
+            <li><a href="#faster-way">A faster way</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="prose">
+          <section id="what-is-srt">
+            <h2>What an SRT file actually is</h2>
+            <p>An SRT file is not a special video format or a proprietary container — it's a plain text file with a specific, predictable structure. Open one in Notepad and you'll see exactly what your video player sees: a sequence of numbered blocks, each with a start time, an end time, and the line of text to display in between.</p>
+            <p>That simplicity is exactly why it's still the most widely supported subtitle format nearly two decades after it first appeared. Every major video player, every editing suite, and every streaming upload form accepts .srt without a plugin.</p>
+          </section>
+
+          <section id="anatomy">
+            <h2>The anatomy of a single cue</h2>
+            <p>Every subtitle entry, or "cue," follows the same four-line pattern:</p>
+            <div class="code-block">
+<span class="idx">1</span><br>
+<span class="tc">00:00:14,200 --> 00:00:16,800</span><br>
+You're not seeing the whole picture.<br>
+<br>
+<span class="idx">2</span><br>
+<span class="tc">00:00:16,900 --> 00:00:18,500</span><br>
+Neither are you — that's the point.
+            </div>
+            <p>Four things have to be exactly right for a player to parse this correctly:</p>
+            <ul>
+              <li><strong>A sequence number</strong> — starts at 1 and increments for every cue. Players use this to keep cues in order.</li>
+              <li><strong>A timecode line</strong> in <code>HH:MM:SS,mmm --> HH:MM:SS,mmm</code> format — hours, minutes, seconds, and milliseconds separated by a comma, not a period.</li>
+              <li><strong>One or more lines of text</strong> — most players cap readable subtitles at two lines, roughly 42 characters per line.</li>
+              <li><strong>A blank line</strong> separating this cue from the next one. Miss this and most parsers merge two cues into one broken block.</li>
+            </ul>
+          </section>
+
+          <section id="by-hand">
+            <h2>Writing one by hand</h2>
+            <p>Because it's plain text, you technically don't need any tool beyond a text editor to create an SRT file:</p>
+            <ol>
+              <li>Open a plain text editor (Notepad, TextEdit in plain-text mode, or any code editor).</li>
+              <li>Type your first cue following the four-line pattern above.</li>
+              <li>Leave exactly one blank line, then type the next cue with the sequence number incremented by one.</li>
+              <li>Repeat for every line of dialogue.</li>
+              <li>Save the file with a <strong>.srt</strong> extension, using UTF-8 encoding without a byte-order mark.</li>
+            </ol>
+            <div class="callout">
+              <div class="k">Where this breaks down</div>
+              <p>Writing the structure by hand is easy. Getting the <em>timing</em> right by hand is the hard part — guessing "00:00:16,900" without watching the video against a waveform means constant trial-and-error exporting, reloading, and nudging numbers by a few hundred milliseconds at a time.</p>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>The mistakes that actually break playback</h2>
+            <p>Most "my subtitles won't show up" problems trace back to one of these:</p>
+            <table class="compare-table">
+              <thead>
+                <tr><th>Symptom</th><th>Usual cause</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>File doesn't appear as an option at all</td><td>Wrong file extension, or a `.txt` saved as `.srt` without actually renaming it</td></tr>
+                <tr><td>Only the first cue shows</td><td>Missing blank line between cues merges everything after it into one block</td></tr>
+                <tr><td>Subtitles are consistently early or late</td><td>A global timing offset — the whole track needs to shift, not individual lines</td></tr>
+                <tr><td>Special characters show as garbled symbols</td><td>File saved in the wrong encoding (should be UTF-8)</td></tr>
+                <tr><td>Player silently rejects the file</td><td>A stray byte-order mark at the very start of the file</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="timing-rules">
+            <h2>Timing rules that make subtitles feel professional</h2>
+            <p>Getting the format right makes a subtitle file <em>work</em>. These conventions are what make it feel <em>polished</em>:</p>
+            <ul>
+              <li><strong>Minimum display duration:</strong> keep even short lines on screen for at least ~1 second — anything faster reads as a flicker.</li>
+              <li><strong>Reading speed:</strong> aim for roughly 15–17 characters per second of screen time so viewers can actually finish reading before the cue changes.</li>
+              <li><strong>No overlaps:</strong> one cue's end time should never be later than the next cue's start time — overlapping cues render unpredictably depending on the player.</li>
+              <li><strong>Small gaps between cues:</strong> a 1–2 frame gap between consecutive cues avoids a "stuck" flicker effect some players introduce during instantaneous cue changes.</li>
+              <li><strong>Line length:</strong> two lines max, ~42 characters per line, to avoid overflowing the safe area on smaller screens.</li>
+            </ul>
+          </section>
+
+          <div class="inline-cta">
+            <p><strong>Skip the manual math.</strong> Time cues against the actual video, catch overlaps automatically, and export a clean .srt — free, in your browser.</p>
+            <a href="https://creator.srtcreator.com" class="btn">Open the editor →</a>
+          </div>
+
+          <section id="faster-way">
+            <h2>A faster way: timing cues against the real video</h2>
+            <p>The format itself takes five minutes to learn. What takes real time is timing — watching playback, marking exactly when a line starts and ends, and fixing the inevitable overlap between two cues that seemed fine in isolation.</p>
+            <p>A browser-based editor like <a href="https://creator.srtcreator.com">SRT Creator</a> handles the parts that are tedious by hand: it captures the current video position as a start or end time with one click, flags overlapping or out-of-sequence cues automatically, and exports a standards-compliant .srt file when you're done — all without uploading the video anywhere or creating an account.</p>
+            <p>For a one-off subtitle or two, a text editor is fine. For anything with more than a handful of lines, timing against the actual video is the difference between minutes and hours.</p>
+          </section>
+
+          <section id="faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-item">
+              <h3>What does SRT stand for?</h3>
+              <p>SubRip Subtitle, named after the SubRip software originally used to rip subtitle streams from DVDs. You don't need SubRip or a DVD to make one today — it's just a plain text format.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Can I create an SRT file in a plain text editor?</h3>
+              <p>Yes. Notepad, TextEdit, or any code editor works, since it's just UTF-8 text. The hard part is timing each cue against the video, which is where a browser-based editor with a live preview saves the most time.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Why won't my SRT file show up in my video player?</h3>
+              <p>Check, in order: the file extension is actually .srt, there's a blank line between every cue, the arrow is exactly <code>--></code>, and the file was saved as UTF-8 without a byte-order mark.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What's the difference between SRT and VTT?</h3>
+              <p>They're structurally similar. VTT (WebVTT) is the web standard for HTML5 video and supports more styling options, while SRT is the older, simpler format that the widest range of players and editing software accept. Most tools convert freely between the two.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-final">
+      <div class="wrap">
+        <h2>Ready to time your first track?</h2>
+        <p>Free, browser-based, no signup — your video never leaves your device.</p>
+        <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
