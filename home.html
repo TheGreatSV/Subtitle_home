@@ -3,22 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SRT Creator — Frame-Accurate Subtitle Editor in Your Browser</title>
-<meta name="description" content="Create, sync, and export SRT subtitle files directly in your browser. No signup, no uploads — your video and captions never leave your device. Free frame-accurate subtitle editor.">
-<meta name="keywords" content="SRT file creator, online subtitle editor, create SRT files, edit subtitles online, free SRT editor, SRT maker, subtitle generator, subtitle timing editor">
+<title>SRT Creator — Free Online Subtitle Editor for SRT, VTT &amp; ASS</title>
+<meta name="description" content="Create, time, check and convert subtitles in your browser. Import SRT, VTT, ASS, SBV or plain text, fix overlaps with one click, and export to six formats. Free, no signup — your files never leave your device.">
+<meta name="keywords" content="SRT file creator, online subtitle editor, create SRT files, edit subtitles online, free SRT editor, SRT to VTT converter, ASS subtitle editor, fix subtitle overlap, subtitle timing editor, subtitle quality check">
 <meta name="author" content="SRT Creator">
 <link rel="canonical" href="https://www.srtcreator.com/">
 <meta name="robots" content="index, follow">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="SRT Creator — Frame-Accurate Subtitle Editor">
-<meta property="og:description" content="Create, sync, and export SRT files in your browser. No signup, no uploads, nothing leaves your device.">
+<meta property="og:title" content="SRT Creator — Free Online Subtitle Editor">
+<meta property="og:description" content="Import SRT, VTT, ASS or text, time every cue against your video, auto-fix timing errors, and export to six formats. No signup, nothing leaves your device.">
 <meta property="og:url" content="https://www.srtcreator.com/">
 <meta property="og:site_name" content="SRT Creator">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SRT Creator — Frame-Accurate Subtitle Editor">
-<meta name="twitter:description" content="Create, sync, and export SRT files in your browser. Nothing leaves your device.">
+<meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SRT Creator — Free Online Subtitle Editor">
+<meta name="twitter:description" content="Create, time, check and convert subtitles in your browser. Nothing leaves your device.">
+<meta name="twitter:image" content="https://www.srtcreator.com/vector/cover.png">
 
 <link rel="icon" type="image/x-icon" href="vector/favicon.ico">
 
@@ -31,7 +33,36 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Browser-based SRT subtitle editor for creating, timing, and exporting subtitle files without uploading video or creating an account."
+  "description": "Browser-based subtitle editor for creating, timing, checking and converting subtitle files without uploading video or creating an account.",
+  "featureList": [
+    "Import SRT, WebVTT, ASS/SSA, SBV and plain text",
+    "Export SRT, WebVTT, ASS, SBV, TXT and CSV",
+    "Quality check for overlaps, gaps, reading speed and line length with one-click fixes",
+    "Undo and redo for every edit",
+    "Find and replace with regular expressions",
+    "Keyboard shortcuts for timing against the video",
+    "Automatic local save in the browser"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is SRT Creator free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The editor is free to use and needs no account or signup." } },
+    { "@type": "Question", "name": "Is my video uploaded anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Your video and subtitle files are opened directly in your browser. Projects are saved in your browser's own storage on your device, not on a server." } },
+    { "@type": "Question", "name": "Which subtitle formats does SRT Creator support?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It imports SRT, WebVTT (.vtt), ASS/SSA, YouTube SBV and plain text, and exports SRT, WebVTT, ASS, SBV, plain text and CSV." } },
+    { "@type": "Question", "name": "Can it fix overlapping subtitles automatically?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The built-in quality check finds overlaps, gaps that are too small, cues that are too short, out-of-order cues, extra spaces and over-long lines, and fixes them in one click. Every fix can be undone." } },
+    { "@type": "Question", "name": "Can I convert SRT to VTT or ASS?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Import your file, then choose the format you need in the Export dialog. A preview shows the exact output before you download it." } },
+    { "@type": "Question", "name": "Will I lose my work if I close the tab?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Projects auto-save in your browser as you edit and are there when you come back. Clearing your browser's site data removes them, so export a copy of anything important." } }
+  ]
 }
 </script>
 
@@ -53,6 +84,7 @@
     --line:      #DEDCD5;
     --accent:    #24506E;
     --accent-ink:#FFFFFF;
+    --warn:      #A86A00;
     --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
     --sans: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
     --radius: 3px;
@@ -72,9 +104,12 @@
   a{ color: inherit; }
   img,svg{ max-width:100%; display:block; }
   .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  [id]{ scroll-margin-top: 72px; }
+  .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
   :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
     *{ animation: none !important; transition: none !important; }
   }
 
@@ -104,6 +139,8 @@
     padding: 8px 12px; border-radius: var(--radius);
   }
   nav.links a:hover{ color: var(--ink); background: var(--surface); }
+  nav.links a.btn{ color: var(--accent-ink); }
+  nav.links a.btn:hover{ background:#1c3f57; color: var(--accent-ink); }
   .btn{
     display:inline-flex; align-items:center; gap:8px;
     background: var(--accent); color: var(--accent-ink);
@@ -142,14 +179,14 @@
     margin: 0 0 20px;
   }
   .hero p.lede{
-    font-size: 17px; color: var(--ink-soft); max-width: 46ch; margin: 0 0 32px;
+    font-size: 17px; color: var(--ink-soft); max-width: 48ch; margin: 0 0 32px;
   }
   .hero-cta{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 22px; }
   .fineprint{
     font-family: var(--mono); font-size: 12px; color: var(--ink-soft);
   }
 
-  /* ---------- Mock subtitle track (signature element) ---------- */
+  /* ---------- Mock editor panel (signature element) ---------- */
   .track-panel{
     background: var(--ink);
     border-radius: var(--radius);
@@ -163,6 +200,7 @@
   }
   .dot{ width:8px; height:8px; border-radius:50%; background:#4a4d51; }
   .track-bar .file{ color:#9a9da2; font-size:12px; margin-left:4px; }
+  .track-bar .saved{ margin-left:auto; color:#6f7378; font-size:11px; }
   .cue-list{ padding: 6px 0; }
   .cue{
     display:grid; grid-template-columns: 28px 168px 1fr;
@@ -170,30 +208,51 @@
     border-left: 2px solid transparent;
   }
   .cue.active{
-    background: #202226; border-left-color: var(--accent);
+    background: #202226; border-left-color: #7fb3d5;
   }
+  .cue.err{ box-shadow: inset 2px 0 0 #e5534b; }
   .cue .idx{ color:#5c5f64; font-size:12px; }
   .cue .tc{ color:#7fb3d5; font-size:12px; white-space:nowrap; }
   .cue.active .tc{ color:#bcdcf0; }
   .cue .txt{ color:#d7d8da; font-size:13px; font-family: var(--sans); }
   .cue.active .txt{ color:#fff; }
-  .waveform{
-    display:flex; align-items:flex-end; gap:2px; height:34px;
-    padding: 12px 14px 16px; border-top: 1px solid #2a2c2f;
+  .qc-strip{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    padding: 11px 14px; border-top: 1px solid #2a2c2f; font-size: 11.5px; color:#9a9da2;
   }
-  .waveform span{
-    flex:1; background:#3a3d41; border-radius: 1px;
+  .qc-strip .label{ color:#c9cbce; text-transform: uppercase; letter-spacing:.06em; font-size:10.5px; }
+  .qc-strip .warn-dot{ width:7px; height:7px; border-radius:50%; background:#e5534b; display:inline-block; }
+  .qc-strip .fix{
+    margin-left:auto; color:#bcdcf0; border:1px solid #3a4b58; border-radius: 3px; padding: 2px 8px;
   }
-  .waveform span.hot{ background: var(--accent); }
+  .hint-strip{
+    display:flex; gap:14px; flex-wrap:wrap; padding: 9px 14px; border-top: 1px solid #2a2c2f;
+    font-size: 10.5px; color:#6f7378;
+  }
+  .hint-strip b{ color:#9a9da2; font-weight:600; }
 
   /* ---------- Sections ---------- */
   section{ padding: 72px 0; border-bottom: 1px solid var(--line); }
-  .section-head{ max-width: 620px; margin-bottom: 44px; }
+  .section-head{ max-width: 640px; margin-bottom: 44px; }
   h2{
     font-size: clamp(24px, 2.6vw, 30px);
     letter-spacing: -0.015em; margin: 0 0 10px;
   }
   .section-head p{ color: var(--ink-soft); font-size: 15.5px; margin:0; }
+
+  /* Formats strip */
+  .formats{ padding: 36px 0; background: var(--surface); }
+  .formats-grid{ display:grid; grid-template-columns: auto 1fr; gap: 14px 24px; align-items:center; }
+  .formats-grid .k{
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  .chips{ display:flex; flex-wrap:wrap; gap: 8px; }
+  .chip{
+    font-family: var(--mono); font-size: 13px; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 10px;
+  }
+  .chip small{ color: var(--ink-soft); font-size: 11px; margin-left: 4px; }
+  .formats-note{ grid-column: 2; font-size: 13.5px; color: var(--ink-soft); margin: 2px 0 0; }
 
   .steps{
     display:grid; grid-template-columns: repeat(4,1fr); gap: 0;
@@ -216,51 +275,125 @@
   }
   .feature{ background: var(--bg); padding: 26px; }
   .feature h3{
-    font-size: 15px; margin: 0 0 8px; display:flex; align-items:center; gap:8px;
+    font-size: 15px; margin: 0 0 8px; display:flex; align-items:center; gap:8px; flex-wrap: wrap;
   }
   .feature h3 .tag{
     font-family: var(--mono); font-size: 11px; color: var(--accent);
-    border:1px solid var(--line); border-radius: var(--radius); padding: 2px 6px;
+    border:1px solid var(--line); border-radius: var(--radius); padding: 2px 6px; font-weight: 500;
   }
   .feature p{ font-size: 13.5px; color: var(--ink-soft); margin:0; }
+
+  /* Quality check spotlight */
+  .qc-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items:start; }
+  .checklist{ list-style:none; margin: 0 0 22px; padding:0; display:grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .checklist li{ font-size: 14px; display:flex; gap:8px; align-items:baseline; }
+  .checklist li::before{ content:"✓"; font-family: var(--mono); color: var(--accent); font-size: 12px; }
+  .qc-copy p{ color: var(--ink-soft); font-size: 15px; margin: 0 0 16px; max-width: 52ch; }
+  .qc-copy .presets{ font-size: 13.5px; color: var(--ink-soft); }
+  .qc-copy .presets b{ color: var(--ink); }
+  .qc-mock{
+    background: var(--ink); border: 1px solid #2a2c2f; border-radius: var(--radius);
+    font-family: var(--mono); color:#9a9da2; overflow:hidden;
+  }
+  .qc-mock .head{ display:flex; align-items:center; gap:10px; padding: 10px 14px; border-bottom: 1px solid #2a2c2f; font-size: 11px; }
+  .qc-mock .head .title{ color:#c9cbce; text-transform:uppercase; letter-spacing:.06em; }
+  .qc-mock .head .err{ color:#f08a87; }
+  .qc-mock .head .wrn{ color:#e0a63a; }
+  .qc-mock .head .all{ margin-left:auto; color:#bcdcf0; border:1px solid #3a4b58; border-radius:3px; padding: 2px 8px; }
+  .qc-row{ display:grid; grid-template-columns: 10px 36px 120px 1fr auto; gap: 10px; align-items:center; padding: 9px 14px; border-bottom: 1px solid #232528; font-size: 11.5px; }
+  .qc-row:last-child{ border-bottom: 0; }
+  .qc-row .d{ width:8px; height:8px; border-radius:50%; background:#e0a63a; }
+  .qc-row .d.e{ background:#e5534b; }
+  .qc-row .n{ color:#5c5f64; }
+  .qc-row .r{ color:#d7d8da; font-family: var(--sans); font-size: 12.5px; }
+  .qc-row .m{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .qc-row .f{ color:#bcdcf0; border:1px solid #3a4b58; border-radius:3px; padding: 1px 6px; font-size: 10.5px; }
+
+  /* Keyboard */
+  .keys{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border:1px solid var(--line); border-radius: var(--radius); overflow:hidden; }
+  .key{ background: var(--bg); padding: 18px 20px; display:flex; flex-direction:column; gap: 8px; }
+  kbd{
+    font-family: var(--mono); font-size: 12.5px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-bottom-width: 2px;
+    border-radius: 4px; padding: 2px 8px; align-self: flex-start;
+  }
+  .key span{ font-size: 13.5px; color: var(--ink-soft); }
+  .keys-note{ margin-top: 16px; font-size: 13.5px; color: var(--ink-soft); }
 
   .privacy{
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 32px; display:grid; grid-template-columns: 1fr auto; gap: 24px; align-items:center;
   }
   .privacy h3{ margin:0 0 8px; font-size: 18px; }
-  .privacy p{ margin:0; color: var(--ink-soft); font-size: 14.5px; max-width:56ch; }
+  .privacy p{ margin:0; color: var(--ink-soft); font-size: 14.5px; max-width:60ch; }
   .privacy .badge{
     font-family: var(--mono); font-size: 12px; color: var(--accent);
     border: 1px solid var(--accent); border-radius: var(--radius); padding: 6px 12px;
-    white-space:nowrap;
+    white-space:nowrap; text-decoration: none;
   }
+
+  /* Guides */
+  .guide-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .guide{
+    display:block; text-decoration:none; padding: 22px 24px;
+    border:1px solid var(--line); border-radius: var(--radius); background: var(--bg);
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+  .guide:hover{ border-color: var(--accent); background: var(--surface); }
+  .guide .kind{ font-family: var(--mono); font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+  .guide h3{ font-size: 17px; margin: 8px 0 6px; }
+  .guide p{ font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+
+  /* FAQ */
+  .faq{ max-width: 760px; }
+  .faq details{ border-bottom: 1px solid var(--line); }
+  .faq details:first-child{ border-top: 1px solid var(--line); }
+  .faq summary{
+    cursor: pointer; list-style: none; padding: 18px 28px 18px 0; position: relative;
+    font-weight: 600; font-size: 15.5px;
+  }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{
+    content:"+"; position:absolute; right: 4px; top: 16px; font-family: var(--mono); font-size: 18px; color: var(--ink-soft);
+  }
+  .faq details[open] summary::after{ content:"−"; }
+  .faq details p{ margin: 0 0 18px; color: var(--ink-soft); font-size: 14.5px; max-width: 64ch; }
+  .faq details p a{ color: var(--accent); }
 
   .cta-final{ text-align:center; padding: 84px 0; border-bottom:none; }
   .cta-final h2{ margin-bottom: 14px; }
   .cta-final p{ color: var(--ink-soft); margin: 0 0 28px; }
 
-  footer{ padding: 32px 0 40px; }
+  footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); }
   .footer-row{
     display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 12px;
   }
   .footer-row p{ font-size: 13px; color: var(--ink-soft); margin:0; }
-  .footer-links{ display:flex; gap: 18px; }
+  .footer-links{ display:flex; gap: 18px; flex-wrap: wrap; }
   .footer-links a{ font-size: 13px; color: var(--ink-soft); text-decoration:none; }
   .footer-links a:hover{ color: var(--ink); }
 
   @media (max-width: 900px){
-    .hero-grid{ grid-template-columns: 1fr; }
+    .hero-grid, .qc-grid{ grid-template-columns: 1fr; }
+    .qc-grid{ gap: 32px; }
     .steps{ grid-template-columns: 1fr 1fr; }
     .step{ border-bottom:1px solid var(--line); }
-    .feature-grid{ grid-template-columns: 1fr; }
+    .feature-grid{ grid-template-columns: 1fr 1fr; }
+    .keys{ grid-template-columns: 1fr 1fr; }
     .privacy{ grid-template-columns: 1fr; text-align:left; }
+    .privacy .badge{ justify-self: start; }
   }
   @media (max-width: 640px){
     nav.links a:not(.always-show){ display:none; }
-    .steps{ grid-template-columns: 1fr; }
-    .cue{ grid-template-columns: 22px 120px 1fr; }
+    .steps, .feature-grid, .guide-grid{ grid-template-columns: 1fr; }
+    .checklist{ grid-template-columns: 1fr; }
+    .cue{ grid-template-columns: 22px 104px 1fr; gap: 10px; }
     .hero{ padding: 56px 0 48px; }
+    .formats-grid{ grid-template-columns: 1fr; gap: 8px; }
+    .formats-note{ grid-column: 1; }
+    .qc-row{ grid-template-columns: 10px 30px 1fr auto; }
+    .qc-row .m{ display:none; }
+    section{ padding: 56px 0; }
   }
 </style>
 </head>
@@ -269,11 +402,12 @@
 <header>
   <div class="wrap nav">
     <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
-    <nav class="links">
-      <a href="/home">Home</a>
+    <nav class="links" aria-label="Main">
       <a href="#features">Features</a>
+      <a href="#quality-check">Quality check</a>
+      <a href="#guides">Guides</a>
+      <a href="#faq">FAQ</a>
       <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
       <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
     </nav>
   </div>
@@ -281,15 +415,16 @@
 
 <main>
 
+  <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">Browser-based · No install</div>
+        <div class="eyebrow">Free · Browser-based · No signup</div>
         <h1>Frame-accurate subtitles, edited entirely in your browser.</h1>
-        <p class="lede">Import a script, sync every cue to the frame, and export a clean .srt file. No account, no upload to a server, no watching a progress bar.</p>
+        <p class="lede">Bring in an SRT, VTT or ASS file — or just a script — time every cue against your video, let the quality check catch overlaps and rushed captions, then export the format you need.</p>
         <div class="hero-cta">
           <a href="https://creator.srtcreator.com" class="btn">Open the editor →</a>
-          <a href="#features" class="btn btn-ghost">See how it works</a>
+          <a href="#features" class="btn btn-ghost">See what it does</a>
         </div>
         <div class="fineprint">$ no signup — no file leaves your device</div>
       </div>
@@ -298,6 +433,7 @@
         <div class="track-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
           <span class="file">episode_04_final.srt</span>
+          <span class="saved">saved</span>
         </div>
         <div class="cue-list">
           <div class="cue">
@@ -305,60 +441,83 @@
             <span class="tc">00:02:14,200</span>
             <span class="txt">You're not seeing the whole picture.</span>
           </div>
-          <div class="cue active">
+          <div class="cue active err">
             <span class="idx">13</span>
             <span class="tc">00:02:16,800</span>
             <span class="txt">Neither are you — that's the point.</span>
           </div>
           <div class="cue">
             <span class="idx">14</span>
-            <span class="tc">00:02:19,050</span>
-            <span class="txt">Then show me.</span>
+            <span class="tc">00:02:18,950</span>
+            <span class="txt">Then show me, before they get here.</span>
           </div>
         </div>
-        <div class="waveform">
-          <span style="height:30%"></span><span style="height:55%"></span><span style="height:20%"></span>
-          <span style="height:70%" class="hot"></span><span style="height:90%" class="hot"></span>
-          <span style="height:60%" class="hot"></span><span style="height:35%"></span><span style="height:50%"></span>
-          <span style="height:25%"></span><span style="height:65%"></span><span style="height:40%"></span>
-          <span style="height:55%"></span><span style="height:20%"></span><span style="height:45%"></span>
-          <span style="height:30%"></span><span style="height:15%"></span>
+        <div class="qc-strip">
+          <span class="label">Quality check</span>
+          <span class="warn-dot"></span>
+          <span>#13 overlaps #14 by 0.1s</span>
+          <span class="fix">Trim end</span>
+        </div>
+        <div class="hint-strip">
+          <span><b>I</b> / <b>O</b> set start / end</span>
+          <span><b>[ ]</b> nudge 100ms</span>
+          <span><b>Ctrl+Z</b> undo</span>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ============ FORMATS ============ -->
+  <section class="formats" aria-labelledby="formats-title">
+    <div class="wrap">
+      <h2 id="formats-title" class="visually-hidden">Supported subtitle formats</h2>
+      <div class="formats-grid">
+        <span class="k">Opens</span>
+        <div class="chips">
+          <span class="chip">.srt</span><span class="chip">.vtt</span><span class="chip">.ass</span><span class="chip">.ssa</span><span class="chip">.sbv</span><span class="chip">.txt <small>script</small></span>
+        </div>
+        <span class="k">Exports</span>
+        <div class="chips">
+          <span class="chip">.srt</span><span class="chip">.vtt</span><span class="chip">.ass</span><span class="chip">.sbv</span><span class="chip">.txt</span><span class="chip">.csv <small>Excel</small></span>
+        </div>
+        <p class="formats-note">Drag a file onto the editor to open it. Accented letters and non-Latin scripts come through intact, even from old Windows-encoded files.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEPS ============ -->
   <section id="features">
     <div class="wrap">
       <div class="section-head">
         <h2>Four steps from raw text to a finished track</h2>
-        <p>The editor follows the same workflow you'd already use — nothing to learn, nothing to configure first.</p>
+        <p>The editor follows the workflow you already use — nothing to install, nothing to configure first.</p>
       </div>
       <div class="steps">
         <div class="step">
           <div class="num">01</div>
           <h3>Import</h3>
-          <p>Load an existing .srt, or start a track from a blank cue list.</p>
+          <p>Drop in an SRT, VTT, ASS or SBV file, paste a plain-text script, or start from an empty timeline.</p>
         </div>
         <div class="step">
           <div class="num">02</div>
           <h3>Time each cue</h3>
-          <p>Set in and out points against the waveform, down to the millisecond.</p>
+          <p>Play the video and press <b>I</b> and <b>O</b> to set start and end at the playhead, then nudge to the millisecond.</p>
         </div>
         <div class="step">
           <div class="num">03</div>
-          <h3>Edit the text</h3>
-          <p>Adjust wording and line breaks inline, with live character limits.</p>
+          <h3>Check</h3>
+          <p>The quality check flags overlaps, tight gaps and fast captions as you work — most fix in one click.</p>
         </div>
         <div class="step">
           <div class="num">04</div>
           <h3>Export</h3>
-          <p>Download a standards-compliant .srt file, ready for any player.</p>
+          <p>Download SRT, VTT, ASS, SBV, TXT or CSV, with a preview of the exact file first.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ============ FEATURES ============ -->
   <section>
     <div class="wrap">
       <div class="section-head">
@@ -367,45 +526,176 @@
       </div>
       <div class="feature-grid">
         <div class="feature">
-          <h3>Millisecond timing <span class="tag">precise</span></h3>
-          <p>Nudge cue timing with keyboard shortcuts instead of dragging a slider by eye.</p>
+          <h3>Timing at the playhead <span class="tag">precise</span></h3>
+          <p>Click any cue to jump the video there. Set in and out points from the playhead and nudge by 100ms or 1s from the keyboard.</p>
+        </div>
+        <div class="feature">
+          <h3>Undo everything <span class="tag">safe</span></h3>
+          <p>Every edit, import, shift and fix can be undone and redone — so bold changes are never risky.</p>
+        </div>
+        <div class="feature">
+          <h3>Find &amp; replace <span class="tag">regex</span></h3>
+          <p>Search the whole file with match-case, whole-word and regular expressions. Works for any script, including Malayalam and Hindi.</p>
+        </div>
+        <div class="feature">
+          <h3>Batch edits <span class="tag">multi-select</span></h3>
+          <p>Shift-click a range of cues to nudge, re-time, merge or delete them together.</p>
+        </div>
+        <div class="feature">
+          <h3>Readability counters <span class="tag">live</span></h3>
+          <p>Characters per second, line length and duration update as you type, and turn amber past your limits.</p>
+        </div>
+        <div class="feature">
+          <h3>Split &amp; merge <span class="tag">fast</span></h3>
+          <p>Split a cue exactly where your cursor is, or merge neighbours into one — the timing follows.</p>
         </div>
         <div class="feature">
           <h3>Auto-save <span class="tag">local</span></h3>
-          <p>Your project saves to local browser storage as you work. Close the tab, come back later.</p>
+          <p>Projects save in your browser as you work, and your video reopens with them. Close the tab, come back later.</p>
         </div>
         <div class="feature">
-          <h3>Standard .srt output <span class="tag">compatible</span></h3>
-          <p>Exports plain SRT files that open correctly in every editor and player.</p>
+          <h3>Follows playback <span class="tag">live preview</span></h3>
+          <p>Subtitles appear on the video as you edit, and the cue list scrolls along while it plays.</p>
         </div>
         <div class="feature">
           <h3>No account <span class="tag">zero setup</span></h3>
           <p>Open the link and start editing. Nothing to register, nothing to verify.</p>
         </div>
-        <div class="feature">
-          <h3>Keyboard-first <span class="tag">fast</span></h3>
-          <p>Move between cues, split lines, and re-time segments without touching the mouse.</p>
-        </div>
-        <div class="feature">
-          <h3>Character limits <span class="tag">readable</span></h3>
-          <p>Live line-length warnings so captions stay readable at normal reading speed.</p>
-        </div>
       </div>
     </div>
   </section>
 
+  <!-- ============ QUALITY CHECK ============ -->
+  <section id="quality-check">
+    <div class="wrap qc-grid">
+      <div class="qc-copy">
+        <div class="section-head" style="margin-bottom:24px">
+          <h2>A quality check that fixes what it finds</h2>
+        </div>
+        <p>Timing mistakes are easy to miss by eye and obvious to viewers. The quality check runs live while you edit and points straight at each problem cue.</p>
+        <ul class="checklist">
+          <li>Overlapping cues</li>
+          <li>Gaps that are too tight</li>
+          <li>Reading speed (CPS)</li>
+          <li>Lines that are too long</li>
+          <li>Too many lines</li>
+          <li>Cues too short or too long</li>
+          <li>Out-of-order cues</li>
+          <li>Empty or repeated text</li>
+        </ul>
+        <p class="presets">Pick the <b>Standard</b> limits used for streaming and broadcast, the <b>Relaxed</b> ones for YouTube and social, or set your own. One click trims overlaps, closes gaps, extends short cues and re-balances long lines — and one undo puts it all back.</p>
+      </div>
+      <div class="qc-mock" aria-hidden="true">
+        <div class="head">
+          <span class="title">Quality check</span>
+          <span class="err">1 error</span>
+          <span class="wrn">3 warnings</span>
+          <span class="all">Fix all (3)</span>
+        </div>
+        <div class="qc-row"><span class="d e"></span><span class="n">#13</span><span class="r">Overlap</span><span class="m">Overlaps cue #14 by 0.1s</span><span class="f">Trim end</span></div>
+        <div class="qc-row"><span class="d"></span><span class="n">#22</span><span class="r">Reading speed</span><span class="m">24.6 chars/sec (max 20)</span><span></span></div>
+        <div class="qc-row"><span class="d"></span><span class="n">#31</span><span class="r">Line too long</span><span class="m">Longest line is 51 chars (max 42)</span><span class="f">Rebalance</span></div>
+        <div class="qc-row"><span class="d"></span><span class="n">#40</span><span class="r">Too short</span><span class="m">0.6s on screen (min 0.833s)</span><span class="f">Extend</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KEYBOARD ============ -->
+  <section id="shortcuts">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Keyboard-first, when you want it</h2>
+        <p>Every action has a button, and the frequent ones have a key — so you can time a whole episode without reaching for the mouse.</p>
+      </div>
+      <div class="keys">
+        <div class="key"><kbd>Space</kbd><span>Play / pause</span></div>
+        <div class="key"><kbd>I</kbd><span>Start of cue at playhead</span></div>
+        <div class="key"><kbd>O</kbd><span>End of cue at playhead</span></div>
+        <div class="key"><kbd>N</kbd><span>New cue at playhead</span></div>
+        <div class="key"><kbd>[ &nbsp;]</kbd><span>Nudge 100ms (Shift: 1s)</span></div>
+        <div class="key"><kbd>S</kbd><span>Split at the text cursor</span></div>
+        <div class="key"><kbd>Ctrl+F</kbd><span>Find &amp; replace</span></div>
+        <div class="key"><kbd>Ctrl+Z</kbd><span>Undo</span></div>
+      </div>
+      <p class="keys-note">Press <kbd>?</kbd> inside the editor to see every shortcut.</p>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY ============ -->
   <section>
     <div class="wrap">
       <div class="privacy">
         <div>
           <h3>Your video and captions stay on your device</h3>
-          <p>Files are processed locally in your browser. Nothing is uploaded to a server, so there's nothing of yours sitting on ours.</p>
+          <p>Files are opened locally in your browser and projects are saved in your browser's own storage. Nothing is uploaded to a server, so there's nothing of yours sitting on ours.</p>
         </div>
         <a href="/privacy.html" class="badge">Read the privacy policy →</a>
       </div>
     </div>
   </section>
 
+  <!-- ============ GUIDES ============ -->
+  <section id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Guides</h2>
+        <p>Short, practical walkthroughs for the jobs people ask about most.</p>
+      </div>
+      <div class="guide-grid">
+        <a class="guide" href="/guides/how-to-create-srt-file-from-scratch.html">
+          <div class="kind">Guide · Getting started</div>
+          <h3>How to create an SRT file from scratch</h3>
+          <p>From a blank timeline to a finished, correctly timed subtitle file.</p>
+        </a>
+        <a class="guide" href="/guides/fix-srt-overlap.html">
+          <div class="kind">Guide · Troubleshooting</div>
+          <h3>How to fix SRT overlap and timing errors</h3>
+          <p>Why overlaps happen, how to spot each kind, and how to fix them fast.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is SRT Creator free?</summary>
+          <p>Yes. The editor is free to use and needs no account or signup.</p>
+        </details>
+        <details>
+          <summary>Is my video uploaded anywhere?</summary>
+          <p>No. Your video and subtitle files are opened directly in your browser. Projects are saved in your browser's own storage on your device, not on a server.</p>
+        </details>
+        <details>
+          <summary>Which subtitle formats does it support?</summary>
+          <p>It opens SRT, WebVTT (.vtt), ASS/SSA, YouTube SBV and plain text, and exports SRT, WebVTT, ASS, SBV, plain text and CSV for spreadsheets.</p>
+        </details>
+        <details>
+          <summary>Can it fix overlapping subtitles automatically?</summary>
+          <p>Yes. The quality check finds overlaps, gaps that are too small, cues that are too short, out-of-order cues, extra spaces and over-long lines, and fixes them in one click. Every fix can be undone. See <a href="/guides/fix-srt-overlap.html">how to fix SRT overlap and timing errors</a>.</p>
+        </details>
+        <details>
+          <summary>Can I convert SRT to VTT or ASS?</summary>
+          <p>Yes. Open your file, then pick the format you need in the Export dialog. A preview shows the exact output before you download it.</p>
+        </details>
+        <details>
+          <summary>Will I lose my work if I close the tab?</summary>
+          <p>No. Projects auto-save in your browser as you edit and are there when you come back. Clearing your browser's site data removes them, so export a copy of anything important.</p>
+        </details>
+        <details>
+          <summary>Does it work on a phone?</summary>
+          <p>It runs in mobile browsers, but timing subtitles is much faster on a computer with a keyboard, so that's where it works best.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
   <section class="cta-final">
     <div class="wrap">
       <h2>Open the editor and start timing your first cue.</h2>
@@ -421,6 +711,8 @@
     <p>© 2026 SRT Creator. All rights reserved.</p>
     <div class="footer-links">
       <a href="/home">Home</a>
+      <a href="/guides/how-to-create-srt-file-from-scratch.html">Create an SRT</a>
+      <a href="/guides/fix-srt-overlap.html">Fix overlaps</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
       <a href="/privacy.html">Privacy Policy</a>
