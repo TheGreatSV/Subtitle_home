@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SRT Creator — Free Online Subtitle Editor for SRT, VTT &amp; ASS</title>
-<meta name="description" content="Create, time, check and convert subtitles in your browser. Import SRT, VTT, ASS, SBV or plain text, fix overlaps with one click, and export to six formats. Free, no signup — your files never leave your device.">
+<meta name="description" content="Free subtitle editor in your browser: time cues on an audio waveform, fix drifting sync, clean up text and auto-fix overlaps. Opens and exports SRT, VTT, ASS and more. No signup — files never leave your device.">
 <meta name="keywords" content="SRT file creator, online subtitle editor, create SRT files, edit subtitles online, free SRT editor, SRT to VTT converter, ASS subtitle editor, fix subtitle overlap, subtitle timing editor, subtitle quality check">
 <meta name="author" content="SRT Creator">
 <link rel="canonical" href="https://www.srtcreator.com/">
@@ -13,7 +13,7 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="SRT Creator — Free Online Subtitle Editor">
-<meta property="og:description" content="Import SRT, VTT, ASS or text, time every cue against your video, auto-fix timing errors, and export to six formats. No signup, nothing leaves your device.">
+<meta property="og:description" content="Time subtitles on an audio waveform, fix drifting sync, type captions while the video plays and auto-fix timing errors. Six export formats. No signup, nothing leaves your device.">
 <meta property="og:url" content="https://www.srtcreator.com/">
 <meta property="og:site_name" content="SRT Creator">
 <meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
@@ -41,7 +41,14 @@
     "Undo and redo for every edit",
     "Find and replace with regular expressions",
     "Keyboard shortcuts for timing against the video",
-    "Automatic local save in the browser"
+    "Automatic local save in the browser",
+    "Audio waveform timeline with drag-to-edit cues and snapping",
+    "Two-point sync and frame rate conversion for subtitles that drift",
+    "Shift timing for all, selected or later cues",
+    "Remove hearing-impaired text, change case, fix line breaks and punctuation",
+    "Typing mode: type captions while the video plays",
+    "Playback speed from 0.5x to 2x and cue looping",
+    "Subtitle preview on the video with adjustable size"
   ]
 }
 </script>
@@ -60,6 +67,10 @@
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. The built-in quality check finds overlaps, gaps that are too small, cues that are too short, out-of-order cues, extra spaces and over-long lines, and fixes them in one click. Every fix can be undone." } },
     { "@type": "Question", "name": "Can I convert SRT to VTT or ASS?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. Import your file, then choose the format you need in the Export dialog. A preview shows the exact output before you download it." } },
+    { "@type": "Question", "name": "Does it show the audio waveform?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The waveform appears under the video with every cue drawn on it. Drag a cue's edges to re-time it, drag the cue to move it, or drag across empty space to add a new one. It works with feature-length videos and is worked out in your browser, so nothing is uploaded." } },
+    { "@type": "Question", "name": "How do I fix subtitles that drift out of sync?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open Tools. If the subtitles get further out of sync as the video goes on, either convert the frame rate (for example 23.976 to 25 fps) or use two-point sync: give the correct time for one cue near the start and one near the end, and every cue in between is re-timed. A preview shows the change before you apply it, and it can be undone." } },
     { "@type": "Question", "name": "Will I lose my work if I close the tab?",
       "acceptedAnswer": { "@type": "Answer", "text": "No. Projects auto-save in your browser as you edit and are there when you come back. Clearing your browser's site data removes them, so export a copy of anything important." } }
   ]
@@ -309,6 +320,26 @@
   .qc-row .m{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .qc-row .f{ color:#bcdcf0; border:1px solid #3a4b58; border-radius:3px; padding: 1px 6px; font-size: 10.5px; }
 
+
+  /* Waveform spotlight */
+  .wf-grid{ grid-template-columns: 1.1fr 1fr; }
+  .wf-mock{
+    background: var(--ink); border: 1px solid #2a2c2f; border-radius: var(--radius);
+    font-family: var(--mono); color:#9a9da2; overflow:hidden;
+  }
+  .wf-mock .head{ display:flex; align-items:center; gap:12px; padding: 10px 14px; border-bottom: 1px solid #2a2c2f; font-size: 11px; }
+  .wf-mock .head .title{ color:#c9cbce; text-transform:uppercase; letter-spacing:.06em; }
+  .wf-mock .head .pill{ border:1px solid #3a4b58; color:#bcdcf0; border-radius:3px; padding: 1px 7px; }
+  .wf-mock .head .zoom{ margin-left:auto; color:#5c5f64; }
+  .wf-mock svg{ width:100%; height:auto; display:block; }
+  .wf-mock .foot{ display:flex; gap:16px; padding: 9px 14px; border-top:1px solid #2a2c2f; font-size: 11px; flex-wrap:wrap; }
+  .wf-mock .foot b{ color:#d7d8da; font-weight:500; }
+  .wf-note{ font-size: 13.5px; color: var(--ink-soft); }
+
+  /* Tools */
+  .tool-note{ margin-top: 16px; font-size: 13.5px; color: var(--ink-soft); }
+  .feature h3 .tag.new{ color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+
   /* Keyboard */
   .keys{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border:1px solid var(--line); border-radius: var(--radius); overflow:hidden; }
   .key{ background: var(--bg); padding: 18px 20px; display:flex; flex-direction:column; gap: 8px; }
@@ -374,7 +405,7 @@
   .footer-links a:hover{ color: var(--ink); }
 
   @media (max-width: 900px){
-    .hero-grid, .qc-grid{ grid-template-columns: 1fr; }
+    .hero-grid, .qc-grid, .wf-grid{ grid-template-columns: 1fr; }
     .qc-grid{ gap: 32px; }
     .steps{ grid-template-columns: 1fr 1fr; }
     .step{ border-bottom:1px solid var(--line); }
@@ -404,6 +435,8 @@
     <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
     <nav class="links" aria-label="Main">
       <a href="#features">Features</a>
+      <a href="#waveform">Waveform</a>
+      <a href="#tools">Tools</a>
       <a href="#quality-check">Quality check</a>
       <a href="#guides">Guides</a>
       <a href="#faq">FAQ</a>
@@ -421,7 +454,7 @@
       <div>
         <div class="eyebrow">Free · Browser-based · No signup</div>
         <h1>Frame-accurate subtitles, edited entirely in your browser.</h1>
-        <p class="lede">Bring in an SRT, VTT or ASS file — or just a script — time every cue against your video, let the quality check catch overlaps and rushed captions, then export the format you need.</p>
+        <p class="lede">Bring in an SRT, VTT or ASS file — or just a script — time every cue on the audio waveform, let the quality check catch overlaps and rushed captions, then export the format you need.</p>
         <div class="hero-cta">
           <a href="https://creator.srtcreator.com" class="btn">Open the editor →</a>
           <a href="#features" class="btn btn-ghost">See what it does</a>
@@ -496,12 +529,12 @@
         <div class="step">
           <div class="num">01</div>
           <h3>Import</h3>
-          <p>Drop in an SRT, VTT, ASS or SBV file, paste a plain-text script, or start from an empty timeline.</p>
+          <p>Drop in an SRT, VTT, ASS or SBV file, paste a plain-text script, or start empty and type captions while the video plays.</p>
         </div>
         <div class="step">
           <div class="num">02</div>
           <h3>Time each cue</h3>
-          <p>Play the video and press <b>I</b> and <b>O</b> to set start and end at the playhead, then nudge to the millisecond.</p>
+          <p>Drag cues on the waveform, or press <b>I</b> and <b>O</b> to set start and end at the playhead, then nudge to the millisecond.</p>
         </div>
         <div class="step">
           <div class="num">03</div>
@@ -555,13 +588,104 @@
         </div>
         <div class="feature">
           <h3>Follows playback <span class="tag">live preview</span></h3>
-          <p>Subtitles appear on the video as you edit, and the cue list scrolls along while it plays.</p>
+          <p>Subtitles appear on the video as you edit, in the size you choose, and the cue list scrolls along while it plays.</p>
         </div>
         <div class="feature">
           <h3>No account <span class="tag">zero setup</span></h3>
           <p>Open the link and start editing. Nothing to register, nothing to verify.</p>
         </div>
+        <div class="feature">
+          <h3>Typing mode <span class="tag new">new</span></h3>
+          <p>Play the video and type what you hear. Press Enter and the cue is saved with its timing while the video keeps playing — the fastest way to caption from scratch.</p>
+        </div>
+        <div class="feature">
+          <h3>Speed &amp; loop <span class="tag new">new</span></h3>
+          <p>Slow playback down to 0.5× for fast talkers, loop a cue until it's right, and rewind a second or two every time you pause.</p>
+        </div>
+        <div class="feature">
+          <h3>Long videos <span class="tag">2 h +</span></h3>
+          <p>Feature films and full lectures with thousands of cues stay smooth to scroll, edit and play back.</p>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ WAVEFORM ============ -->
+  <section id="waveform">
+    <div class="wrap qc-grid wf-grid">
+      <div class="wf-mock" aria-hidden="true">
+        <div class="head">
+          <span class="title">Waveform</span>
+          <span class="pill">snap</span>
+          <span class="pill">follow</span>
+          <span class="zoom">00:02:14 – 00:02:22 · 70 px/s</span>
+        </div>
+        <svg viewBox="0 0 560 150" role="presentation">
+          <rect width="560" height="150" fill="#161719"/>
+          <g fill="#4d6576"><rect x="1" y="94.5" width="2" height="3.0"/><rect x="5" y="94.2" width="2" height="3.5"/><rect x="9" y="92.9" width="2" height="6.2"/><rect x="13" y="93.3" width="2" height="5.4"/><rect x="17" y="92.2" width="2" height="7.7"/><rect x="21" y="92.5" width="2" height="7.0"/><rect x="25" y="73.8" width="2" height="44.4"/><rect x="29" y="72.6" width="2" height="46.7"/><rect x="33" y="83.3" width="2" height="25.4"/><rect x="37" y="83.3" width="2" height="25.5"/><rect x="41" y="80.4" width="2" height="31.2"/><rect x="45" y="76.2" width="2" height="39.7"/><rect x="49" y="69.3" width="2" height="53.4"/><rect x="53" y="63.4" width="2" height="65.3"/><rect x="57" y="74.9" width="2" height="42.3"/><rect x="61" y="76.8" width="2" height="38.4"/><rect x="65" y="77.2" width="2" height="37.5"/><rect x="69" y="80.0" width="2" height="31.9"/><rect x="73" y="82.4" width="2" height="27.2"/><rect x="77" y="81.4" width="2" height="29.2"/><rect x="81" y="76.1" width="2" height="39.9"/><rect x="85" y="84.1" width="2" height="23.7"/><rect x="89" y="79.9" width="2" height="32.2"/><rect x="93" y="85.5" width="2" height="20.9"/><rect x="97" y="86.0" width="2" height="20.0"/><rect x="101" y="85.8" width="2" height="20.3"/><rect x="105" y="85.6" width="2" height="20.9"/><rect x="109" y="80.7" width="2" height="30.6"/><rect x="113" y="82.1" width="2" height="27.8"/><rect x="117" y="75.1" width="2" height="41.8"/><rect x="121" y="71.4" width="2" height="49.3"/><rect x="125" y="73.0" width="2" height="46.0"/><rect x="129" y="71.3" width="2" height="49.4"/><rect x="133" y="79.2" width="2" height="33.6"/><rect x="137" y="82.9" width="2" height="26.1"/><rect x="141" y="85.9" width="2" height="20.2"/><rect x="145" y="75.8" width="2" height="40.4"/><rect x="149" y="72.1" width="2" height="47.7"/><rect x="153" y="69.3" width="2" height="53.4"/><rect x="157" y="62.9" width="2" height="66.2"/><rect x="161" y="65.5" width="2" height="61.1"/><rect x="165" y="70.7" width="2" height="50.5"/><rect x="169" y="70.1" width="2" height="51.9"/><rect x="173" y="78.7" width="2" height="34.7"/><rect x="177" y="84.0" width="2" height="24.0"/><rect x="181" y="75.1" width="2" height="41.8"/><rect x="185" y="70.9" width="2" height="50.2"/><rect x="189" y="63.8" width="2" height="64.5"/><rect x="193" y="65.8" width="2" height="60.3"/><rect x="197" y="73.8" width="2" height="44.4"/><rect x="201" y="69.9" width="2" height="52.2"/><rect x="205" y="82.5" width="2" height="26.9"/><rect x="209" y="84.0" width="2" height="24.0"/><rect x="213" y="81.2" width="2" height="29.5"/><rect x="217" y="83.8" width="2" height="24.4"/><rect x="221" y="81.1" width="2" height="29.7"/><rect x="225" y="85.4" width="2" height="21.3"/><rect x="229" y="83.0" width="2" height="26.0"/><rect x="233" y="82.2" width="2" height="27.6"/><rect x="237" y="82.3" width="2" height="27.5"/><rect x="241" y="80.5" width="2" height="31.0"/><rect x="245" y="94.5" width="2" height="3.0"/><rect x="249" y="94.2" width="2" height="3.7"/><rect x="253" y="93.8" width="2" height="4.4"/><rect x="257" y="93.3" width="2" height="5.4"/><rect x="261" y="72.2" width="2" height="47.7"/><rect x="265" y="66.0" width="2" height="60.1"/><rect x="269" y="65.7" width="2" height="60.6"/><rect x="273" y="74.6" width="2" height="42.7"/><rect x="277" y="78.2" width="2" height="35.6"/><rect x="281" y="86.3" width="2" height="19.5"/><rect x="285" y="74.7" width="2" height="42.7"/><rect x="289" y="68.6" width="2" height="54.9"/><rect x="293" y="58.6" width="2" height="74.7"/><rect x="297" y="58.9" width="2" height="74.2"/><rect x="301" y="68.3" width="2" height="55.5"/><rect x="305" y="70.1" width="2" height="51.9"/><rect x="309" y="72.3" width="2" height="47.4"/><rect x="313" y="84.6" width="2" height="22.9"/><rect x="317" y="81.9" width="2" height="28.1"/><rect x="321" y="79.0" width="2" height="33.9"/><rect x="325" y="76.2" width="2" height="39.6"/><rect x="329" y="75.4" width="2" height="41.2"/><rect x="333" y="66.6" width="2" height="58.9"/><rect x="337" y="76.8" width="2" height="38.3"/><rect x="341" y="78.7" width="2" height="34.6"/><rect x="345" y="81.2" width="2" height="29.7"/><rect x="349" y="81.8" width="2" height="28.5"/><rect x="353" y="85.8" width="2" height="20.5"/><rect x="357" y="82.3" width="2" height="27.4"/><rect x="361" y="82.0" width="2" height="28.1"/><rect x="365" y="81.4" width="2" height="29.2"/><rect x="369" y="82.1" width="2" height="27.9"/><rect x="373" y="79.9" width="2" height="32.1"/><rect x="377" y="94.5" width="2" height="3.0"/><rect x="381" y="94.5" width="2" height="3.1"/><rect x="385" y="94.5" width="2" height="3.0"/><rect x="389" y="78.4" width="2" height="35.1"/><rect x="393" y="72.8" width="2" height="46.4"/><rect x="397" y="77.2" width="2" height="37.6"/><rect x="401" y="74.5" width="2" height="43.0"/><rect x="405" y="72.9" width="2" height="46.1"/><rect x="409" y="74.0" width="2" height="43.9"/><rect x="413" y="74.5" width="2" height="43.0"/><rect x="417" y="79.2" width="2" height="33.5"/><rect x="421" y="84.4" width="2" height="23.2"/><rect x="425" y="80.8" width="2" height="30.3"/><rect x="429" y="70.8" width="2" height="50.4"/><rect x="433" y="67.6" width="2" height="56.8"/><rect x="437" y="63.0" width="2" height="66.1"/><rect x="441" y="58.3" width="2" height="75.4"/><rect x="445" y="66.6" width="2" height="58.9"/><rect x="449" y="74.8" width="2" height="42.4"/><rect x="453" y="80.9" width="2" height="30.2"/><rect x="457" y="79.9" width="2" height="32.3"/><rect x="461" y="80.1" width="2" height="31.7"/><rect x="465" y="67.1" width="2" height="57.8"/><rect x="469" y="66.9" width="2" height="58.2"/><rect x="473" y="66.6" width="2" height="58.7"/><rect x="477" y="70.5" width="2" height="50.9"/><rect x="481" y="78.4" width="2" height="35.1"/><rect x="485" y="82.0" width="2" height="28.1"/><rect x="489" y="86.7" width="2" height="18.7"/><rect x="493" y="82.4" width="2" height="27.1"/><rect x="497" y="85.7" width="2" height="20.6"/><rect x="501" y="86.3" width="2" height="19.4"/><rect x="505" y="86.0" width="2" height="20.0"/><rect x="509" y="84.7" width="2" height="22.6"/><rect x="513" y="82.3" width="2" height="27.5"/><rect x="517" y="84.3" width="2" height="23.5"/><rect x="521" y="85.7" width="2" height="20.6"/><rect x="525" y="86.5" width="2" height="19.1"/><rect x="529" y="94.5" width="2" height="3.0"/><rect x="533" y="93.8" width="2" height="4.5"/><rect x="537" y="93.8" width="2" height="4.4"/><rect x="541" y="92.2" width="2" height="7.6"/><rect x="545" y="92.5" width="2" height="7.0"/><rect x="549" y="93.5" width="2" height="5.1"/><rect x="553" y="93.7" width="2" height="4.5"/><rect x="557" y="94.3" width="2" height="3.5"/></g>
+          <rect x="28" y="10" width="92" height="30" rx="2" fill="#2a3b48" stroke="#3a4b58"/><text x="35" y="29" fill="#c9cbce" font-size="11" font-family="Segoe UI, Inter, Arial, sans-serif">You’re not seeing</text><rect x="132" y="10" width="104" height="30" rx="2" fill="#24506E" stroke="#bcdcf0"/><text x="139" y="29" fill="#ffffff" font-size="11" font-family="Segoe UI, Inter, Arial, sans-serif">Neither are you —</text><rect x="233" y="10" width="6" height="30" rx="1" fill="#bcdcf0"/><rect x="262" y="10" width="106" height="30" rx="2" fill="#2a3b48" stroke="#3a4b58"/><text x="269" y="29" fill="#c9cbce" font-size="11" font-family="Segoe UI, Inter, Arial, sans-serif">Then show me,</text><rect x="392" y="10" width="128" height="30" rx="2" fill="#2a3b48" stroke="#3a4b58"/><text x="399" y="29" fill="#c9cbce" font-size="11" font-family="Segoe UI, Inter, Arial, sans-serif">before they get here.</text>
+          <line x1="236" y1="44" x2="236" y2="134" stroke="#bcdcf0" stroke-dasharray="2 3" opacity=".6"/>
+          <line x1="300" y1="4" x2="300" y2="136" stroke="#e5534b" stroke-width="1.5"/>
+          <path d="M295 4h10l-5 6z" fill="#e5534b"/>
+          <line x1="0" y1="136" x2="0" y2="142" stroke="#3a3c40"/><text x="3" y="148" font-size="9" fill="#5c5f64">02:14</text><line x1="70" y1="136" x2="70" y2="142" stroke="#3a3c40"/><text x="73" y="148" font-size="9" fill="#5c5f64">02:15</text><line x1="140" y1="136" x2="140" y2="142" stroke="#3a3c40"/><text x="143" y="148" font-size="9" fill="#5c5f64">02:16</text><line x1="210" y1="136" x2="210" y2="142" stroke="#3a3c40"/><text x="213" y="148" font-size="9" fill="#5c5f64">02:17</text><line x1="280" y1="136" x2="280" y2="142" stroke="#3a3c40"/><text x="283" y="148" font-size="9" fill="#5c5f64">02:18</text><line x1="350" y1="136" x2="350" y2="142" stroke="#3a3c40"/><text x="353" y="148" font-size="9" fill="#5c5f64">02:19</text><line x1="420" y1="136" x2="420" y2="142" stroke="#3a3c40"/><text x="423" y="148" font-size="9" fill="#5c5f64">02:20</text><line x1="490" y1="136" x2="490" y2="142" stroke="#3a3c40"/><text x="493" y="148" font-size="9" fill="#5c5f64">02:21</text>
+        </svg>
+        <div class="foot">
+          <span><b>#13</b> 00:02:16,800 → 00:02:18,860</span>
+          <span>snapped to <b>#14</b></span>
+        </div>
+      </div>
+      <div class="qc-copy">
+        <div class="section-head" style="margin-bottom:24px">
+          <h2>Time subtitles by sight on the waveform</h2>
+        </div>
+        <p>The audio waveform runs under the video with every cue drawn on top, so you can see exactly where speech starts and stops instead of guessing by ear.</p>
+        <ul class="checklist">
+          <li>Drag an edge to re-time it</li>
+          <li>Drag a cue to move it</li>
+          <li>Drag empty space for a new cue</li>
+          <li>Snaps to neighbours and the playhead</li>
+          <li>Zoom from the whole film to single frames</li>
+          <li>Follows the video as it plays</li>
+        </ul>
+        <p class="wf-note">The waveform is worked out in your browser — the video is never uploaded. A two-hour film takes about a minute the first time, then opens instantly on later visits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <section id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Fix sync and clean up text in one pass</h2>
+        <p>Batch tools for the jobs that take an hour by hand. Run them on the whole file or just the cues you've selected.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>Two-point sync <span class="tag">drift</span></h3>
+          <p>Subtitles drift further out as the video goes on? Set the correct time for one cue near the start and one near the end, and everything in between lines up.</p>
+        </div>
+        <div class="feature">
+          <h3>Frame rate <span class="tag">23.976 → 25</span></h3>
+          <p>Convert timing made for one frame rate to another — 23.976, 24, 25, 29.97, 30, 50, 59.94 or 60 fps.</p>
+        </div>
+        <div class="feature">
+          <h3>Shift timing <span class="tag">offset</span></h3>
+          <p>Move every cue, the selected ones, or everything after a point earlier or later by an exact amount.</p>
+        </div>
+        <div class="feature">
+          <h3>Remove hearing-impaired text <span class="tag">SDH</span></h3>
+          <p>Strip [door slams], (laughs), JOHN: speaker names and ♪ music lines in one go. Cues left empty are removed.</p>
+        </div>
+        <div class="feature">
+          <h3>Case &amp; line breaks <span class="tag">tidy</span></h3>
+          <p>Switch to UPPER, lower or Sentence case, re-balance lines to your length limit, or join them into one.</p>
+        </div>
+        <div class="feature">
+          <h3>Punctuation &amp; formatting <span class="tag">clean</span></h3>
+          <p>Fix stray spaces, dots and dialogue dashes, and remove italic, bold and colour tags left over from other tools.</p>
+        </div>
+      </div>
+      <p class="tool-note">Every tool shows a preview of exactly which cues will change before you apply it — and one undo puts it all back.</p>
     </div>
   </section>
 
@@ -616,6 +740,10 @@
         <div class="key"><kbd>S</kbd><span>Split at the text cursor</span></div>
         <div class="key"><kbd>Ctrl+F</kbd><span>Find &amp; replace</span></div>
         <div class="key"><kbd>Ctrl+Z</kbd><span>Undo</span></div>
+        <div class="key"><kbd>Ctrl+K</kbd><span>Typing mode</span></div>
+        <div class="key"><kbd>&lt; &nbsp;&gt;</kbd><span>Slower / faster playback</span></div>
+        <div class="key"><kbd>L</kbd><span>Loop the selected cue</span></div>
+        <div class="key"><kbd>T</kbd><span>Sync &amp; text tools</span></div>
       </div>
       <p class="keys-note">Press <kbd>?</kbd> inside the editor to see every shortcut.</p>
     </div>
@@ -682,6 +810,14 @@
         <details>
           <summary>Can I convert SRT to VTT or ASS?</summary>
           <p>Yes. Open your file, then pick the format you need in the Export dialog. A preview shows the exact output before you download it.</p>
+        </details>
+        <details>
+          <summary>Does it show the audio waveform?</summary>
+          <p>Yes. The waveform appears under the video with every cue drawn on it. Drag a cue's edges to re-time it, drag the cue to move it, or drag across empty space to add a new one. It works with feature-length videos and is worked out in your browser, so nothing is uploaded.</p>
+        </details>
+        <details>
+          <summary>How do I fix subtitles that drift out of sync?</summary>
+          <p>Open Tools. If the subtitles get further out of sync as the video goes on, either convert the frame rate (for example 23.976 to 25 fps) or use two-point sync: give the correct time for one cue near the start and one near the end, and every cue in between is re-timed. A preview shows the change before you apply it, and it can be undone.</p>
         </details>
         <details>
           <summary>Will I lose my work if I close the tab?</summary>
