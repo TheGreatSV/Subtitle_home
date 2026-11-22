@@ -17,11 +17,15 @@
 - Timing: click a cue to seek the video; set start/end at the playhead (I / O); nudge by 100 ms or 1 s ([ / ]); new cue at playhead (N); split at the text cursor; merge neighbouring cues.
 - Editing: undo/redo for every change, multi-select for batch edits, find & replace with match case, whole word and regular expressions.
 - Quality check: overlaps, gaps below a minimum, too short/long cues, reading speed (characters per second), line length, number of lines, out-of-order cues, empty and repeated text, extra spaces. Presets: Standard (streaming/broadcast: 20 CPS, 42 chars per line, 2 lines, 0.833–7 s, 83 ms gap) and Relaxed (YouTube/social), or custom limits. One-click fixes for most rules.
+- Waveform timeline: the audio waveform under the video, with cues as blocks you can drag to move or resize; drag on empty space to create a cue; snapping to neighbouring cues and the playhead; zoom from the whole video down to single frames. Works with long videos (2 hours and more).
+- Sync tools: shift all, selected or later cues; convert frame rate (e.g. 23.976 to 25 fps); two-point sync to fix subtitles that drift.
+- Text tools: remove hearing-impaired notes ([music], (laughs), SPEAKER:), change case, rebalance line breaks, fix punctuation and spacing, strip or apply italic/bold/underline.
+- Typing mode: play the video and type what you hear; Enter saves the cue with its timing and keeps playing.
+- Playback: speed from 0.25x to 2x, loop the current cue, rewind a little on pause. Subtitles show on the video, with adjustable size.
 - Saving: projects auto-save in the browser (IndexedDB) on the user's device; the video is remembered between visits where the browser allows it.
 
 ## Not available (yet)
 - No automatic speech-to-text transcription.
-- No audio waveform display.
 - No burning subtitles into the video.
 
 ## Cost and accounts
