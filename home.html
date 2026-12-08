@@ -294,6 +294,22 @@
   }
   .feature p{ font-size: 13.5px; color: var(--ink-soft); margin:0; }
 
+
+  /* Converter strip */
+  .conv-strip{ padding: 44px 0; border-bottom: 1px solid var(--line); }
+  .conv-head{ display:flex; justify-content:space-between; align-items:end; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+  .conv-head h2{ font-size: 22px; letter-spacing:-.015em; margin:0 0 6px; }
+  .conv-head p{ margin:0; color: var(--ink-soft); font-size: 15px; }
+  .conv-links{ display:grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .conv-links a{ display:grid; gap:4px; padding: 14px 16px; border:1px solid var(--line); border-radius: var(--radius); text-decoration:none; background: var(--bg); transition: border-color .15s; }
+  .conv-links a:hover{ border-color: var(--accent); }
+  .conv-links b{ font-family: var(--mono); font-size: 14px; color: var(--accent); }
+  .conv-links span{ font-size: 13px; color: var(--ink-soft); }
+  .conv-links.fix{ grid-template-columns: 1fr 1fr; margin-top: 10px; }
+  .conv-links.fix a{ grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px; }
+  @media (max-width: 900px){ .conv-links{ grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px){ .conv-links, .conv-links.fix{ grid-template-columns: 1fr; } .conv-links.fix a{ grid-template-columns: 1fr; } }
+
   /* Quality check spotlight */
   .qc-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items:start; }
   .checklist{ list-style:none; margin: 0 0 22px; padding:0; display:grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
@@ -437,6 +453,7 @@
       <a href="#features">Features</a>
       <a href="#waveform">Waveform</a>
       <a href="#tools">Tools</a>
+      <a href="/convert/">Converter</a>
       <a href="#quality-check">Quality check</a>
       <a href="#guides">Guides</a>
       <a href="#faq">FAQ</a>
@@ -514,6 +531,30 @@
           <span class="chip">.srt</span><span class="chip">.vtt</span><span class="chip">.ass</span><span class="chip">.sbv</span><span class="chip">.txt</span><span class="chip">.csv <small>Excel</small></span>
         </div>
         <p class="formats-note">Drag a file onto the editor to open it. Accented letters and non-Latin scripts come through intact, even from old Windows-encoded files.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONVERTERS ============ -->
+  <section id="converters" class="conv-strip">
+    <div class="wrap">
+      <div class="conv-head">
+        <div>
+          <h2>Free subtitle converters and quick fixes</h2>
+          <p>Need a different format, or subtitles that are out of sync or full of strange characters? Fix a file in seconds, right in your browser. Nothing is uploaded.</p>
+        </div>
+        <a class="btn btn-ghost" href="/convert/">All formats →</a>
+      </div>
+      <div class="conv-links">
+        <a href="/convert/srt-to-vtt/"><b>SRT → VTT</b><span>For HTML5 video and web players</span></a>
+        <a href="/convert/vtt-to-srt/"><b>VTT → SRT</b><span>Zoom, Teams and web captions</span></a>
+        <a href="/convert/ass-to-srt/"><b>ASS → SRT</b><span>Anime and Aegisub subtitles</span></a>
+        <a href="/convert/sbv-to-srt/"><b>SBV → SRT</b><span>YouTube caption downloads</span></a>
+        <a href="/convert/srt-to-txt/"><b>SRT → Text</b><span>Remove timestamps for a transcript</span></a>
+      </div>
+      <div class="conv-links fix">
+        <a href="/tools/shift-subtitles/"><b>Shift subtitles</b><span>Subtitles too early or too late? Move them by any amount</span></a>
+        <a href="/tools/fix-subtitle-encoding/"><b>Fix encoding</b><span>Garbled letters like Ã© or Ïðèâåò? Save as UTF-8</span></a>
       </div>
     </div>
   </section>
@@ -847,6 +888,9 @@
     <p>© 2026 SRT Creator. All rights reserved.</p>
     <div class="footer-links">
       <a href="/home">Home</a>
+      <a href="/convert/">Subtitle converter</a>
+      <a href="/tools/shift-subtitles/">Shift subtitles</a>
+      <a href="/tools/fix-subtitle-encoding/">Fix encoding</a>
       <a href="/guides/how-to-create-srt-file-from-scratch.html">Create an SRT</a>
       <a href="/guides/fix-srt-overlap.html">Fix overlaps</a>
       <a href="/about.html">About</a>

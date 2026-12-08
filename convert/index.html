@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subtitle Converter — Convert SRT, VTT, ASS, SBV Online Free | SRT Creator</title>
+<meta name="description" content="Free online subtitle converter. Convert between SRT, WebVTT, ASS/SSA, SBV, plain text and CSV in your browser. Auto-detects format and encoding. No upload, no signup.">
+<link rel="canonical" href="https://www.srtcreator.com/convert/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SRT Creator">
+<meta property="og:title" content="Subtitle Converter — Convert SRT, VTT, ASS, SBV Online Free | SRT Creator">
+<meta property="og:description" content="Free online subtitle converter. Convert between SRT, WebVTT, ASS/SSA, SBV, plain text and CSV in your browser. Auto-detects format and encoding. No upload, no signup.">
+<meta property="og:url" content="https://www.srtcreator.com/convert/">
+<meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+<link rel="stylesheet" href="/assets/convert.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Subtitle Converter", "url": "https://www.srtcreator.com/convert/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free online subtitle converter. Convert between SRT, WebVTT, ASS/SSA, SBV, plain text and CSV in your browser. Auto-detects format and encoding. No upload, no signup.", "publisher": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which subtitle formats can I convert?", "acceptedAnswer": {"@type": "Answer", "text": "You can open SRT, WebVTT (.vtt), ASS and SSA, YouTube SBV and plain-text files, and save to SRT, WebVTT, ASS, SBV, plain text or CSV. The input format is detected from the file's contents, so a file with the wrong extension still works."}}, {"@type": "Question", "name": "Is my subtitle file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads."}}, {"@type": "Question", "name": "Will the timing change when I convert?", "acceptedAnswer": {"@type": "Answer", "text": "No. Start and end times are copied exactly. The only exception is ASS, which stores time in hundredths of a second, so times are rounded to the nearest 10 ms when you save as ASS."}}, {"@type": "Question", "name": "My subtitles show strange characters like Ã© or â€™. Can this fix them?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. Those characters appear when a file saved in one text encoding is read as another. The converter detects UTF-8, UTF-16 and Windows-1252 and always saves UTF-8. If your player still shows symbols, tick Add UTF-8 BOM before downloading."}}, {"@type": "Question", "name": "Is there a file size or usage limit?", "acceptedAnswer": {"@type": "Answer", "text": "No limit on how many files you convert, and no account. Files up to 25 MB are accepted, which covers subtitle files with tens of thousands of lines."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SRT Creator", "item": "https://www.srtcreator.com/"}, {"@type": "ListItem", "position": 2, "name": "Subtitle converter", "item": "https://www.srtcreator.com/convert/"}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-412154504');
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="/home">Home</a>
+      <a href="/convert/">Converter</a>
+      <a href="/home#guides">Guides</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/home">SRT Creator</a> / <span>Converter</span></p>
+      <h1>Subtitle converter</h1>
+      <p class="lede">Convert subtitle files between SRT, WebVTT, ASS/SSA, YouTube SBV, plain text and CSV. Drop any subtitle file, pick the format you need, and download. It all happens in your browser.</p>
+      <ul class="trust"><li>Free, no signup</li><li>Nothing is uploaded</li><li>SRT · VTT · ASS · SSA · SBV · TXT</li></ul>
+
+      <div id="converter" class="converter" data-to="srt" data-page="convert_hub">
+        <label class="drop" data-c="drop">
+          <input type="file" data-c="file" class="visually-hidden">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="drop-title">Drop a subtitle file here, or <u>choose a file</u></span>
+          <span class="drop-sub">.srt · .vtt · .ass · .ssa · .sbv · .txt</span>
+        </label>
+        <button type="button" class="linkish" data-c="paste-toggle" aria-expanded="false">Or paste subtitle text</button>
+        <div class="paste" data-c="paste-box" hidden>
+          <label class="visually-hidden" for="paste-text">Subtitle text</label>
+          <textarea id="paste-text" data-c="paste" rows="7" spellcheck="false" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;Paste your subtitles here…"></textarea>
+          <button type="button" class="btn" data-c="paste-go">Convert pasted text</button>
+        </div>
+        <p class="error" role="alert" data-c="error" hidden></p>
+
+        <div class="result" data-c="result" hidden>
+          <div class="info" data-c="info"></div>
+          
+          <ul class="warn" data-c="warn" hidden></ul>
+          <div class="opts">
+            <label>Convert to<select data-c="to"></select></label>
+            <label>Line endings<select data-c="eol"><option value="crlf">Windows (CRLF)</option><option value="lf">Mac / Linux (LF)</option></select></label>
+            <label class="check"><input type="checkbox" data-c="bom"> Add UTF-8 BOM</label>
+          </div>
+          <p class="note" data-c="note"></p>
+          <label class="visually-hidden" for="preview">Preview of the converted file</label>
+          <textarea id="preview" class="preview" data-c="preview" rows="12" readonly spellcheck="false"></textarea>
+          <div class="actions">
+            <a class="btn btn-big" data-c="download" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download</span></a>
+            <button type="button" class="btn btn-ghost" data-c="copy">Copy text</button>
+            <button type="button" class="btn btn-ghost" data-c="again">Convert another file</button>
+          </div>
+          <div class="upsell">
+            <div><b>Need to fix timing or text?</b> The free SRT Creator editor has a waveform timeline, sync tools and a quality check that fixes overlaps in one click.</div>
+            <a class="btn btn-ghost" data-c="editor" href="https://creator.srtcreator.com" target="_blank" rel="noopener">Open the full editor →</a>
+          </div>
+        </div>
+        <noscript><p class="error">The converter needs JavaScript. Please enable it, or use the <a href="https://creator.srtcreator.com">SRT Creator editor</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="howto">
+    <div class="wrap">
+      <h2>How to convert a subtitle file</h2>
+      <ol class="steps3"><li><span class="n">01</span><div><h3>Add your file</h3><p>Drop it on the box above, click to choose it, or paste the subtitle text. The format and text encoding are detected automatically.</p></div></li><li><span class="n">02</span><div><h3>Check the result</h3><p>The output format is already selected. Look over the preview, and change line endings or add a BOM if your player needs it.</p></div></li><li><span class="n">03</span><div><h3>Download</h3><p>Click <b>Download</b>. The file keeps its name with the new extension, ready to upload or load into your player.</p></div></li></ol>
+    </div>
+  </section>
+
+  <div class="wrap content">
+    
+<section class="prose">
+  <h2>Which format do you need?</h2>
+  <div class="fmt-table" role="table" aria-label="Subtitle formats and where they are used">
+    <div class="row head" role="row"><span role="columnheader">Format</span><span role="columnheader">Use it for</span></div>
+    <div class="row" role="row"><span role="cell"><b>SRT</b> <code>.srt</code></span><span role="cell">The safe default. VLC, MX Player, Plex, smart TVs, YouTube, Facebook, LinkedIn, Premiere Pro and DaVinci Resolve all accept it.</span></div>
+    <div class="row" role="row"><span role="cell"><b>WebVTT</b> <code>.vtt</code></span><span role="cell">Video on websites: the HTML5 <code>&lt;track&gt;</code> element, Vimeo, JW Player, Video.js and most online course platforms.</span></div>
+    <div class="row" role="row"><span role="cell"><b>ASS / SSA</b> <code>.ass</code></span><span role="cell">Styled subtitles: Aegisub, mpv, and burning subtitles into video with FFmpeg.</span></div>
+    <div class="row" role="row"><span role="cell"><b>SBV</b> <code>.sbv</code></span><span role="cell">Captions downloaded from older YouTube channels. Convert to SRT to use them anywhere else.</span></div>
+    <div class="row" role="row"><span role="cell"><b>Plain text</b> <code>.txt</code></span><span role="cell">A transcript with no timings: for reading, translation, blog posts or show notes.</span></div>
+    <div class="row" role="row"><span role="cell"><b>CSV</b> <code>.csv</code></span><span role="cell">Opens in Excel or Google Sheets, one cue per row, for reviewing or translating with a team.</span></div>
+  </div>
+  <p class="small">Not sure? Choose <b>SRT</b>. It's the most widely supported subtitle format.</p>
+
+  <h2>What gets converted</h2>
+  <p>Every cue keeps its exact start and end time and its text, including line breaks. Italic, bold and underline formatting is carried over wherever the target format supports it. Things a format can't express, like ASS fonts and colours or WebVTT positioning, are dropped cleanly rather than left behind as stray codes.</p>
+  <p>Files in UTF-8, UTF-16 and older Windows encodings are all read correctly, so accented letters and non-Latin scripts don't turn into garbled characters. The downloaded file is always saved as UTF-8.</p>
+</section>
+  </div>
+
+  <section id="faq" class="faq-sec">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>Which subtitle formats can I convert?</summary><p>You can open SRT, WebVTT (.vtt), ASS and SSA, YouTube SBV and plain-text files, and save to SRT, WebVTT, ASS, SBV, plain text or CSV. The input format is detected from the file's contents, so a file with the wrong extension still works.</p></details><details><summary>Is my subtitle file uploaded anywhere?</summary><p>No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads.</p></details><details><summary>Will the timing change when I convert?</summary><p>No. Start and end times are copied exactly. The only exception is ASS, which stores time in hundredths of a second, so times are rounded to the nearest 10 ms when you save as ASS.</p></details><details><summary>My subtitles show strange characters like Ã© or â€™. Can this fix them?</summary><p>Usually, yes. Those characters appear when a file saved in one text encoding is read as another. The converter detects UTF-8, UTF-16 and Windows-1252 and always saves UTF-8. If your player still shows symbols, tick <b>Add UTF-8 BOM</b> before downloading.</p></details><details><summary>Is there a file size or usage limit?</summary><p>No limit on how many files you convert, and no account. Files up to 25 MB are accepted, which covers subtitle files with tens of thousands of lines.</p></details></div>
+    </div>
+  </section>
+
+  <section class="related">
+    <div class="wrap">
+      <h2>More free subtitle tools</h2>
+      <nav class="rels" aria-label="Subtitle converters and tools"><div class="rels-row"><span class="rel-k">Convert</span><a class="rel on" href="/convert/" aria-current="page">All formats</a><a class="rel" href="/convert/srt-to-vtt/">SRT to VTT</a><a class="rel" href="/convert/vtt-to-srt/">VTT to SRT</a><a class="rel" href="/convert/ass-to-srt/">ASS to SRT</a><a class="rel" href="/convert/sbv-to-srt/">SBV to SRT</a><a class="rel" href="/convert/srt-to-txt/">SRT to text</a></div><div class="rels-row"><span class="rel-k">Fix</span><a class="rel" href="/tools/shift-subtitles/">Shift subtitles</a><a class="rel" href="/tools/fix-subtitle-encoding/">Fix encoding</a></div></nav>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="wrap">
+      <h2>Need more than a conversion?</h2>
+      <p>Time cues on a waveform, sync drifting subtitles and fix errors in the free SRT Creator editor.</p>
+      <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. Converted in your browser, nothing is uploaded.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/convert/">Subtitle converter</a>
+      <a href="/tools/shift-subtitles/">Shift subtitles</a>
+      <a href="/tools/fix-subtitle-encoding/">Fix encoding</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/converter.js" defer></script>
+</body>
+</html>

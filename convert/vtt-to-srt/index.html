@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VTT to SRT Converter — Convert WebVTT to SRT Free | SRT Creator</title>
+<meta name="description" content="Convert WebVTT (.vtt) subtitles to SRT for VLC, Premiere Pro, DaVinci Resolve, TVs and editors. Removes VTT-only tags and notes. Free, private, runs in your browser.">
+<link rel="canonical" href="https://www.srtcreator.com/convert/vtt-to-srt/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SRT Creator">
+<meta property="og:title" content="VTT to SRT Converter — Convert WebVTT to SRT Free | SRT Creator">
+<meta property="og:description" content="Convert WebVTT (.vtt) subtitles to SRT for VLC, Premiere Pro, DaVinci Resolve, TVs and editors. Removes VTT-only tags and notes. Free, private, runs in your browser.">
+<meta property="og:url" content="https://www.srtcreator.com/convert/vtt-to-srt/">
+<meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+<link rel="stylesheet" href="/assets/convert.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VTT to SRT Converter", "url": "https://www.srtcreator.com/convert/vtt-to-srt/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert WebVTT (.vtt) subtitles to SRT for VLC, Premiere Pro, DaVinci Resolve, TVs and editors. Removes VTT-only tags and notes. Free, private, runs in your browser.", "publisher": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why won't my .vtt file open in VLC or Premiere Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Many desktop players and editing apps expect SRT, and some fail on VTT-only features like the WEBVTT header, speaker tags or cue settings. Converting to SRT removes all of that, leaving numbered cues with standard timestamps."}}, {"@type": "Question", "name": "Are speaker names kept?", "acceptedAnswer": {"@type": "Answer", "text": "The words spoken are kept, but WebVTT voice tags like <v John> are removed because SRT has no equivalent. To keep names visible, add them to the text in the editor, for example \"JOHN: Hello\"."}}, {"@type": "Question", "name": "Is my subtitle file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads."}}, {"@type": "Question", "name": "Can I convert Zoom or Microsoft Teams transcripts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Zoom and Teams export transcripts as .vtt, and they convert to SRT like any other WebVTT file. To get just the words without timings, choose Plain text as the output instead."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SRT Creator", "item": "https://www.srtcreator.com/"}, {"@type": "ListItem", "position": 2, "name": "Subtitle converter", "item": "https://www.srtcreator.com/convert/"}, {"@type": "ListItem", "position": 3, "name": "VTT to SRT converter", "item": "https://www.srtcreator.com/convert/vtt-to-srt/"}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-412154504');
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="/home">Home</a>
+      <a href="/convert/">Converter</a>
+      <a href="/home#guides">Guides</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/home">SRT Creator</a> / <a href="/convert/">Converter</a> / <span>VTT to SRT</span></p>
+      <h1>VTT to SRT converter</h1>
+      <p class="lede">Convert WebVTT (.vtt) captions, such as those from Zoom, Teams, Vimeo, course platforms or YouTube auto-captions, into a clean .srt file that works in VLC, video editors and TVs.</p>
+      <ul class="trust"><li>Free, no signup</li><li>Nothing is uploaded</li><li>SRT · VTT · ASS · SSA · SBV · TXT</li></ul>
+
+      <div id="converter" class="converter" data-to="srt" data-page="vtt_to_srt">
+        <label class="drop" data-c="drop">
+          <input type="file" data-c="file" class="visually-hidden">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="drop-title">Drop a subtitle file here, or <u>choose a file</u></span>
+          <span class="drop-sub">.srt · .vtt · .ass · .ssa · .sbv · .txt</span>
+        </label>
+        <button type="button" class="linkish" data-c="paste-toggle" aria-expanded="false">Or paste subtitle text</button>
+        <div class="paste" data-c="paste-box" hidden>
+          <label class="visually-hidden" for="paste-text">Subtitle text</label>
+          <textarea id="paste-text" data-c="paste" rows="7" spellcheck="false" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;Paste your subtitles here…"></textarea>
+          <button type="button" class="btn" data-c="paste-go">Convert pasted text</button>
+        </div>
+        <p class="error" role="alert" data-c="error" hidden></p>
+
+        <div class="result" data-c="result" hidden>
+          <div class="info" data-c="info"></div>
+          
+          <ul class="warn" data-c="warn" hidden></ul>
+          <div class="opts">
+            <label>Convert to<select data-c="to"></select></label>
+            <label>Line endings<select data-c="eol"><option value="crlf">Windows (CRLF)</option><option value="lf">Mac / Linux (LF)</option></select></label>
+            <label class="check"><input type="checkbox" data-c="bom"> Add UTF-8 BOM</label>
+          </div>
+          <p class="note" data-c="note"></p>
+          <label class="visually-hidden" for="preview">Preview of the converted file</label>
+          <textarea id="preview" class="preview" data-c="preview" rows="12" readonly spellcheck="false"></textarea>
+          <div class="actions">
+            <a class="btn btn-big" data-c="download" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download</span></a>
+            <button type="button" class="btn btn-ghost" data-c="copy">Copy text</button>
+            <button type="button" class="btn btn-ghost" data-c="again">Convert another file</button>
+          </div>
+          <div class="upsell">
+            <div><b>Need to fix timing or text?</b> The free SRT Creator editor has a waveform timeline, sync tools and a quality check that fixes overlaps in one click.</div>
+            <a class="btn btn-ghost" data-c="editor" href="https://creator.srtcreator.com" target="_blank" rel="noopener">Open the full editor →</a>
+          </div>
+        </div>
+        <noscript><p class="error">The converter needs JavaScript. Please enable it, or use the <a href="https://creator.srtcreator.com">SRT Creator editor</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="howto">
+    <div class="wrap">
+      <h2>How to convert VTT to SRT</h2>
+      <ol class="steps3"><li><span class="n">01</span><div><h3>Add your file</h3><p>Drop it on the box above, click to choose it, or paste the subtitle text. The format and text encoding are detected automatically.</p></div></li><li><span class="n">02</span><div><h3>Check the result</h3><p>The output format is already selected. Look over the preview, and change line endings or add a BOM if your player needs it.</p></div></li><li><span class="n">03</span><div><h3>Download</h3><p>Click <b>Download</b>. The file keeps its name with the new extension, ready to upload or load into your player.</p></div></li></ol>
+    </div>
+  </section>
+
+  <div class="wrap content">
+    
+<section class="prose">
+  <h2>What the converter cleans up</h2>
+  <p>VTT files downloaded from websites and meeting tools often contain extras that SRT players show as junk. They're handled for you:</p>
+  <ul>
+    <li><b>Header, NOTE, STYLE and REGION blocks</b> are removed. They aren't part of SRT.</li>
+    <li><b>Speaker and class tags</b> like <code>&lt;v Sarah&gt;</code> or <code>&lt;c.yellow&gt;</code> are stripped, while the spoken text is kept.</li>
+    <li><b>Word-level timestamps</b> such as <code>&lt;00:00:01.200&gt;</code>, which auto-captions add for karaoke-style highlighting, are removed.</li>
+    <li><b>HTML entities</b> like <code>&amp;amp;</code> and <code>&amp;lt;</code> become normal characters.</li>
+    <li><b>Short timestamps</b> without hours (<code>01:02.500</code>) are expanded to full SRT time (<code>00:01:02,500</code>), and the cues are numbered.</li>
+    <li><b>Captions placed at the top</b> keep that position as <code>{\an8}</code>, which VLC, MX Player and most TVs understand.</li>
+  </ul>
+
+  <h2>Auto-captions with repeated lines</h2>
+  <p>Some auto-generated captions, YouTube's in particular, show each line twice as it scrolls up. The converter keeps the timing exactly as it is in the file. If you want to merge the duplicates or tidy line lengths, open the SRT in the <a href="https://creator.srtcreator.com">full editor</a>, which has tools for both.</p>
+</section>
+  </div>
+
+  <section id="faq" class="faq-sec">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>Why won't my .vtt file open in VLC or Premiere Pro?</summary><p>Many desktop players and editing apps expect SRT, and some fail on VTT-only features like the WEBVTT header, speaker tags or cue settings. Converting to SRT removes all of that, leaving numbered cues with standard timestamps.</p></details><details><summary>Are speaker names kept?</summary><p>The words spoken are kept, but WebVTT voice tags like <code>&lt;v John&gt;</code> are removed because SRT has no equivalent. To keep names visible, add them to the text in the editor, for example "JOHN: Hello".</p></details><details><summary>Is my subtitle file uploaded anywhere?</summary><p>No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads.</p></details><details><summary>Can I convert Zoom or Microsoft Teams transcripts?</summary><p>Yes. Zoom and Teams export transcripts as .vtt, and they convert to SRT like any other WebVTT file. To get just the words without timings, choose <b>Plain text</b> as the output instead.</p></details></div>
+    </div>
+  </section>
+
+  <section class="related">
+    <div class="wrap">
+      <h2>More free subtitle tools</h2>
+      <nav class="rels" aria-label="Subtitle converters and tools"><div class="rels-row"><span class="rel-k">Convert</span><a class="rel" href="/convert/">All formats</a><a class="rel" href="/convert/srt-to-vtt/">SRT to VTT</a><a class="rel on" href="/convert/vtt-to-srt/" aria-current="page">VTT to SRT</a><a class="rel" href="/convert/ass-to-srt/">ASS to SRT</a><a class="rel" href="/convert/sbv-to-srt/">SBV to SRT</a><a class="rel" href="/convert/srt-to-txt/">SRT to text</a></div><div class="rels-row"><span class="rel-k">Fix</span><a class="rel" href="/tools/shift-subtitles/">Shift subtitles</a><a class="rel" href="/tools/fix-subtitle-encoding/">Fix encoding</a></div></nav>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="wrap">
+      <h2>Need more than a conversion?</h2>
+      <p>Time cues on a waveform, sync drifting subtitles and fix errors in the free SRT Creator editor.</p>
+      <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. Converted in your browser, nothing is uploaded.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/convert/">Subtitle converter</a>
+      <a href="/tools/shift-subtitles/">Shift subtitles</a>
+      <a href="/tools/fix-subtitle-encoding/">Fix encoding</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/converter.js" defer></script>
+</body>
+</html>

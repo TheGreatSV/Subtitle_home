@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRT to Text Converter — Remove Timestamps from SRT | SRT Creator</title>
+<meta name="description" content="Convert SRT subtitles to plain text: removes numbers, timestamps and formatting tags, leaving a clean transcript. Works with VTT, ASS and SBV too. Free, private, in your browser.">
+<link rel="canonical" href="https://www.srtcreator.com/convert/srt-to-txt/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SRT Creator">
+<meta property="og:title" content="SRT to Text Converter — Remove Timestamps from SRT | SRT Creator">
+<meta property="og:description" content="Convert SRT subtitles to plain text: removes numbers, timestamps and formatting tags, leaving a clean transcript. Works with VTT, ASS and SBV too. Free, private, in your browser.">
+<meta property="og:url" content="https://www.srtcreator.com/convert/srt-to-txt/">
+<meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+<link rel="stylesheet" href="/assets/convert.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SRT to text Converter", "url": "https://www.srtcreator.com/convert/srt-to-txt/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert SRT subtitles to plain text: removes numbers, timestamps and formatting tags, leaving a clean transcript. Works with VTT, ASS and SBV too. Free, private, in your browser.", "publisher": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I remove timestamps from an SRT file?", "acceptedAnswer": {"@type": "Answer", "text": "Drop the .srt file above. Plain text is already selected as the output, so click Download. The resulting .txt has the numbers, timestamps and formatting tags removed, with one caption per line."}}, {"@type": "Question", "name": "Can I turn the text back into subtitles later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A plain-text file has no timings, so the times have to be added again. Open the .txt in the full editor: each line becomes a cue with estimated timing that you can adjust against your video."}}, {"@type": "Question", "name": "Is my subtitle file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads."}}, {"@type": "Question", "name": "Does it work with VTT, ASS and SBV files too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Any supported subtitle file can be converted to plain text. The converter detects the format automatically and removes that format's own codes, such as VTT speaker tags or ASS styling."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SRT Creator", "item": "https://www.srtcreator.com/"}, {"@type": "ListItem", "position": 2, "name": "Subtitle converter", "item": "https://www.srtcreator.com/convert/"}, {"@type": "ListItem", "position": 3, "name": "SRT to text converter", "item": "https://www.srtcreator.com/convert/srt-to-txt/"}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-412154504');
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="/home">Home</a>
+      <a href="/convert/">Converter</a>
+      <a href="/home#guides">Guides</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/home">SRT Creator</a> / <a href="/convert/">Converter</a> / <span>SRT to text</span></p>
+      <h1>SRT to text converter</h1>
+      <p class="lede">Remove the numbers, timestamps and tags from an SRT file and keep just the words, as a clean transcript you can read, translate, quote or publish.</p>
+      <ul class="trust"><li>Free, no signup</li><li>Nothing is uploaded</li><li>SRT · VTT · ASS · SSA · SBV · TXT</li></ul>
+
+      <div id="converter" class="converter" data-to="txt" data-page="srt_to_txt">
+        <label class="drop" data-c="drop">
+          <input type="file" data-c="file" class="visually-hidden">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="drop-title">Drop a subtitle file here, or <u>choose a file</u></span>
+          <span class="drop-sub">.srt · .vtt · .ass · .ssa · .sbv · .txt</span>
+        </label>
+        <button type="button" class="linkish" data-c="paste-toggle" aria-expanded="false">Or paste subtitle text</button>
+        <div class="paste" data-c="paste-box" hidden>
+          <label class="visually-hidden" for="paste-text">Subtitle text</label>
+          <textarea id="paste-text" data-c="paste" rows="7" spellcheck="false" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;Paste your subtitles here…"></textarea>
+          <button type="button" class="btn" data-c="paste-go">Convert pasted text</button>
+        </div>
+        <p class="error" role="alert" data-c="error" hidden></p>
+
+        <div class="result" data-c="result" hidden>
+          <div class="info" data-c="info"></div>
+          
+          <ul class="warn" data-c="warn" hidden></ul>
+          <div class="opts">
+            <label>Convert to<select data-c="to"></select></label>
+            <label>Line endings<select data-c="eol"><option value="crlf">Windows (CRLF)</option><option value="lf">Mac / Linux (LF)</option></select></label>
+            <label class="check"><input type="checkbox" data-c="bom"> Add UTF-8 BOM</label>
+          </div>
+          <p class="note" data-c="note"></p>
+          <label class="visually-hidden" for="preview">Preview of the converted file</label>
+          <textarea id="preview" class="preview" data-c="preview" rows="12" readonly spellcheck="false"></textarea>
+          <div class="actions">
+            <a class="btn btn-big" data-c="download" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download</span></a>
+            <button type="button" class="btn btn-ghost" data-c="copy">Copy text</button>
+            <button type="button" class="btn btn-ghost" data-c="again">Convert another file</button>
+          </div>
+          <div class="upsell">
+            <div><b>Need to fix timing or text?</b> The free SRT Creator editor has a waveform timeline, sync tools and a quality check that fixes overlaps in one click.</div>
+            <a class="btn btn-ghost" data-c="editor" href="https://creator.srtcreator.com" target="_blank" rel="noopener">Open the full editor →</a>
+          </div>
+        </div>
+        <noscript><p class="error">The converter needs JavaScript. Please enable it, or use the <a href="https://creator.srtcreator.com">SRT Creator editor</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="howto">
+    <div class="wrap">
+      <h2>How to convert SRT to plain text</h2>
+      <ol class="steps3"><li><span class="n">01</span><div><h3>Add your file</h3><p>Drop it on the box above, click to choose it, or paste the subtitle text. The format and text encoding are detected automatically.</p></div></li><li><span class="n">02</span><div><h3>Check the result</h3><p>The output format is already selected. Look over the preview, and change line endings or add a BOM if your player needs it.</p></div></li><li><span class="n">03</span><div><h3>Download</h3><p>Click <b>Download</b>. The file keeps its name with the new extension, ready to upload or load into your player.</p></div></li></ol>
+    </div>
+  </section>
+
+  <div class="wrap content">
+    
+<section class="prose">
+  <h2>What you get</h2>
+  <div class="compare">
+    <div><span class="mono-label">Before (SRT)</span><pre><code>14
+00:01:12,040 --&gt; 00:01:14,900
+&lt;i&gt;We walked until
+the sky started to glow.&lt;/i&gt;
+
+15
+00:01:15,200 --&gt; 00:01:17,000
+Then we waited.</code></pre></div>
+    <div><span class="mono-label">After (TXT)</span><pre><code>We walked until the sky started to glow.
+Then we waited.</code></pre></div>
+  </div>
+  <ul>
+    <li><b>Removed:</b> cue numbers, all timestamps, and tags like <code>&lt;i&gt;</code>, <code>&lt;font&gt;</code> or <code>{\an8}</code>.</li>
+    <li><b>Joined:</b> a caption split over two lines becomes one line of text, so sentences read naturally.</li>
+    <li><b>One caption per line:</b> easy to scan, paste into a document or count words.</li>
+  </ul>
+
+  <h2>Common uses</h2>
+  <ul>
+    <li><b>Transcripts</b> for podcasts, interviews and lectures, or blog posts written from your videos.</li>
+    <li><b>Translation:</b> send only the words to a translator, or paste them into a translation tool.</li>
+    <li><b>Proofreading</b> without timecodes getting in the way.</li>
+    <li><b>Show notes, quotes and descriptions</b> for YouTube, podcasts and social posts.</li>
+  </ul>
+  <p>Need the timings kept? Choose <b>CSV</b> as the output to get a spreadsheet with start time, end time and text in separate columns.</p>
+</section>
+  </div>
+
+  <section id="faq" class="faq-sec">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>How do I remove timestamps from an SRT file?</summary><p>Drop the .srt file above. Plain text is already selected as the output, so click <b>Download</b>. The resulting .txt has the numbers, timestamps and formatting tags removed, with one caption per line.</p></details><details><summary>Can I turn the text back into subtitles later?</summary><p>Yes. A plain-text file has no timings, so the times have to be added again. Open the .txt in the <a href="https://creator.srtcreator.com">full editor</a>: each line becomes a cue with estimated timing that you can adjust against your video.</p></details><details><summary>Is my subtitle file uploaded anywhere?</summary><p>No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads.</p></details><details><summary>Does it work with VTT, ASS and SBV files too?</summary><p>Yes. Any supported subtitle file can be converted to plain text. The converter detects the format automatically and removes that format's own codes, such as VTT speaker tags or ASS styling.</p></details></div>
+    </div>
+  </section>
+
+  <section class="related">
+    <div class="wrap">
+      <h2>More free subtitle tools</h2>
+      <nav class="rels" aria-label="Subtitle converters and tools"><div class="rels-row"><span class="rel-k">Convert</span><a class="rel" href="/convert/">All formats</a><a class="rel" href="/convert/srt-to-vtt/">SRT to VTT</a><a class="rel" href="/convert/vtt-to-srt/">VTT to SRT</a><a class="rel" href="/convert/ass-to-srt/">ASS to SRT</a><a class="rel" href="/convert/sbv-to-srt/">SBV to SRT</a><a class="rel on" href="/convert/srt-to-txt/" aria-current="page">SRT to text</a></div><div class="rels-row"><span class="rel-k">Fix</span><a class="rel" href="/tools/shift-subtitles/">Shift subtitles</a><a class="rel" href="/tools/fix-subtitle-encoding/">Fix encoding</a></div></nav>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="wrap">
+      <h2>Need more than a conversion?</h2>
+      <p>Time cues on a waveform, sync drifting subtitles and fix errors in the free SRT Creator editor.</p>
+      <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. Converted in your browser, nothing is uploaded.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/convert/">Subtitle converter</a>
+      <a href="/tools/shift-subtitles/">Shift subtitles</a>
+      <a href="/tools/fix-subtitle-encoding/">Fix encoding</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/converter.js" defer></script>
+</body>
+</html>

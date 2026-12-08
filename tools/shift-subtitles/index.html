@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shift Subtitles Online — Fix Out-of-Sync SRT Timing | SRT Creator</title>
+<meta name="description" content="Subtitles too early or too late? Shift SRT, VTT, ASS or SBV timing by any amount, or set when the first line appears. Free, instant, private: works in your browser.">
+<link rel="canonical" href="https://www.srtcreator.com/tools/shift-subtitles/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SRT Creator">
+<meta property="og:title" content="Shift Subtitles Online — Fix Out-of-Sync SRT Timing | SRT Creator">
+<meta property="og:description" content="Subtitles too early or too late? Shift SRT, VTT, ASS or SBV timing by any amount, or set when the first line appears. Free, instant, private: works in your browser.">
+<meta property="og:url" content="https://www.srtcreator.com/tools/shift-subtitles/">
+<meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+<link rel="stylesheet" href="/assets/convert.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shift subtitle timing", "url": "https://www.srtcreator.com/tools/shift-subtitles/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Subtitles too early or too late? Shift SRT, VTT, ASS or SBV timing by any amount, or set when the first line appears. Free, instant, private: works in your browser.", "publisher": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I know how many seconds to shift?", "acceptedAnswer": {"@type": "Answer", "text": "Pause the video on a clear line of dialogue and compare when it's spoken with when its subtitle appears. The difference is the amount. Or use Set the first subtitle's time: enter when the first line is actually spoken, and the tool calculates the shift."}}, {"@type": "Question", "name": "Can I enter milliseconds or a full timecode?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type seconds like 2.5 or -0.75, or a time like 00:00:02,500 or 1:02.5. A minus sign always means earlier, whichever direction button is selected."}}, {"@type": "Question", "name": "What happens to subtitles that would start before 0:00?", "acceptedAnswer": {"@type": "Answer", "text": "A subtitle that would start before the beginning of the video is trimmed to start at 0:00. One that would end before 0:00 entirely is removed, and the tool tells you how many were affected."}}, {"@type": "Question", "name": "Can't I just change the subtitle delay in VLC?", "acceptedAnswer": {"@type": "Answer", "text": "You can. In VLC the G and H keys move subtitles by 50 ms while you watch, but the change is lost when you close the video, and other players and TVs don't see it. Shifting the file fixes it permanently, everywhere."}}, {"@type": "Question", "name": "Is my subtitle file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SRT Creator", "item": "https://www.srtcreator.com/"}, {"@type": "ListItem", "position": 2, "name": "Shift subtitle timing", "item": "https://www.srtcreator.com/tools/shift-subtitles/"}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-412154504');
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="/home">Home</a>
+      <a href="/convert/">Converter</a>
+      <a href="/home#guides">Guides</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/home">SRT Creator</a> / <span>Shift subtitles</span></p>
+      <h1>Shift subtitle timing</h1>
+      <p class="lede">Subtitles appearing too early or too late? Move every line by the same amount, or just tell us when the first line should appear. Works with SRT, VTT, ASS and SBV, and keeps the file's format.</p>
+      <ul class="trust"><li>Free, no signup</li><li>Nothing is uploaded</li><li>SRT · VTT · ASS · SSA · SBV · TXT</li></ul>
+
+      <div id="converter" class="converter" data-event="subtitle_tool_use" data-page="shift_subtitles">
+        <label class="drop" data-c="drop">
+          <input type="file" data-c="file" class="visually-hidden">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="drop-title">Drop a subtitle file here, or <u>choose a file</u></span>
+          <span class="drop-sub">.srt · .vtt · .ass · .ssa · .sbv · .txt</span>
+        </label>
+        <button type="button" class="linkish" data-c="paste-toggle" aria-expanded="false">Or paste subtitle text</button>
+        <div class="paste" data-c="paste-box" hidden>
+          <label class="visually-hidden" for="paste-text">Subtitle text</label>
+          <textarea id="paste-text" data-c="paste" rows="7" spellcheck="false" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;Paste your subtitles here…"></textarea>
+          <button type="button" class="btn" data-c="paste-go">Convert pasted text</button>
+        </div>
+        <p class="error" role="alert" data-c="error" hidden></p>
+
+        <div class="result" data-c="result" hidden>
+          <div class="info" data-c="info"></div>
+          <div class="tool-panel">
+            <div class="seg" role="group" aria-label="How to shift">
+              <button type="button" data-mode="amount" aria-pressed="true">Move by an amount</button>
+              <button type="button" data-mode="first" aria-pressed="false">Set the first subtitle's time</button>
+            </div>
+            <div data-panel="amount">
+              <div class="tp-row">
+                <label class="tp-field">How much<input type="text" data-s="amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 2.5 or 00:00:02,500"></label>
+                <div class="seg" role="group" aria-label="Direction">
+                  <button type="button" data-dir="1" aria-pressed="true">Later <small>subtitles are too early</small></button>
+                  <button type="button" data-dir="-1" aria-pressed="false">Earlier <small>subtitles are too late</small></button>
+                </div>
+              </div>
+              <div class="quick" aria-label="Quick amounts"><span class="tp-label">Quick</span><button type="button" data-quick="0.5">0.5 s</button><button type="button" data-quick="1">1 s</button><button type="button" data-quick="2">2 s</button><button type="button" data-quick="5">5 s</button><button type="button" data-quick="10">10 s</button><button type="button" data-quick="60">1 min</button></div>
+              <label class="check from"><input type="checkbox" data-s="from-on"> Only move subtitles from <input type="text" data-s="from-at" placeholder="00:10:00" autocomplete="off" disabled aria-label="Start time for the shift"> onward</label>
+            </div>
+            <div data-panel="first" hidden>
+              <p class="tp-hint" data-s="first-line"></p>
+              <label class="tp-field">It should start at<input type="text" data-s="target" autocomplete="off" placeholder="00:00:12,500"></label>
+              <p class="tp-hint">Play the video, note when the first line is spoken, and enter that time. Every subtitle moves by the same amount.</p>
+            </div>
+            <p class="tp-err" data-s="amount-err" role="alert" hidden></p>
+            <p class="tp-summary" data-s="summary" aria-live="polite"></p>
+          </div>
+          <ul class="warn" data-c="warn" hidden></ul>
+          <div class="opts">
+            <label>Save as<select data-c="to"></select></label>
+            <label>Line endings<select data-c="eol"><option value="crlf">Windows (CRLF)</option><option value="lf">Mac / Linux (LF)</option></select></label>
+            <label class="check"><input type="checkbox" data-c="bom"> Add UTF-8 BOM</label>
+          </div>
+          <p class="note" data-c="note"></p>
+          <label class="visually-hidden" for="preview">Preview of the converted file</label>
+          <textarea id="preview" class="preview" data-c="preview" rows="12" readonly spellcheck="false"></textarea>
+          <div class="actions">
+            <a class="btn btn-big" data-c="download" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download</span></a>
+            <button type="button" class="btn btn-ghost" data-c="copy">Copy text</button>
+            <button type="button" class="btn btn-ghost" data-c="again">Shift another file</button>
+          </div>
+          <div class="upsell">
+            <div><b>Need to fix timing or text?</b> The free SRT Creator editor has a waveform timeline, sync tools and a quality check that fixes overlaps in one click.</div>
+            <a class="btn btn-ghost" data-c="editor" href="https://creator.srtcreator.com" target="_blank" rel="noopener">Open the full editor →</a>
+          </div>
+        </div>
+        <noscript><p class="error">The converter needs JavaScript. Please enable it, or use the <a href="https://creator.srtcreator.com">SRT Creator editor</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="howto">
+    <div class="wrap">
+      <h2>How to shift subtitles</h2>
+      <ol class="steps3"><li><span class="n">01</span><div><h3>Add your subtitle file</h3><p>Drop it on the box above, choose it, or paste the text. SRT, VTT, ASS/SSA and SBV all work.</p></div></li><li><span class="n">02</span><div><h3>Choose how far to move it</h3><p>Enter an amount and pick <b>Later</b> or <b>Earlier</b>, or switch to <b>Set the first subtitle's time</b> and type when the first line is spoken.</p></div></li><li><span class="n">03</span><div><h3>Download the fixed file</h3><p>Check the preview, then download. The file keeps its name and format, ready to load into your player.</p></div></li></ol>
+    </div>
+  </section>
+
+  <div class="wrap content">
+    
+<section class="prose">
+  <h2>Later or earlier: which way?</h2>
+  <div class="fmt-table" role="table" aria-label="Which way to shift subtitles">
+    <div class="row head" role="row"><span role="columnheader">What you see</span><span role="columnheader">What to do</span></div>
+    <div class="row" role="row"><span role="cell">The subtitle appears <b>before</b> the person speaks</span><span role="cell">Move it <b>later</b> (a positive amount)</span></div>
+    <div class="row" role="row"><span role="cell">The subtitle appears <b>after</b> the person speaks</span><span role="cell">Move it <b>earlier</b> (a negative amount)</span></div>
+  </div>
+  <p><b>Finding the amount:</b> play the video and pause on a clear line of dialogue. Note when it's spoken (say 00:05:12) and when its subtitle appears (say 00:05:14.5). The difference, 2.5 seconds, is how far to move the subtitles. Here the subtitle is late, so move it 2.5 s earlier.</p>
+  <p>Easier still: switch to <b>Set the first subtitle's time</b>, type when the first line is actually spoken, and the tool works out the amount for you.</p>
+
+  <h2>Shift only part of the file</h2>
+  <p>If the subtitles are fine at the start but go wrong after a certain point, for example after an intro, a recap or an ad break that was cut from your copy of the video, tick <b>Only move subtitles from … onward</b>. Enter the time where they go out of sync. Everything before that point stays exactly as it was.</p>
+
+  <h2>When shifting isn't enough</h2>
+  <p>Shifting moves every line by the same amount. If the subtitles start in sync but slowly drift further out as the video plays, the file was made for a different frame rate or a different cut of the video, and a single shift can't fix it. Open the file in the <a href="https://creator.srtcreator.com">full editor</a> and use <b>Tools → Frame rate</b> (for example 23.976 → 25 fps) or <b>Two-point sync</b>, which lines up one subtitle near the start and one near the end.</p>
+</section>
+  </div>
+
+  <section id="faq" class="faq-sec">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>How do I know how many seconds to shift?</summary><p>Pause the video on a clear line of dialogue and compare when it's spoken with when its subtitle appears. The difference is the amount. Or use <b>Set the first subtitle's time</b>: enter when the first line is actually spoken, and the tool calculates the shift.</p></details><details><summary>Can I enter milliseconds or a full timecode?</summary><p>Yes. Type seconds like <code>2.5</code> or <code>-0.75</code>, or a time like <code>00:00:02,500</code> or <code>1:02.5</code>. A minus sign always means earlier, whichever direction button is selected.</p></details><details><summary>What happens to subtitles that would start before 0:00?</summary><p>A subtitle that would start before the beginning of the video is trimmed to start at 0:00. One that would end before 0:00 entirely is removed, and the tool tells you how many were affected.</p></details><details><summary>Can't I just change the subtitle delay in VLC?</summary><p>You can. In VLC the <b>G</b> and <b>H</b> keys move subtitles by 50 ms while you watch, but the change is lost when you close the video, and other players and TVs don't see it. Shifting the file fixes it permanently, everywhere.</p></details><details><summary>Is my subtitle file uploaded anywhere?</summary><p>No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads.</p></details></div>
+    </div>
+  </section>
+
+  <section class="related">
+    <div class="wrap">
+      <h2>More free subtitle tools</h2>
+      <nav class="rels" aria-label="Subtitle converters and tools"><div class="rels-row"><span class="rel-k">Convert</span><a class="rel" href="/convert/">All formats</a><a class="rel" href="/convert/srt-to-vtt/">SRT to VTT</a><a class="rel" href="/convert/vtt-to-srt/">VTT to SRT</a><a class="rel" href="/convert/ass-to-srt/">ASS to SRT</a><a class="rel" href="/convert/sbv-to-srt/">SBV to SRT</a><a class="rel" href="/convert/srt-to-txt/">SRT to text</a></div><div class="rels-row"><span class="rel-k">Fix</span><a class="rel on" href="/tools/shift-subtitles/" aria-current="page">Shift subtitles</a><a class="rel" href="/tools/fix-subtitle-encoding/">Fix encoding</a></div></nav>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="wrap">
+      <h2>Need more than a quick fix?</h2>
+      <p>Time cues on a waveform, sync drifting subtitles and fix errors in the free SRT Creator editor.</p>
+      <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. Converted in your browser, nothing is uploaded.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/convert/">Subtitle converter</a>
+      <a href="/tools/shift-subtitles/">Shift subtitles</a>
+      <a href="/tools/fix-subtitle-encoding/">Fix encoding</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/shift.js" defer></script>
+</body>
+</html>

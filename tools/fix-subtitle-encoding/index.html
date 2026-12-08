@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fix Subtitle Encoding — Repair Garbled SRT Characters to UTF-8 | SRT Creator</title>
+<meta name="description" content="Subtitles showing Ã©, Ð¿Ñ€Ð¸, Ïðèâåò or ? instead of letters? Detect the right encoding (Arabic, Cyrillic, Chinese, Greek, Turkish and more) and save as UTF-8. Free, private.">
+<link rel="canonical" href="https://www.srtcreator.com/tools/fix-subtitle-encoding/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SRT Creator">
+<meta property="og:title" content="Fix Subtitle Encoding — Repair Garbled SRT Characters to UTF-8 | SRT Creator">
+<meta property="og:description" content="Subtitles showing Ã©, Ð¿Ñ€Ð¸, Ïðèâåò or ? instead of letters? Detect the right encoding (Arabic, Cyrillic, Chinese, Greek, Turkish and more) and save as UTF-8. Free, private.">
+<meta property="og:url" content="https://www.srtcreator.com/tools/fix-subtitle-encoding/">
+<meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+<link rel="stylesheet" href="/assets/convert.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fix subtitle encoding", "url": "https://www.srtcreator.com/tools/fix-subtitle-encoding/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Subtitles showing Ã©, Ð¿Ñ€Ð¸, Ïðèâåò or ? instead of letters? Detect the right encoding (Arabic, Cyrillic, Chinese, Greek, Turkish and more) and save as UTF-8. Free, private.", "publisher": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What encoding should subtitle files use?", "acceptedAnswer": {"@type": "Answer", "text": "UTF-8. It covers every language, and every modern player, TV, streaming site and editor supports it. That's why this tool always saves UTF-8, whichever encoding the original file used."}}, {"@type": "Question", "name": "My subtitles look fine on my computer but not on my TV. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Many TVs and media boxes only recognise UTF-8 when the file starts with a byte-order mark (BOM). Keep Add UTF-8 BOM ticked when you download. It's on by default on this page."}}, {"@type": "Question", "name": "How do I fix the encoding in VLC instead?", "acceptedAnswer": {"@type": "Answer", "text": "In VLC, go to Tools → Preferences → Subtitles / OSD and set Default encoding to your language. That only affects VLC on that computer, though. Fixing the file here works in every player."}}, {"@type": "Question", "name": "The text is still wrong with every encoding. What now?", "acceptedAnswer": {"@type": "Answer", "text": "The file may have been damaged by an earlier wrong conversion, with letters already replaced by ?, or it may use an old non-Unicode font for Indian scripts. In both cases the original letters are no longer in the file, so try to find another copy of the subtitles."}}, {"@type": "Question", "name": "Is my subtitle file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SRT Creator", "item": "https://www.srtcreator.com/"}, {"@type": "ListItem", "position": 2, "name": "Fix subtitle encoding", "item": "https://www.srtcreator.com/tools/fix-subtitle-encoding/"}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-412154504');
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="/home">Home</a>
+      <a href="/convert/">Converter</a>
+      <a href="/home#guides">Guides</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/home">SRT Creator</a> / <span>Fix encoding</span></p>
+      <h1>Fix subtitle encoding</h1>
+      <p class="lede">Subtitles showing <code>Ã©</code>, <code>Ïðèâåò</code>, <code>ÇáÓáÇã</code> or question marks instead of letters? Drop the file here. The right encoding is detected automatically, and you can pick another until the text reads correctly. Then save it as UTF-8.</p>
+      <ul class="trust"><li>Free, no signup</li><li>Nothing is uploaded</li><li>SRT · VTT · ASS · SSA · SBV · TXT</li></ul>
+
+      <div id="converter" class="converter" data-event="subtitle_tool_use" data-page="fix_encoding">
+        <label class="drop" data-c="drop">
+          <input type="file" data-c="file" class="visually-hidden">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="drop-title">Drop a subtitle file here, or <u>choose a file</u></span>
+          <span class="drop-sub">.srt · .vtt · .ass · .ssa · .sbv · .txt</span>
+        </label>
+        <button type="button" class="linkish" data-c="paste-toggle" aria-expanded="false">Or paste subtitle text</button>
+        <div class="paste" data-c="paste-box" hidden>
+          <label class="visually-hidden" for="paste-text">Subtitle text</label>
+          <textarea id="paste-text" data-c="paste" rows="7" spellcheck="false" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;Paste your subtitles here…"></textarea>
+          <button type="button" class="btn" data-c="paste-go">Convert pasted text</button>
+        </div>
+        <p class="error" role="alert" data-c="error" hidden></p>
+
+        <div class="result" data-c="result" hidden>
+          <div class="info" data-c="info"></div>
+          <div class="tool-panel">
+            <div class="tp-row">
+              <label class="tp-field">Read the file as<select data-e="encoding"></select></label>
+              <p class="tp-hint" data-e="enc-note"></p>
+            </div>
+            <div class="enc-chips"><span class="tp-label">Best matches</span><div data-e="chips"></div></div>
+            <div class="sample-wrap"><span class="tp-label">How the text looks</span><div class="sample" data-e="sample" dir="auto"></div></div>
+            <label class="check" data-e="repair-box" hidden><input type="checkbox" data-e="repair" checked> Repair double-encoded characters (<code>Ã©</code> → <code>é</code>)</label>
+            <p class="tp-hint">If the text above still looks wrong, pick a different match or choose your language's encoding. When it reads correctly, download it. The file is saved as UTF-8.</p>
+          </div>
+          <ul class="warn" data-c="warn" hidden></ul>
+          <div class="opts">
+            <label>Save as<select data-c="to"></select></label>
+            <label>Line endings<select data-c="eol"><option value="crlf">Windows (CRLF)</option><option value="lf">Mac / Linux (LF)</option></select></label>
+            <label class="check"><input type="checkbox" data-c="bom"> Add UTF-8 BOM</label>
+          </div>
+          <p class="note" data-c="note"></p>
+          <label class="visually-hidden" for="preview">Preview of the converted file</label>
+          <textarea id="preview" class="preview" data-c="preview" rows="12" readonly spellcheck="false"></textarea>
+          <div class="actions">
+            <a class="btn btn-big" data-c="download" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download</span></a>
+            <button type="button" class="btn btn-ghost" data-c="copy">Copy text</button>
+            <button type="button" class="btn btn-ghost" data-c="again">Fix another file</button>
+          </div>
+          <div class="upsell">
+            <div><b>Need to fix timing or text?</b> The free SRT Creator editor has a waveform timeline, sync tools and a quality check that fixes overlaps in one click.</div>
+            <a class="btn btn-ghost" data-c="editor" href="https://creator.srtcreator.com" target="_blank" rel="noopener">Open the full editor →</a>
+          </div>
+        </div>
+        <noscript><p class="error">The converter needs JavaScript. Please enable it, or use the <a href="https://creator.srtcreator.com">SRT Creator editor</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="howto">
+    <div class="wrap">
+      <h2>How to fix garbled subtitles</h2>
+      <ol class="steps3"><li><span class="n">01</span><div><h3>Add the garbled file</h3><p>Drop the subtitle file on the box above. Its original bytes are re-read using the encoding that gives the most readable text.</p></div></li><li><span class="n">02</span><div><h3>Check that the text reads correctly</h3><p>Look at the sample. If it's still wrong, tap one of the suggested matches or choose your language's encoding from the list.</p></div></li><li><span class="n">03</span><div><h3>Download as UTF-8</h3><p>Download the fixed file. It's saved as UTF-8, which every modern player, TV and website supports.</p></div></li></ol>
+    </div>
+  </section>
+
+  <div class="wrap content">
+    
+<section class="prose">
+  <h2>Why subtitles turn into strange characters</h2>
+  <p>A subtitle file is stored as bytes, and the <b>encoding</b> says which letter each byte means. Older subtitle files often use a regional encoding, like Windows-1251 for Russian or Windows-1256 for Arabic. When a player assumes a different one, every letter outside basic English comes out wrong. The words are all still in the file; they're just being read with the wrong table.</p>
+
+  <div class="fmt-table" role="table" aria-label="Garbled subtitle patterns and their causes">
+    <div class="row head" role="row"><span role="columnheader">What you see</span><span role="columnheader">What it usually means</span></div>
+    <div class="row" role="row"><span role="cell"><code>CafÃ©</code>, <code>donâ€™t</code></span><span role="cell">A UTF-8 file read as Western European. Turn on <b>Repair double-encoded characters</b> if the file was saved that way.</span></div>
+    <div class="row" role="row"><span role="cell"><code>Ïðèâåò</code>, <code>Ñïàñèáî</code></span><span role="cell">Russian or another Cyrillic language in Windows-1251.</span></div>
+    <div class="row" role="row"><span role="cell"><code>ÇáÓáÇã Úáíßã</code></span><span role="cell">Arabic or Persian in Windows-1256.</span></div>
+    <div class="row" role="row"><span role="cell"><code>Ãåéá óïõ</code></span><span role="cell">Greek in Windows-1253.</span></div>
+    <div class="row" role="row"><span role="cell"><code>Günaydýn</code>, <code>Þimdi</code></span><span role="cell">Turkish in Windows-1254.</span></div>
+    <div class="row" role="row"><span role="cell"><code>ÄãºÃ</code>, <code>���</code></span><span role="cell">Chinese, Japanese or Korean (GBK, Big5, Shift_JIS or EUC-KR).</span></div>
+  </div>
+
+  <h2>Supported encodings</h2>
+  <p>UTF-8 and UTF-16, Western and Central European, Cyrillic (Windows-1251, KOI8-R, KOI8-U, DOS 866), Greek, Turkish, Hebrew, Arabic and Persian, Baltic, Vietnamese, Thai, Chinese (GBK/GB18030 and Big5), Japanese (Shift_JIS and EUC-JP) and Korean (EUC-KR). The fixed file is always saved as UTF-8, the encoding every modern player expects.</p>
+
+  <h2>Malayalam, Hindi, Tamil and other Indian languages</h2>
+  <p>Subtitles in Indian scripts are normally already UTF-8, so if they look broken, the usual cause is the player's font or settings rather than the file. Save the file here with <b>Add UTF-8 BOM</b> ticked, which helps TVs and older players recognise it. Very old Malayalam or Tamil subtitles typed with ASCII-based fonts (where the file shows English letters like <code>aebmfw</code>) aren't an encoding problem: they need a font converter to become Unicode, which this tool doesn't do.</p>
+</section>
+  </div>
+
+  <section id="faq" class="faq-sec">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq"><details><summary>What encoding should subtitle files use?</summary><p>UTF-8. It covers every language, and every modern player, TV, streaming site and editor supports it. That's why this tool always saves UTF-8, whichever encoding the original file used.</p></details><details><summary>My subtitles look fine on my computer but not on my TV. Why?</summary><p>Many TVs and media boxes only recognise UTF-8 when the file starts with a byte-order mark (BOM). Keep <b>Add UTF-8 BOM</b> ticked when you download. It's on by default on this page.</p></details><details><summary>How do I fix the encoding in VLC instead?</summary><p>In VLC, go to <b>Tools → Preferences → Subtitles / OSD</b> and set <b>Default encoding</b> to your language. That only affects VLC on that computer, though. Fixing the file here works in every player.</p></details><details><summary>The text is still wrong with every encoding. What now?</summary><p>The file may have been damaged by an earlier wrong conversion, with letters already replaced by <code>?</code>, or it may use an old non-Unicode font for Indian scripts. In both cases the original letters are no longer in the file, so try to find another copy of the subtitles.</p></details><details><summary>Is my subtitle file uploaded anywhere?</summary><p>No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads.</p></details></div>
+    </div>
+  </section>
+
+  <section class="related">
+    <div class="wrap">
+      <h2>More free subtitle tools</h2>
+      <nav class="rels" aria-label="Subtitle converters and tools"><div class="rels-row"><span class="rel-k">Convert</span><a class="rel" href="/convert/">All formats</a><a class="rel" href="/convert/srt-to-vtt/">SRT to VTT</a><a class="rel" href="/convert/vtt-to-srt/">VTT to SRT</a><a class="rel" href="/convert/ass-to-srt/">ASS to SRT</a><a class="rel" href="/convert/sbv-to-srt/">SBV to SRT</a><a class="rel" href="/convert/srt-to-txt/">SRT to text</a></div><div class="rels-row"><span class="rel-k">Fix</span><a class="rel" href="/tools/shift-subtitles/">Shift subtitles</a><a class="rel on" href="/tools/fix-subtitle-encoding/" aria-current="page">Fix encoding</a></div></nav>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="wrap">
+      <h2>Need more than a quick fix?</h2>
+      <p>Time cues on a waveform, sync drifting subtitles and fix errors in the free SRT Creator editor.</p>
+      <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. Converted in your browser, nothing is uploaded.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/convert/">Subtitle converter</a>
+      <a href="/tools/shift-subtitles/">Shift subtitles</a>
+      <a href="/tools/fix-subtitle-encoding/">Fix encoding</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/encoding.js" defer></script>
+</body>
+</html>

@@ -7,12 +7,12 @@
 
 <url>
   <loc>https://www.srtcreator.com/</loc>
-  <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+  <lastmod>2026-12-07T00:00:00+00:00</lastmod>
   <priority>1.00</priority>
 </url>
 <url>
   <loc>https://www.srtcreator.com/home</loc>
-  <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+  <lastmod>2026-12-07T00:00:00+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
@@ -29,6 +29,48 @@
   <loc>https://creator.srtcreator.com/</loc>
   <lastmod>2026-07-07T00:00:00+00:00</lastmod>
   <priority>1.00</priority>
+</url>
+<!-- Converter pages -->
+<url>
+  <loc>https://www.srtcreator.com/convert/</loc>
+  <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+  <priority>0.90</priority>
+</url>
+<url>
+  <loc>https://www.srtcreator.com/convert/srt-to-vtt/</loc>
+  <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://www.srtcreator.com/convert/vtt-to-srt/</loc>
+  <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://www.srtcreator.com/convert/ass-to-srt/</loc>
+  <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://www.srtcreator.com/convert/sbv-to-srt/</loc>
+  <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://www.srtcreator.com/convert/srt-to-txt/</loc>
+  <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<!-- Tool pages -->
+<url>
+  <loc>https://www.srtcreator.com/tools/shift-subtitles/</loc>
+  <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://www.srtcreator.com/tools/fix-subtitle-encoding/</loc>
+  <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
 </url>
 <!-- New Guide Pages -->
 <url>

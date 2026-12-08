@@ -5,11 +5,29 @@
 ## Pages
 - Home: https://www.srtcreator.com/
 - Editor (web app): https://creator.srtcreator.com/
+- Subtitle converter (any format): https://www.srtcreator.com/convert/
+- SRT to VTT converter: https://www.srtcreator.com/convert/srt-to-vtt/
+- VTT to SRT converter: https://www.srtcreator.com/convert/vtt-to-srt/
+- ASS/SSA to SRT converter: https://www.srtcreator.com/convert/ass-to-srt/
+- YouTube SBV to SRT converter: https://www.srtcreator.com/convert/sbv-to-srt/
+- SRT to plain text (remove timestamps): https://www.srtcreator.com/convert/srt-to-txt/
+- Shift subtitles (fix out-of-sync timing): https://www.srtcreator.com/tools/shift-subtitles/
+- Fix subtitle encoding (garbled characters to UTF-8): https://www.srtcreator.com/tools/fix-subtitle-encoding/
 - Guide — create an SRT file from scratch: https://www.srtcreator.com/guides/how-to-create-srt-file-from-scratch.html
 - Guide — fix SRT overlap and timing errors: https://www.srtcreator.com/guides/fix-srt-overlap.html
 - About: https://www.srtcreator.com/about.html
 - Contact: https://www.srtcreator.com/contact.html
 - Privacy policy: https://www.srtcreator.com/privacy.html
+
+## Converter pages
+- Free single-page converters between SRT, WebVTT, ASS/SSA, SBV, plain text and CSV. Run entirely in the browser (no upload, no account), using the same parsers as the editor.
+- Auto-detect the input format and text encoding (UTF-8, UTF-16 and legacy encodings such as Windows-1251, Windows-1256, GBK, Big5, Shift_JIS, EUC-KR); output is UTF-8 with optional BOM and Windows/Unix line endings; preview, download or copy the result.
+- Report overlapping, zero-length and empty cues without changing them; link to the editor to fix them.
+
+## Tool pages
+- Shift subtitles: move every cue earlier or later by an amount (seconds or a timecode), only shift cues after a given time, or set when the first subtitle appears. Cues pushed before 0:00 are trimmed or removed. Keeps the file's format (SRT, VTT, ASS, SBV). For gradual drift, use the editor's frame-rate or two-point sync tools.
+- Fix subtitle encoding: re-reads the original bytes with the most readable encoding (Unicode, Western/Central European, Cyrillic, Greek, Turkish, Hebrew, Arabic, Baltic, Vietnamese, Thai, Chinese, Japanese, Korean), suggests alternatives, repairs double-encoded UTF-8 (e.g. "Ã©" to "é"), and saves as UTF-8 (BOM on by default). Legacy Indian-language ASCII font encodings are not supported.
+- Both run entirely in the browser; nothing is uploaded.
 
 ## What the editor does
 - Import: SRT, WebVTT (.vtt), ASS/SSA, YouTube SBV, plain text (auto-timed by reading speed). Drag and drop supported. Detects UTF-8, UTF-16 and Windows-1252 encodings.
@@ -19,9 +37,9 @@
 - Quality check: overlaps, gaps below a minimum, too short/long cues, reading speed (characters per second), line length, number of lines, out-of-order cues, empty and repeated text, extra spaces. Presets: Standard (streaming/broadcast: 20 CPS, 42 chars per line, 2 lines, 0.833–7 s, 83 ms gap) and Relaxed (YouTube/social), or custom limits. One-click fixes for most rules.
 - Waveform timeline: the audio waveform under the video, with cues as blocks you can drag to move or resize; drag on empty space to create a cue; snapping to neighbouring cues and the playhead; zoom from the whole video down to single frames. Works with long videos (2 hours and more).
 - Sync tools: shift all, selected or later cues; convert frame rate (e.g. 23.976 to 25 fps); two-point sync to fix subtitles that drift.
-- Text tools: remove hearing-impaired notes ([music], (laughs), SPEAKER:), change case, rebalance line breaks, fix punctuation and spacing, strip or apply italic/bold/underline.
+- Text tools: remove hearing-impaired notes ([music], (laughs), SPEAKER:), change case, rebalance line breaks, fix punctuation and spacing, remove italic/bold/underline formatting.
 - Typing mode: play the video and type what you hear; Enter saves the cue with its timing and keeps playing.
-- Playback: speed from 0.25x to 2x, loop the current cue, rewind a little on pause. Subtitles show on the video, with adjustable size.
+- Playback: speed from 0.5x to 2x, loop the current cue, rewind a little on pause. Subtitles show on the video, with adjustable size.
 - Saving: projects auto-save in the browser (IndexedDB) on the user's device; the video is remembered between visits where the browser allows it.
 
 ## Not available (yet)
