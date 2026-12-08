@@ -11,6 +11,11 @@
 - ASS/SSA to SRT converter: https://www.srtcreator.com/convert/ass-to-srt/
 - YouTube SBV to SRT converter: https://www.srtcreator.com/convert/sbv-to-srt/
 - SRT to plain text (remove timestamps): https://www.srtcreator.com/convert/srt-to-txt/
+- All guides and tools: https://www.srtcreator.com/guides/
+- Guide: How to fix out-of-sync subtitles (offset vs drift): https://www.srtcreator.com/guides/how-to-sync-subtitles.html
+- Guide: Subtitle frame rates and drift (23.976, 24, 25 fps): https://www.srtcreator.com/guides/subtitle-frame-rate-drift.html
+- Guide: Why subtitles show strange characters: https://www.srtcreator.com/guides/fix-garbled-subtitle-characters.html
+- Guide: SRT vs VTT vs ASS vs SBV: https://www.srtcreator.com/guides/srt-vs-vtt-vs-ass.html
 - Shift subtitles (fix out-of-sync timing): https://www.srtcreator.com/tools/shift-subtitles/
 - Fix subtitle encoding (garbled characters to UTF-8): https://www.srtcreator.com/tools/fix-subtitle-encoding/
 - Guide — create an SRT file from scratch: https://www.srtcreator.com/guides/how-to-create-srt-file-from-scratch.html

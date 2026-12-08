@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Fix Out-of-Sync Subtitles (Offset vs. Drift) — SRT Creator</title>
+<meta name="description" content="Subtitles too early, too late, or drifting further out of sync as the video plays? Learn to tell an offset from a drift, measure it, and fix the file for good.">
+<link rel="canonical" href="https://www.srtcreator.com/guides/how-to-sync-subtitles.html">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to fix subtitles that are out of sync">
+<meta property="og:description" content="Subtitles too early, too late, or drifting further out of sync as the video plays? Learn to tell an offset from a drift, measure it, and fix the file for good.">
+<meta property="og:url" content="https://www.srtcreator.com/guides/how-to-sync-subtitles.html">
+<meta property="og:site_name" content="SRT Creator">
+<meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="google-adsense-account" content="ca-pub-4244969979682175">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244969979682175" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to fix subtitles that are out of sync", "description": "Subtitles too early, too late, or drifting further out of sync as the video plays? Learn to tell an offset from a drift, measure it, and fix the file for good.", "author": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/about.html"}, "publisher": {"@type": "Organization", "name": "SRT Creator", "logo": {"@type": "ImageObject", "url": "https://www.srtcreator.com/icon-512.png"}}, "mainEntityOfPage": "https://www.srtcreator.com/guides/how-to-sync-subtitles.html", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "image": "https://www.srtcreator.com/vector/cover.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are my subtitles out of sync when they worked before?", "acceptedAnswer": {"@type": "Answer", "text": "The subtitle file hasn't changed, but the video probably has: a different release, a re-encode, or a copy with a different intro or frame rate. Subtitles are tied to one specific version of a video."}}, {"@type": "Question", "name": "Can I fix subtitles that are only out of sync in one part?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. That's usually a scene or ad break that one version has and the other doesn't. Shift only from that point onward, and leave the earlier subtitles as they are."}}, {"@type": "Question", "name": "How accurate does the sync need to be?", "acceptedAnswer": {"@type": "Answer", "text": "Viewers notice subtitles that are more than about a quarter of a second early or late. Aim for within a tenth of a second at the start of each line."}}, {"@type": "Question", "name": "Does fixing the timing change the subtitle text?", "acceptedAnswer": {"@type": "Answer", "text": "No. Shifting, frame-rate conversion and two-point sync only change the start and end times. The text, line breaks and formatting stay exactly as they were."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SRT Creator", "item": "https://www.srtcreator.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.srtcreator.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to fix subtitles that are out of sync", "item": "https://www.srtcreator.com/guides/how-to-sync-subtitles.html"}]}</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-412154504');
+</script>
+
+<style>
+  :root{
+    --bg:        #FAFAF8;
+    --surface:   #F1F0EC;
+    --ink:       #1B1C1E;
+    --ink-soft:  #55585E;
+    --line:      #DEDCD5;
+    --accent:    #24506E;
+    --accent-ink:#FFFFFF;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --radius: 3px;
+    --max: 1120px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height:1.6;
+    -webkit-font-smoothing: antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  a{ color: var(--accent); }
+  .wrap{ max-width: var(--max); margin:0 auto; padding: 0 24px; }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+
+  header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: saturate(140%) blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo{
+    font-family: var(--mono); font-size:15px; font-weight:600; letter-spacing:-0.02em;
+    text-decoration:none; color: var(--ink); display:flex; align-items:center; gap:6px;
+  }
+  .logo .bracket{ color: var(--ink-soft); font-weight:400; }
+  nav.links{ display:flex; align-items:center; gap:4px; }
+  nav.links a{
+    text-decoration:none; font-size:14px; color: var(--ink-soft);
+    padding: 8px 12px; border-radius: var(--radius);
+  }
+  nav.links a:hover{ color: var(--ink); background: var(--surface); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--accent); color: var(--accent-ink) !important;
+    font-size:14px; font-weight:600; padding: 9px 16px; border-radius: var(--radius);
+    text-decoration:none; border:1px solid var(--accent);
+    transition: background-color .15s ease;
+  }
+  .btn:hover{ background:#1c3f57; color: var(--accent-ink); }
+
+  main{ flex:1; }
+
+  .article-head{ padding: 56px 0 36px; border-bottom: 1px solid var(--line); }
+  .breadcrumb{ font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-bottom: 18px; }
+  .breadcrumb a{ color: var(--ink-soft); text-decoration:none; }
+  .breadcrumb a:hover{ color: var(--accent); }
+  .eyebrow{
+    font-family: var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:16px;
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; background: var(--accent); border-radius:50%; }
+  h1{ font-size: clamp(28px, 4vw, 42px); letter-spacing:-0.02em; margin:0 0 16px; max-width: 22ch; }
+  .article-meta{ display:flex; gap: 16px; flex-wrap:wrap; font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); }
+  .article-lede{ font-size: 17px; color: var(--ink-soft); max-width: 62ch; margin: 18px 0 0; }
+
+  .article-body{ padding: 44px 0 20px; }
+  .article-grid{ display:grid; grid-template-columns: 200px 1fr; gap: 48px; align-items:start; }
+
+  .toc{ position: sticky; top: 84px; border-left: 1px solid var(--line); padding-left: 16px; }
+  .toc .label{
+    font-family: var(--mono); font-size:11px; color: var(--ink-soft);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;
+  }
+  .toc ul{ list-style:none; margin:0; padding:0; }
+  .toc li{ margin-bottom: 10px; }
+  .toc a{ color: var(--ink-soft); text-decoration:none; font-size: 13px; }
+  .toc a:hover{ color: var(--accent); }
+
+  .prose{ max-width: 72ch; }
+  .prose h2{ font-size: clamp(20px, 2.2vw, 25px); letter-spacing:-0.015em; margin: 40px 0 14px; scroll-margin-top: 84px; }
+  .prose h2:first-child{ margin-top: 0; }
+  .prose h3{ font-size: 17px; margin: 26px 0 10px; color: var(--accent); }
+  .prose p{ font-size: 15.5px; color: var(--ink); margin: 0 0 16px; }
+  .prose ul, .prose ol{ margin: 0 0 16px; padding-left: 22px; }
+  .prose li{ font-size: 15.5px; margin-bottom: 8px; }
+  .prose strong{ color: var(--ink); }
+  .prose code{
+    font-family: var(--mono); font-size: 13.5px; background: var(--surface);
+    padding: 2px 5px; border-radius: var(--radius); color: var(--ink);
+  }
+
+  .callout{
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; margin: 24px 0;
+  }
+  .callout .k{
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    text-transform: uppercase; letter-spacing:.06em; margin-bottom: 8px;
+  }
+  .callout p{ margin:0; font-size:14.5px; color: var(--ink-soft); }
+  .callout p + p{ margin-top: 8px; }
+
+  .code-block{
+    background: var(--ink); color: #d7d8da; border-radius: var(--radius);
+    padding: 16px 18px; font-family: var(--mono); font-size: 13px; line-height:1.7;
+    overflow-x: auto; margin: 20px 0;
+  }
+  .code-block .tc{ color: #7fb3d5; }
+  .code-block .bad{ color: #ff8b88; }
+  .code-block .ok{ color: #8fd19e; }
+
+  .inline-cta{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; margin: 32px 0;
+  }
+  .inline-cta p{ margin:0; font-size:14.5px; color: var(--ink-soft); max-width:44ch; }
+  .inline-cta strong{ color: var(--ink); }
+
+  .cta-final{ text-align:center; padding: 72px 0 84px; border-top: 1px solid var(--line); }
+  .cta-final h2{ font-size: clamp(22px,2.6vw,28px); margin: 0 0 12px; letter-spacing:-0.015em; }
+  .cta-final p{ color: var(--ink-soft); margin: 0 0 26px; }
+
+  footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-row p{ font-size:13px; color: var(--ink-soft); margin:0; }
+  .footer-links{ display:flex; gap:18px; }
+  .footer-links a{ font-size:13px; color: var(--ink-soft); text-decoration:none; }
+  .footer-links a:hover{ color: var(--ink); }
+
+  @media (max-width: 860px){
+    .article-grid{ grid-template-columns: 1fr; }
+    .toc{ position:static; border-left:none; border-bottom:1px solid var(--line); padding-left:0; padding-bottom:20px; margin-bottom: 8px; }
+    .toc ul{ display:flex; flex-wrap:wrap; gap: 6px 16px; }
+    nav.links a:not(.always-show){ display:none; }
+  }
+  @media (max-width: 480px){
+    .inline-cta{ flex-direction:column; align-items:flex-start; }
+  }
+
+  .tbl{ width:100%; border-collapse:collapse; margin: 20px 0 24px; font-size:14.5px; }
+  .tbl th, .tbl td{ text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+  .tbl th{ font-family: var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color: var(--ink-soft); font-weight:600; background: var(--surface); }
+  .tbl td:first-child{ font-weight:600; white-space:nowrap; }
+  .tbl-wrap{ overflow-x:auto; }
+  figure{ margin: 24px 0 28px; }
+  figure svg{ width:100%; height:auto; display:block; background:#fff; border:1px solid var(--line); border-radius: var(--radius); }
+  figcaption{ font-size:13.5px; color: var(--ink-soft); margin-top:10px; }
+  .prose ol li, .prose ul li{ padding-left:2px; }
+  .faq details{ border-bottom:1px solid var(--line); padding:12px 0; }
+  .faq summary{ cursor:pointer; font-weight:600; font-size:15.5px; }
+  .faq details p{ margin:10px 0 0; color: var(--ink-soft); }
+  .related-guides{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:12px; }
+  .related-guides a{ display:block; padding:14px 16px; border:1px solid var(--line); border-radius: var(--radius); background:#fff; text-decoration:none; color: var(--ink); font-weight:600; font-size:14.5px; }
+  .related-guides a span{ display:block; font-weight:400; color: var(--ink-soft); font-size:13px; margin-top:4px; }
+  .related-guides a:hover{ border-color: var(--accent); }
+  .footer-links{ flex-wrap:wrap; }
+  @media (max-width:600px){ .related-guides{ grid-template-columns:1fr; } }
+  .prose{ min-width:0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links">
+      <a href="/home">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article>
+    <section class="article-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="/home">Home</a> / <a href="/guides/">Guides</a> / How to fix subtitles that are out of sync</div>
+        <div class="eyebrow">Guide · Troubleshooting</div>
+        <h1>How to fix subtitles that are out of sync</h1>
+        <p class="article-lede">Out-of-sync subtitles come in two kinds, and each needs a different fix. Here's how to tell which one you have, measure it in under a minute, and correct the file so it plays in sync in every player.</p>
+        <div class="article-meta">
+          <span>9 min read</span>
+          <span>Updated December 2026</span>
+          <span>By the SRT Creator team</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-body">
+      <div class="wrap article-grid">
+        <nav class="toc" aria-label="On this page">
+          <div class="label">On this page</div>
+          <ul><li><a href="#two-kinds">Offset or drift?</a></li><li><a href="#measure">Measure the error</a></li><li><a href="#offset">Fix an offset</a></li><li><a href="#drift">Fix a drift</a></li><li><a href="#player">Player-only fixes</a></li><li><a href="#check">Check the result</a></li><li><a href="#faq">FAQ</a></li></ul>
+        </nav>
+
+        <div class="prose">
+
+<section id="two-kinds">
+<h2>First: is it an offset or a drift?</h2>
+<p>Before changing anything, play the video at three points: near the start, in the middle and near the end. At each point, note whether the subtitles come early or late, and by roughly how much. The pattern tells you which problem you have.</p>
+<figure><svg viewBox="0 0 800 240" role="img" aria-labelledby="syncsvg-t">
+<title id="syncsvg-t">Constant offset compared with gradual drift</title>
+<line x1="110" y1="206" x2="512" y2="206" stroke="#DEDCD5"/>
+<text x="110" y="226" font-size="11" fill="#55585E" font-family="Segoe UI, Arial">start of video</text>
+<text x="512" y="226" font-size="11" fill="#55585E" text-anchor="end" font-family="Segoe UI, Arial">end →</text>
+<text x="16" y="36" font-size="12" fill="#55585E" font-family="Segoe UI, Arial">Speech</text><rect x="110" y="24" width="40" height="16" rx="3" fill="#1B1C1E"/><rect x="190" y="24" width="40" height="16" rx="3" fill="#1B1C1E"/><rect x="270" y="24" width="40" height="16" rx="3" fill="#1B1C1E"/><rect x="350" y="24" width="40" height="16" rx="3" fill="#1B1C1E"/><rect x="430" y="24" width="40" height="16" rx="3" fill="#1B1C1E"/><text x="540" y="36" font-size="12" fill="#55585E" font-family="Segoe UI, Arial">when each line is spoken</text>
+<text x="16" y="86" font-size="12" fill="#55585E" font-family="Segoe UI, Arial">In sync</text><rect x="110" y="74" width="40" height="16" rx="3" fill="#2F6B3F"/><rect x="190" y="74" width="40" height="16" rx="3" fill="#2F6B3F"/><rect x="270" y="74" width="40" height="16" rx="3" fill="#2F6B3F"/><rect x="350" y="74" width="40" height="16" rx="3" fill="#2F6B3F"/><rect x="430" y="74" width="40" height="16" rx="3" fill="#2F6B3F"/><text x="540" y="86" font-size="12" fill="#2F6B3F" font-family="Segoe UI, Arial">subtitles match the speech</text>
+<text x="16" y="136" font-size="12" fill="#55585E" font-family="Segoe UI, Arial">Offset</text><rect x="134" y="124" width="40" height="16" rx="3" fill="#A86A00"/><rect x="214" y="124" width="40" height="16" rx="3" fill="#A86A00"/><rect x="294" y="124" width="40" height="16" rx="3" fill="#A86A00"/><rect x="374" y="124" width="40" height="16" rx="3" fill="#A86A00"/><rect x="454" y="124" width="40" height="16" rx="3" fill="#A86A00"/><text x="540" y="136" font-size="12" fill="#A86A00" font-family="Segoe UI, Arial">same delay everywhere: one shift fixes it</text>
+<text x="16" y="186" font-size="12" fill="#55585E" font-family="Segoe UI, Arial">Drift</text><rect x="110" y="174" width="40" height="16" rx="3" fill="#a1281e"/><rect x="200" y="174" width="40" height="16" rx="3" fill="#a1281e"/><rect x="289" y="174" width="40" height="16" rx="3" fill="#a1281e"/><rect x="379" y="174" width="40" height="16" rx="3" fill="#a1281e"/><rect x="468" y="174" width="40" height="16" rx="3" fill="#a1281e"/><text x="540" y="186" font-size="12" fill="#a1281e" font-family="Segoe UI, Arial">gap grows over time: needs a stretch</text>
+</svg><figcaption>An offset is the same delay everywhere. A drift starts small (or at zero) and grows as the video plays.</figcaption></figure>
+<ul>
+<li><strong>Offset:</strong> the subtitles are early or late by the <em>same</em> amount everywhere, say 2 seconds at the start and 2 seconds at the end. This usually happens when the video has a different intro, a studio logo, or a few seconds trimmed from the start compared with the version the subtitles were made for.</li>
+<li><strong>Drift:</strong> the subtitles are close at the start but get further out as the video plays, for example fine at 1 minute, half a second late at 30 minutes and two seconds late at an hour. This almost always means the subtitles were timed for a different frame rate. A video that slowly goes out of sync over a long film is the classic sign.</li>
+<li><strong>Jump:</strong> the subtitles are perfect until one point, then suddenly off by a fixed amount from there on. Your copy has a scene, recap or ad break that the subtitle file doesn't (or the other way round). This is an offset that only applies to part of the file.</li>
+</ul>
+</section>
+
+<section id="measure">
+<h2>Measure the error</h2>
+<p>Pick a line of dialogue that's easy to hear and starts cleanly, ideally after a short silence. Then:</p>
+<ol>
+<li>Pause the video the moment the person starts speaking and write down the time, for example <code>00:05:12.0</code>.</li>
+<li>Find that line in the subtitle file (or keep playing until it appears) and note its start time, for example <code>00:05:14.5</code>.</li>
+<li>Subtract: subtitle time minus speech time. Here 14.5 − 12.0 = <strong>+2.5 seconds</strong>, so the subtitles are 2.5 seconds late and need to move 2.5 seconds <em>earlier</em>.</li>
+</ol>
+<p>A positive result means the subtitles are late; a negative one means they're early. Repeat with a line near the end of the video. If both measurements agree to within about a tenth of a second, it's an offset. If the second one is clearly bigger, it's a drift.</p>
+<div class="callout"><div class="k">Tip</div><p>Measure against the start of speech, not the end. People trail off, and the end of a subtitle is often deliberately held a little longer so it can be read.</p></div>
+</section>
+
+<section id="offset">
+<h2>Fix an offset: shift every subtitle</h2>
+<p>An offset is fixed by adding or subtracting the same amount from every start and end time. In an SRT file, a 2.5-second shift earlier turns</p>
+<div class="code-block">12<br><span class="tc">00:05:14,500 --&gt; 00:05:17,200</span><br>We should go before it gets dark.</div>
+<p>into</p>
+<div class="code-block">12<br><span class="ok">00:05:12,000 --&gt; 00:05:14,700</span><br>We should go before it gets dark.</div>
+<p>Doing that by hand for hundreds of lines is slow and error-prone, so use a tool. The free <a href="/tools/shift-subtitles/">Shift subtitles</a> tool does it in your browser: enter the amount and pick <strong>Earlier</strong> or <strong>Later</strong>. It works on SRT, VTT, ASS and SBV files and keeps the file's format.</p>
+<p>Two shortcuts help:</p>
+<ul>
+<li><strong>Set the first subtitle's time.</strong> If you know when the first line is spoken, enter that time and the tool works out the shift for you.</li>
+<li><strong>Shift only from a point onward.</strong> For a jump, tick <strong>Only move subtitles from … onward</strong> and enter the time where the subtitles go wrong. Everything before it stays as it is.</li>
+</ul>
+<p>If a shift pushes the first subtitles before 0:00, they have to be trimmed or removed, because a subtitle can't start before the video does. That's normally just an opening credit or a sound cue, but check what was lost.</p>
+<div class="inline-cta"><p><strong>Shift a whole file in seconds.</strong> Free, works in your browser, nothing is uploaded.</p><a href="/tools/shift-subtitles/" class="btn">Shift subtitles →</a></div>
+</section>
+
+<section id="drift">
+<h2>Fix a drift: stretch the timing</h2>
+<p>A drift can't be fixed with a shift: if you line up the start, the end is still out, and the other way round. The timing has to be <em>stretched</em> (or squeezed) as well as moved. There are two ways to do it.</p>
+<h3>If you know the frame rates: convert the frame rate</h3>
+<p>Most drifts come from a frame-rate mismatch, for example subtitles made for a 23.976 fps release played with a 25 fps European TV version. The 25 fps version runs about 4% faster, so by the end of a 90-minute film the subtitles are more than three and a half minutes late. Frame-rate conversion multiplies every time by the ratio of the two rates. Our guide to <a href="/guides/subtitle-frame-rate-drift.html">subtitle frame rates</a> explains which pair of rates to pick from the size of the drift.</p>
+<h3>If you don't: two-point sync</h3>
+<p>Two-point sync needs only two measurements. Pick one line near the start and one near the end. For each, note when the subtitle currently appears and when it should appear. Those two pairs define a straight line, and every subtitle in between is moved along it. This fixes any combination of offset and steady drift, whatever caused it.</p>
+<p>For example, if line 3 appears at 0:00:41.0 but is spoken at 0:00:40.0, and line 812 appears at 1:31:20.0 but is spoken at 1:27:35.0, two-point sync both shifts and squeezes the timing so both lines (and everything between them) land where they should.</p>
+<p>The <a href="https://creator.srtcreator.com">SRT Creator editor</a> has both tools, <strong>Frame rate</strong> and <strong>Two-point sync</strong>, and shows a preview of every changed line before you apply it.</p>
+</section>
+
+<section id="player">
+<h2>Player-only fixes (and why they're temporary)</h2>
+<p>Most players can delay subtitles while you watch. In VLC, press <strong>H</strong> to delay the subtitles by 50 ms and <strong>G</strong> to make them appear 50 ms sooner; MPC-HC and mpv have similar shortcuts. That's handy for finding the right amount, but the setting is lost when you close the video, and it doesn't help on a TV, a phone or a website. Once you know the amount, fix the file itself so it's right everywhere.</p>
+<p>A player delay also can't fix a drift: it moves everything by the same amount, so it only ever lines up one part of the video at a time.</p>
+</section>
+
+<section id="check">
+<h2>Check the result</h2>
+<ol>
+<li>Play the start, middle and end again. All three should now be within a frame or two of the speech.</li>
+<li>Look for subtitles that now overlap the next one, or flash past too quickly. Stretching and trimming can create them. The <a href="/guides/fix-srt-overlap.html">overlap guide</a> covers how to fix them.</li>
+<li>Keep the original file until you've watched a few scenes. Save the fixed copy under a new name, such as <code>movie.synced.srt</code>.</li>
+</ol>
+</section>
+
+          <section id="faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq"><details><summary>Why are my subtitles out of sync when they worked before?</summary><p>The subtitle file hasn't changed, but the video probably has: a different release, a re-encode, or a copy with a different intro or frame rate. Subtitles are tied to one specific version of a video.</p></details><details><summary>Can I fix subtitles that are only out of sync in one part?</summary><p>Yes. That's usually a scene or ad break that one version has and the other doesn't. Shift only from that point onward, and leave the earlier subtitles as they are.</p></details><details><summary>How accurate does the sync need to be?</summary><p>Viewers notice subtitles that are more than about a quarter of a second early or late. Aim for within a tenth of a second at the start of each line.</p></details><details><summary>Does fixing the timing change the subtitle text?</summary><p>No. Shifting, frame-rate conversion and two-point sync only change the start and end times. The text, line breaks and formatting stay exactly as they were.</p></details></div>
+          </section>
+
+          <section>
+            <h2>Related</h2>
+            <div class="related-guides"><a href="/tools/shift-subtitles/">Shift subtitles tool<span>Move every subtitle earlier or later</span></a><a href="/guides/subtitle-frame-rate-drift.html">Subtitles drifting out of sync? It&#x27;s probably the frame rate<span>If subtitles are fine at the start but a little more out of sync with every scene, the file was almost certainly timed for a video with a different frame rate.</span></a><a href="/guides/fix-srt-overlap.html">How to fix SRT overlap and timing errors<span>Overlaps, sequence errors and cues that flash past</span></a></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-final">
+      <div class="wrap">
+        <h2>Edit subtitles in your browser</h2>
+        <p>Time cues on the waveform, fix sync and check for errors. Free, no account, nothing uploaded.</p>
+        <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/guides/">Guides &amp; tools</a>
+      <a href="/convert/">Subtitle converter</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

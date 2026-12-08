@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — SRT Creator</title>
-<meta name="description" content="Get in touch with the SRT Creator team for support, feedback, or questions about the subtitle editor.">
+<title>Contact SRT Creator — Support, Bug Reports and Feedback</title>
+<meta name="description" content="Contact the SRT Creator team for help with the subtitle editor, bug reports, feature requests, privacy questions or the SRT Creator X Android app.">
 <link rel="canonical" href="https://www.srtcreator.com/contact.html">
 <meta name="robots" content="index, follow">
 
@@ -14,7 +14,13 @@
 <meta property="og:url" content="https://www.srtcreator.com/contact.html">
 <meta property="og:site_name" content="SRT Creator">
 
-<link rel="icon" type="image/x-icon" href="vector/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="google-adsense-account" content="ca-pub-4244969979682175">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244969979682175" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact SRT Creator", "url": "https://www.srtcreator.com/contact.html", "mainEntity": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/", "email": "contact@srtcreator.com", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "contact@srtcreator.com", "availableLanguage": ["English"]}}}</script>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
@@ -117,13 +123,30 @@
   footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); }
   .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
   .footer-row p{ font-size:13px; color: var(--ink-soft); margin:0; }
-  .footer-links{ display:flex; gap:18px; }
+  .footer-links{ display:flex; gap:10px 18px; flex-wrap:wrap; }
   .footer-links a{ font-size:13px; color: var(--ink-soft); text-decoration:none; }
   .footer-links a:hover{ color: var(--ink); }
 
   @media (max-width: 640px){
     nav.links a:not(.always-show){ display:none; }
   }
+
+  .prose h2{ font-size: clamp(20px,2.2vw,24px); letter-spacing:-0.015em; margin: 36px 0 12px; }
+  .prose h2:first-child{ margin-top:0; }
+  .prose ul{ margin:0 0 20px; padding-left:20px; max-width:62ch; }
+  .prose li{ font-size:15.5px; margin-bottom:8px; }
+  .prose a{ color: var(--accent); }
+  .sidecard + .sidecard{ margin-top:20px; }
+  .sidecard a{ color: var(--accent); }
+  .aside-col{ display:flex; flex-direction:column; gap:20px; align-self:start; }
+  .help-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:8px 0 24px; max-width:720px; }
+  .help-grid a{ display:block; padding:14px 16px; border:1px solid var(--line); border-radius: var(--radius); background:#fff; text-decoration:none; color: var(--ink); font-weight:600; font-size:14.5px; }
+  .help-grid a span{ display:block; font-weight:400; color: var(--ink-soft); font-size:13px; margin-top:4px; }
+  .help-grid a:hover{ border-color: var(--accent); }
+  .contact-more{ margin-top:48px; }
+  @media (max-width:640px){ .help-grid{ grid-template-columns:1fr; } }
+  nav.links a.btn, nav.links a.btn:hover{ color: var(--accent-ink); }
+  .aside-col .sidecard{ width:100%; box-sizing:border-box; }
 </style>
 </head>
 <body>
@@ -133,6 +156,7 @@
     <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
     <nav class="links">
       <a href="/home">Home</a>
+      <a href="/guides/">Guides</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
       <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
@@ -145,7 +169,7 @@
     <div class="wrap">
       <div class="eyebrow">Contact</div>
       <h1>Questions, feedback, or something broken?</h1>
-      <p class="lede">Reach out directly — we read every message.</p>
+      <p class="lede">Write to us directly. Every message is read by the people who build SRT Creator.</p>
     </div>
   </section>
 
@@ -163,15 +187,45 @@
           </div>
           <div class="row">
             <span class="k">Response time</span>
-            <span class="v">Usually within a day or two</span>
+            <span class="v">Usually within one or two working days</span>
           </div>
           <div class="row">
             <span class="k">Best for</span>
-            <span class="v">Bug reports, feature requests, general questions</span>
+            <span class="v">Bug reports, feature requests, privacy questions, the Android app</span>
+          </div>
+          <div class="row">
+            <span class="k">Made by</span>
+            <a class="v" href="https://takelinestudio.com" rel="noopener">Takeline Studio</a>
           </div>
         </div>
       </div>
-      <p class="note">Since your subtitle files never leave your browser, we won't be able to see your project when you write in — feel free to describe or attach a screenshot of what you're running into.</p>
+      <p class="note">Your subtitle files never leave your browser, so we can't see your project when you write in. Describe what happened, or attach a screenshot or the subtitle file if you're happy to share it.</p>
+
+      <div class="prose contact-more">
+        <h2>Reporting a bug</h2>
+        <p>The more of these you can include, the faster we can find and fix it:</p>
+        <ul>
+          <li>What you were trying to do, and what happened instead</li>
+          <li>Your browser and device (for example Chrome on Windows, or Safari on iPhone)</li>
+          <li>The subtitle format (SRT, VTT, ASS…) and, if possible, a small sample of the file</li>
+          <li>Any error message shown on screen</li>
+        </ul>
+
+        <h2>Before you write: common problems</h2>
+        <p>These guides answer the questions we're asked most often:</p>
+        <div class="help-grid">
+          <a href="/guides/how-to-sync-subtitles.html">Subtitles are out of sync<span>Too early, too late, or drifting as the video plays</span></a>
+          <a href="/guides/fix-garbled-subtitle-characters.html">Strange characters in subtitles<span>Ã©, Ïðèâåò or question marks instead of letters</span></a>
+          <a href="/guides/fix-srt-overlap.html">Subtitles overlap or flash past<span>Fixing overlap and timing errors</span></a>
+          <a href="/guides/srt-vs-vtt-vs-ass.html">Which format do I need?<span>SRT, VTT, ASS and SBV compared</span></a>
+        </div>
+
+        <h2>Feature requests</h2>
+        <p>Tell us what you're trying to do and how you'd expect it to work. We can't promise to build everything, but every request is read and considered.</p>
+
+        <h2>Privacy and data questions</h2>
+        <p>The <a href="/privacy.html">privacy policy</a> explains what the website collects and what it doesn't. If anything is unclear, email us and we'll answer.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -181,6 +235,8 @@
     <p>© 2026 SRT Creator. All rights reserved.</p>
     <div class="footer-links">
       <a href="/home">Home</a>
+      <a href="/guides/">Guides &amp; tools</a>
+      <a href="/convert/">Subtitle converter</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
       <a href="/privacy.html">Privacy Policy</a>

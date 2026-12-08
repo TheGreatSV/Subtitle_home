@@ -5,19 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How to Fix SRT Overlap and Timing Errors — SRT Creator</title>
 <meta name="description" content="A practical guide to fixing SRT overlap and sequence errors: why they happen, how to tell them apart, and the editing workflow that fixes them without breaking dialogue flow.">
-<link rel="canonical" href="https://www.srtcreator.com/blog/fix-srt-overlap-errors.html">
+<link rel="canonical" href="https://www.srtcreator.com/guides/fix-srt-overlap.html">
 <meta name="robots" content="index, follow">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Fix SRT Overlap and Timing Errors">
 <meta property="og:description" content="Why subtitle overlap errors happen, how to tell them apart, and the editing workflow that fixes them without breaking dialogue flow.">
-<meta property="og:url" content="https://www.srtcreator.com/blog/fix-srt-overlap-errors.html">
+<meta property="og:url" content="https://www.srtcreator.com/guides/fix-srt-overlap.html">
 <meta property="og:site_name" content="SRT Creator">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="How to Fix SRT Overlap and Timing Errors">
 <meta name="twitter:description" content="Why subtitle overlap errors happen and the editing workflow that fixes them without breaking dialogue flow.">
 
-<link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="google-adsense-account" content="ca-pub-4244969979682175">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244969979682175" crossorigin="anonymous"></script>
 
 <script type="application/ld+json">
 {
@@ -27,7 +31,7 @@
   "description": "Why subtitle overlap errors happen, how to categorize them, and the editing workflow that fixes them without breaking dialogue flow.",
   "author": { "@type": "Organization", "name": "SRT Creator" },
   "publisher": { "@type": "Organization", "name": "SRT Creator" },
-  "mainEntityOfPage": "https://www.srtcreator.com/blog/fix-srt-overlap-errors.html",
+  "mainEntityOfPage": "https://www.srtcreator.com/guides/fix-srt-overlap.html",
   "datePublished": "2026-07-07",
   "dateModified": "2026-07-07"
 }
@@ -172,7 +176,7 @@
   footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); }
   .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
   .footer-row p{ font-size:13px; color: var(--ink-soft); margin:0; }
-  .footer-links{ display:flex; gap:18px; }
+  .footer-links{ display:flex; gap:10px 18px; flex-wrap:wrap; }
   .footer-links a{ font-size:13px; color: var(--ink-soft); text-decoration:none; }
   .footer-links a:hover{ color: var(--ink); }
 
@@ -185,6 +189,8 @@
   @media (max-width: 480px){
     .inline-cta{ flex-direction:column; align-items:flex-start; }
   }
+  nav.links a.btn, nav.links a.btn:hover{ color: var(--accent-ink); }
+  .aside-col .sidecard{ width:100%; box-sizing:border-box; }
 </style>
 </head>
 <body>
@@ -194,6 +200,7 @@
     <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
     <nav class="links">
       <a href="/home">Home</a>
+      <a href="/guides/">Guides</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
       <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
@@ -205,7 +212,7 @@
   <article>
     <section class="article-head">
       <div class="wrap">
-        <div class="breadcrumb"><a href="/home">Home</a> / <a href="/blog">Blog</a> / Fixing Overlap Errors</div>
+        <div class="breadcrumb"><a href="/home">Home</a> / <a href="/guides/">Guides</a> / Fixing Overlap Errors</div>
         <div class="eyebrow">Guide</div>
         <h1>How to Fix SRT Overlap and Timing Errors</h1>
         <p class="article-lede">A 50-millisecond timing conflict is enough to make a subtitle flicker or disappear entirely. Here's why overlaps happen, how to tell the different error types apart, and how to fix them without clipping dialogue.</p>
@@ -306,6 +313,8 @@ Second line of dialogue.
     <p>© 2026 SRT Creator. All rights reserved.</p>
     <div class="footer-links">
       <a href="/home">Home</a>
+      <a href="/guides/">Guides &amp; tools</a>
+      <a href="/convert/">Subtitle converter</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
       <a href="/privacy.html">Privacy Policy</a>

@@ -3,18 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About — SRT Creator</title>
-<meta name="description" content="SRT Creator is a browser-based subtitle editor built for speed and privacy. Learn how it works and why nothing you edit ever leaves your device.">
+<title>About SRT Creator: a Free, Private Subtitle Editor — SRT Creator</title>
+<meta name="description" content="SRT Creator is a free subtitle editor and set of subtitle tools that run entirely in your browser, made by Takeline Studio. Why we built it, what it does, and how it stays free.">
 <link rel="canonical" href="https://www.srtcreator.com/about.html">
 <meta name="robots" content="index, follow">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="About — SRT Creator">
-<meta property="og:description" content="A browser-based subtitle editor built for speed and privacy.">
+<meta property="og:description" content="A free, private subtitle editor that runs in your browser. Made by Takeline Studio.">
 <meta property="og:url" content="https://www.srtcreator.com/about.html">
 <meta property="og:site_name" content="SRT Creator">
 
-<link rel="icon" type="image/x-icon" href="vector/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="google-adsense-account" content="ca-pub-4244969979682175">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244969979682175" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "About SRT Creator", "url": "https://www.srtcreator.com/about.html", "mainEntity": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/", "logo": "https://www.srtcreator.com/icon-512.png", "email": "contact@srtcreator.com", "parentOrganization": {"@type": "Organization", "name": "Takeline Studio", "url": "https://takelinestudio.com"}, "sameAs": ["https://play.google.com/store/apps/details?id=com.srtcreatorX"]}}</script>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
@@ -115,7 +121,7 @@
   footer{ padding: 32px 0 40px; }
   .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
   .footer-row p{ font-size:13px; color: var(--ink-soft); margin:0; }
-  .footer-links{ display:flex; gap:18px; }
+  .footer-links{ display:flex; gap:10px 18px; flex-wrap:wrap; }
   .footer-links a{ font-size:13px; color: var(--ink-soft); text-decoration:none; }
   .footer-links a:hover{ color: var(--ink); }
 
@@ -123,6 +129,23 @@
     .content-grid{ grid-template-columns: 1fr; }
     nav.links a:not(.always-show){ display:none; }
   }
+
+  .prose h2{ font-size: clamp(20px,2.2vw,24px); letter-spacing:-0.015em; margin: 36px 0 12px; }
+  .prose h2:first-child{ margin-top:0; }
+  .prose ul{ margin:0 0 20px; padding-left:20px; max-width:62ch; }
+  .prose li{ font-size:15.5px; margin-bottom:8px; }
+  .prose a{ color: var(--accent); }
+  .sidecard + .sidecard{ margin-top:20px; }
+  .sidecard a{ color: var(--accent); }
+  .aside-col{ display:flex; flex-direction:column; gap:20px; align-self:start; }
+  .help-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:8px 0 24px; max-width:720px; }
+  .help-grid a{ display:block; padding:14px 16px; border:1px solid var(--line); border-radius: var(--radius); background:#fff; text-decoration:none; color: var(--ink); font-weight:600; font-size:14.5px; }
+  .help-grid a span{ display:block; font-weight:400; color: var(--ink-soft); font-size:13px; margin-top:4px; }
+  .help-grid a:hover{ border-color: var(--accent); }
+  .contact-more{ margin-top:48px; }
+  @media (max-width:640px){ .help-grid{ grid-template-columns:1fr; } }
+  nav.links a.btn, nav.links a.btn:hover{ color: var(--accent-ink); }
+  .aside-col .sidecard{ width:100%; box-sizing:border-box; }
 </style>
 </head>
 <body>
@@ -132,6 +155,7 @@
     <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
     <nav class="links">
       <a href="/home">Home</a>
+      <a href="/guides/">Guides</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
       <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
@@ -144,35 +168,72 @@
     <div class="wrap">
       <div class="eyebrow">About</div>
       <h1>A subtitle editor built to stay out of your way.</h1>
-      <p class="lede">SRT Creator is a browser-based tool for creating and timing subtitle files — no accounts, no uploads, no cloud storage in between you and your work.</p>
+      <p class="lede">SRT Creator is a free subtitle editor and set of subtitle tools that run entirely in your browser. No accounts, no uploads, and no server between you and your work.</p>
     </div>
   </section>
 
   <section class="content">
     <div class="wrap content-grid">
       <div class="prose">
-        <p>SRT Creator started as a straightforward idea: subtitling shouldn't require installing software or trusting a server with your video. The editor runs entirely in your browser, so timing a cue, splitting a line, or fixing a typo happens instantly, without a network round trip.</p>
-        <p>Your project saves automatically to local browser storage as you work. Close the tab, restart your machine, come back a week later — your cues are still there, because they never left your device in the first place.</p>
-        <p>The tool is built for people who do this often: video editors syncing dialogue, creators localizing content, developers scripting caption pipelines. It stays out of the way so the timing work is what takes your attention, not the software.</p>
+        <h2>Why we built it</h2>
+        <p>SRT Creator started in 2024 from a simple frustration: making or fixing a subtitle file meant either installing heavy desktop software or uploading your video to an online service and trusting it with your footage. For something as small as nudging a few cues or fixing a typo, neither felt right.</p>
+        <p>So we built an editor that works the other way round. Everything happens in your browser, on your own device. Your video is never uploaded, your subtitles are never sent anywhere, and your work saves automatically to your browser's own storage, so it's still there when you come back.</p>
+
+        <h2>What you can do with it</h2>
+        <ul>
+          <li><strong>Create and time subtitles</strong> against your video and its audio waveform, so you can see where each line of speech starts and ends.</li>
+          <li><strong>Fix sync problems</strong>: shift everything earlier or later, convert between frame rates, or line up a drifting file with two-point sync.</li>
+          <li><strong>Check for errors</strong> such as overlapping subtitles, lines that are too long, and subtitles that are on screen too briefly to read.</li>
+          <li><strong>Clean up text</strong>: remove hearing-impaired notes, fix line breaks, change case and strip formatting.</li>
+          <li><strong>Open and save the common formats</strong>: SRT, WebVTT, ASS/SSA, YouTube SBV, plain text, and CSV for spreadsheets.</li>
+        </ul>
+        <p>For quick jobs there are also free single-purpose tools: a <a href="/convert/">subtitle converter</a>, <a href="/tools/shift-subtitles/">shift subtitles</a> and <a href="/tools/fix-subtitle-encoding/">fix subtitle encoding</a>. The <a href="/guides/">guides</a> explain the problems behind them: why subtitles go out of sync, why they show strange characters, and which format to use.</p>
+
+        <h2>Who it's for</h2>
+        <p>People who work with subtitles regularly: video editors syncing dialogue, YouTubers and course creators captioning their videos, translators and fansubbers, and anyone who's downloaded a subtitle file that doesn't quite match their video. You don't need any special software, just a browser.</p>
+
+        <h2>On your phone, too</h2>
+        <p>There's also <a href="https://play.google.com/store/apps/details?id=com.srtcreatorX" rel="noopener">SRT Creator X for Android</a>, a mobile subtitle editor for creating, timing and translating subtitles on your phone.</p>
+
+        <h2>Who makes SRT Creator</h2>
+        <p>SRT Creator is made by <a href="https://takelinestudio.com" rel="noopener">Takeline Studio</a>, a small independent software studio in India that builds focused apps and web tools. We design, build, test and support SRT Creator ourselves.</p>
+
+        <h2>How it's free</h2>
+        <p>The editor and tools are free to use, with no account or sign-up. The website is supported by advertising. Ads never use your subtitles or videos, which stay on your device. Our <a href="/privacy.html">privacy policy</a> explains exactly what is and isn't collected.</p>
+
+        <h2>Get in touch</h2>
+        <p>Found a bug, want a feature, or have a question? <a href="/contact.html">Contact us</a>. We read every message.</p>
       </div>
 
-      <aside class="sidecard">
-        <div class="label">At a glance</div>
-        <ul>
-          <li><span>Runs in</span><span>Your browser</span></li>
-          <li><span>Account required</span><span>No</span></li>
-          <li><span>Data stored on our servers</span><span>None</span></li>
-          <li><span>Output format</span><span>.srt</span></li>
-          <li><span>Cost</span><span>Free</span></li>
-        </ul>
-      </aside>
+      <div class="aside-col">
+        <aside class="sidecard">
+          <div class="label">At a glance</div>
+          <ul>
+            <li><span>Runs in</span><span>Your browser</span></li>
+            <li><span>Account required</span><span>No</span></li>
+            <li><span>Files stored on our servers</span><span>None</span></li>
+            <li><span>Opens</span><span>SRT, VTT, ASS, SBV, TXT</span></li>
+            <li><span>Saves</span><span>SRT, VTT, ASS, SBV, TXT, CSV</span></li>
+            <li><span>Cost</span><span>Free</span></li>
+            <li><span>Since</span><span>2024</span></li>
+          </ul>
+        </aside>
+        <aside class="sidecard">
+          <div class="label">Made by</div>
+          <ul>
+            <li><span>Studio</span><span><a href="https://takelinestudio.com" rel="noopener">Takeline Studio</a></span></li>
+            <li><span>Based in</span><span>India</span></li>
+            <li><span>Contact</span><span><a href="mailto:contact@srtcreator.com">contact@srtcreator.com</a></span></li>
+          </ul>
+        </aside>
+      </div>
     </div>
   </section>
 
   <section class="cta-final">
     <div class="wrap">
       <h2>See it for yourself.</h2>
-      <p>No signup — open a file and start timing.</p>
+      <p>No signup. Open a file and start timing.</p>
       <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
     </div>
   </section>
@@ -183,6 +244,8 @@
     <p>© 2026 SRT Creator. All rights reserved.</p>
     <div class="footer-links">
       <a href="/home">Home</a>
+      <a href="/guides/">Guides &amp; tools</a>
+      <a href="/convert/">Subtitle converter</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
       <a href="/privacy.html">Privacy Policy</a>

@@ -14,7 +14,11 @@
 <meta property="og:url" content="https://www.srtcreator.com/tools/shift-subtitles/">
 <meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="google-adsense-account" content="ca-pub-4244969979682175">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244969979682175" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/convert.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shift subtitle timing", "url": "https://www.srtcreator.com/tools/shift-subtitles/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Subtitles too early or too late? Shift SRT, VTT, ASS or SBV timing by any amount, or set when the first line appears. Free, instant, private: works in your browser.", "publisher": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I know how many seconds to shift?", "acceptedAnswer": {"@type": "Answer", "text": "Pause the video on a clear line of dialogue and compare when it's spoken with when its subtitle appears. The difference is the amount. Or use Set the first subtitle's time: enter when the first line is actually spoken, and the tool calculates the shift."}}, {"@type": "Question", "name": "Can I enter milliseconds or a full timecode?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type seconds like 2.5 or -0.75, or a time like 00:00:02,500 or 1:02.5. A minus sign always means earlier, whichever direction button is selected."}}, {"@type": "Question", "name": "What happens to subtitles that would start before 0:00?", "acceptedAnswer": {"@type": "Answer", "text": "A subtitle that would start before the beginning of the video is trimmed to start at 0:00. One that would end before 0:00 entirely is removed, and the tool tells you how many were affected."}}, {"@type": "Question", "name": "Can't I just change the subtitle delay in VLC?", "acceptedAnswer": {"@type": "Answer", "text": "You can. In VLC the G and H keys move subtitles by 50 ms while you watch, but the change is lost when you close the video, and other players and TVs don't see it. Shifting the file fixes it permanently, everywhere."}}, {"@type": "Question", "name": "Is my subtitle file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads."}}]}</script>
@@ -36,8 +40,8 @@
     <nav class="links" aria-label="Main">
       <a href="/home">Home</a>
       <a href="/convert/">Converter</a>
-      <a href="/home#guides">Guides</a>
-      <a href="#faq">FAQ</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about.html">About</a>
       <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
     </nav>
   </div>
@@ -140,6 +144,7 @@
 
   <h2>When shifting isn't enough</h2>
   <p>Shifting moves every line by the same amount. If the subtitles start in sync but slowly drift further out as the video plays, the file was made for a different frame rate or a different cut of the video, and a single shift can't fix it. Open the file in the <a href="https://creator.srtcreator.com">full editor</a> and use <b>Tools → Frame rate</b> (for example 23.976 → 25 fps) or <b>Two-point sync</b>, which lines up one subtitle near the start and one near the end.</p>
+  <p>For a step-by-step walkthrough of measuring and fixing each kind of sync problem, see <a href="/guides/how-to-sync-subtitles.html">how to fix subtitles that are out of sync</a> and <a href="/guides/subtitle-frame-rate-drift.html">frame rates and subtitle drift</a>.</p>
 </section>
   </div>
 
@@ -171,6 +176,7 @@
     <p>© 2026 SRT Creator. Converted in your browser, nothing is uploaded.</p>
     <div class="footer-links">
       <a href="/home">Home</a>
+      <a href="/guides/">Guides &amp; tools</a>
       <a href="/convert/">Subtitle converter</a>
       <a href="/tools/shift-subtitles/">Shift subtitles</a>
       <a href="/tools/fix-subtitle-encoding/">Fix encoding</a>

@@ -22,7 +22,11 @@
 <meta name="twitter:description" content="Create, time, check and convert subtitles in your browser. Nothing leaves your device.">
 <meta name="twitter:image" content="https://www.srtcreator.com/vector/cover.png">
 
-<link rel="icon" type="image/x-icon" href="vector/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="google-adsense-account" content="ca-pub-4244969979682175">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244969979682175" crossorigin="anonymous"></script>
 
 <script type="application/ld+json">
 {
@@ -442,6 +446,9 @@
     .qc-row .m{ display:none; }
     section{ padding: 56px 0; }
   }
+  .guides-all{ margin:20px 0 0; font-size:14.5px; font-weight:600; }
+  .guides-all a{ color:var(--accent); text-decoration:none; }
+  .guides-all a:hover{ text-decoration:underline; }
 </style>
 </head>
 <body>
@@ -455,7 +462,7 @@
       <a href="#tools">Tools</a>
       <a href="/convert/">Converter</a>
       <a href="#quality-check">Quality check</a>
-      <a href="#guides">Guides</a>
+      <a href="/guides/">Guides</a>
       <a href="#faq">FAQ</a>
       <a href="/about.html">About</a>
       <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
@@ -821,7 +828,28 @@
           <h3>How to fix SRT overlap and timing errors</h3>
           <p>Why overlaps happen, how to spot each kind, and how to fix them fast.</p>
         </a>
+        <a class="guide" href="/guides/how-to-sync-subtitles.html">
+          <div class="kind">Guide · Sync</div>
+          <h3>How to fix subtitles that are out of sync</h3>
+          <p>Tell an offset from a drift, measure it, and fix the file for good.</p>
+        </a>
+        <a class="guide" href="/guides/subtitle-frame-rate-drift.html">
+          <div class="kind">Guide · Sync</div>
+          <h3>Subtitles drifting out of sync? It's the frame rate</h3>
+          <p>23.976, 24 and 25 fps explained, and how to pick the right conversion.</p>
+        </a>
+        <a class="guide" href="/guides/fix-garbled-subtitle-characters.html">
+          <div class="kind">Guide · Troubleshooting</div>
+          <h3>Why subtitles show strange characters</h3>
+          <p>Read the garbage, find the real encoding, and save as UTF-8.</p>
+        </a>
+        <a class="guide" href="/guides/srt-vs-vtt-vs-ass.html">
+          <div class="kind">Guide · Formats</div>
+          <h3>SRT vs VTT vs ASS: which format to use</h3>
+          <p>What each format supports and where it's accepted.</p>
+        </a>
       </div>
+      <p class="guides-all"><a href="/guides/">All guides and free tools →</a></p>
     </div>
   </section>
 
@@ -888,6 +916,7 @@
     <p>© 2026 SRT Creator. All rights reserved.</p>
     <div class="footer-links">
       <a href="/home">Home</a>
+      <a href="/guides/">Guides &amp; tools</a>
       <a href="/convert/">Subtitle converter</a>
       <a href="/tools/shift-subtitles/">Shift subtitles</a>
       <a href="/tools/fix-subtitle-encoding/">Fix encoding</a>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subtitles Drifting Out of Sync? Frame Rates Explained (23.976, 24, 25 fps) — SRT Creator</title>
+<meta name="description" content="Why subtitles that start in sync slowly drift out, how frame rates like 23.976, 24, 25 and 29.97 cause it, how to work out the right conversion from the drift, and how to fix the file.">
+<link rel="canonical" href="https://www.srtcreator.com/guides/subtitle-frame-rate-drift.html">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Subtitles drifting out of sync? It&#x27;s probably the frame rate">
+<meta property="og:description" content="Why subtitles that start in sync slowly drift out, how frame rates like 23.976, 24, 25 and 29.97 cause it, how to work out the right conversion from the drift, and how to fix the file.">
+<meta property="og:url" content="https://www.srtcreator.com/guides/subtitle-frame-rate-drift.html">
+<meta property="og:site_name" content="SRT Creator">
+<meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="google-adsense-account" content="ca-pub-4244969979682175">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244969979682175" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Subtitles drifting out of sync? It's probably the frame rate", "description": "Why subtitles that start in sync slowly drift out, how frame rates like 23.976, 24, 25 and 29.97 cause it, how to work out the right conversion from the drift, and how to fix the file.", "author": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/about.html"}, "publisher": {"@type": "Organization", "name": "SRT Creator", "logo": {"@type": "ImageObject", "url": "https://www.srtcreator.com/icon-512.png"}}, "mainEntityOfPage": "https://www.srtcreator.com/guides/subtitle-frame-rate-drift.html", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "image": "https://www.srtcreator.com/vector/cover.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What's the difference between 23.976 and 24 fps?", "acceptedAnswer": {"@type": "Answer", "text": "23.976 fps (exactly 24000/1001) is 24 fps slowed down by 0.1% to fit old NTSC TV. The difference is tiny but adds up to about 5 seconds over 90 minutes."}}, {"@type": "Question", "name": "How do I find my video's frame rate?", "acceptedAnswer": {"@type": "Answer", "text": "In VLC, open Tools → Media Information → Codec. On Windows, right-click the file, choose Properties → Details and look for Frame rate."}}, {"@type": "Question", "name": "Does converting the frame rate change the subtitle text?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only start and end times change. The text and formatting stay the same."}}, {"@type": "Question", "name": "Can a player fix frame-rate drift?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly no. A player's subtitle delay moves everything by the same amount, so it can only line up one part of the video at a time. The file has to be converted."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SRT Creator", "item": "https://www.srtcreator.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.srtcreator.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Subtitles drifting out of sync? It's probably the frame rate", "item": "https://www.srtcreator.com/guides/subtitle-frame-rate-drift.html"}]}</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-412154504');
+</script>
+
+<style>
+  :root{
+    --bg:        #FAFAF8;
+    --surface:   #F1F0EC;
+    --ink:       #1B1C1E;
+    --ink-soft:  #55585E;
+    --line:      #DEDCD5;
+    --accent:    #24506E;
+    --accent-ink:#FFFFFF;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --radius: 3px;
+    --max: 1120px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height:1.6;
+    -webkit-font-smoothing: antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  a{ color: var(--accent); }
+  .wrap{ max-width: var(--max); margin:0 auto; padding: 0 24px; }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+
+  header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: saturate(140%) blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo{
+    font-family: var(--mono); font-size:15px; font-weight:600; letter-spacing:-0.02em;
+    text-decoration:none; color: var(--ink); display:flex; align-items:center; gap:6px;
+  }
+  .logo .bracket{ color: var(--ink-soft); font-weight:400; }
+  nav.links{ display:flex; align-items:center; gap:4px; }
+  nav.links a{
+    text-decoration:none; font-size:14px; color: var(--ink-soft);
+    padding: 8px 12px; border-radius: var(--radius);
+  }
+  nav.links a:hover{ color: var(--ink); background: var(--surface); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--accent); color: var(--accent-ink) !important;
+    font-size:14px; font-weight:600; padding: 9px 16px; border-radius: var(--radius);
+    text-decoration:none; border:1px solid var(--accent);
+    transition: background-color .15s ease;
+  }
+  .btn:hover{ background:#1c3f57; color: var(--accent-ink); }
+
+  main{ flex:1; }
+
+  .article-head{ padding: 56px 0 36px; border-bottom: 1px solid var(--line); }
+  .breadcrumb{ font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-bottom: 18px; }
+  .breadcrumb a{ color: var(--ink-soft); text-decoration:none; }
+  .breadcrumb a:hover{ color: var(--accent); }
+  .eyebrow{
+    font-family: var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:16px;
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; background: var(--accent); border-radius:50%; }
+  h1{ font-size: clamp(28px, 4vw, 42px); letter-spacing:-0.02em; margin:0 0 16px; max-width: 22ch; }
+  .article-meta{ display:flex; gap: 16px; flex-wrap:wrap; font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); }
+  .article-lede{ font-size: 17px; color: var(--ink-soft); max-width: 62ch; margin: 18px 0 0; }
+
+  .article-body{ padding: 44px 0 20px; }
+  .article-grid{ display:grid; grid-template-columns: 200px 1fr; gap: 48px; align-items:start; }
+
+  .toc{ position: sticky; top: 84px; border-left: 1px solid var(--line); padding-left: 16px; }
+  .toc .label{
+    font-family: var(--mono); font-size:11px; color: var(--ink-soft);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;
+  }
+  .toc ul{ list-style:none; margin:0; padding:0; }
+  .toc li{ margin-bottom: 10px; }
+  .toc a{ color: var(--ink-soft); text-decoration:none; font-size: 13px; }
+  .toc a:hover{ color: var(--accent); }
+
+  .prose{ max-width: 72ch; }
+  .prose h2{ font-size: clamp(20px, 2.2vw, 25px); letter-spacing:-0.015em; margin: 40px 0 14px; scroll-margin-top: 84px; }
+  .prose h2:first-child{ margin-top: 0; }
+  .prose h3{ font-size: 17px; margin: 26px 0 10px; color: var(--accent); }
+  .prose p{ font-size: 15.5px; color: var(--ink); margin: 0 0 16px; }
+  .prose ul, .prose ol{ margin: 0 0 16px; padding-left: 22px; }
+  .prose li{ font-size: 15.5px; margin-bottom: 8px; }
+  .prose strong{ color: var(--ink); }
+  .prose code{
+    font-family: var(--mono); font-size: 13.5px; background: var(--surface);
+    padding: 2px 5px; border-radius: var(--radius); color: var(--ink);
+  }
+
+  .callout{
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; margin: 24px 0;
+  }
+  .callout .k{
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    text-transform: uppercase; letter-spacing:.06em; margin-bottom: 8px;
+  }
+  .callout p{ margin:0; font-size:14.5px; color: var(--ink-soft); }
+  .callout p + p{ margin-top: 8px; }
+
+  .code-block{
+    background: var(--ink); color: #d7d8da; border-radius: var(--radius);
+    padding: 16px 18px; font-family: var(--mono); font-size: 13px; line-height:1.7;
+    overflow-x: auto; margin: 20px 0;
+  }
+  .code-block .tc{ color: #7fb3d5; }
+  .code-block .bad{ color: #ff8b88; }
+  .code-block .ok{ color: #8fd19e; }
+
+  .inline-cta{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; margin: 32px 0;
+  }
+  .inline-cta p{ margin:0; font-size:14.5px; color: var(--ink-soft); max-width:44ch; }
+  .inline-cta strong{ color: var(--ink); }
+
+  .cta-final{ text-align:center; padding: 72px 0 84px; border-top: 1px solid var(--line); }
+  .cta-final h2{ font-size: clamp(22px,2.6vw,28px); margin: 0 0 12px; letter-spacing:-0.015em; }
+  .cta-final p{ color: var(--ink-soft); margin: 0 0 26px; }
+
+  footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-row p{ font-size:13px; color: var(--ink-soft); margin:0; }
+  .footer-links{ display:flex; gap:18px; }
+  .footer-links a{ font-size:13px; color: var(--ink-soft); text-decoration:none; }
+  .footer-links a:hover{ color: var(--ink); }
+
+  @media (max-width: 860px){
+    .article-grid{ grid-template-columns: 1fr; }
+    .toc{ position:static; border-left:none; border-bottom:1px solid var(--line); padding-left:0; padding-bottom:20px; margin-bottom: 8px; }
+    .toc ul{ display:flex; flex-wrap:wrap; gap: 6px 16px; }
+    nav.links a:not(.always-show){ display:none; }
+  }
+  @media (max-width: 480px){
+    .inline-cta{ flex-direction:column; align-items:flex-start; }
+  }
+
+  .tbl{ width:100%; border-collapse:collapse; margin: 20px 0 24px; font-size:14.5px; }
+  .tbl th, .tbl td{ text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+  .tbl th{ font-family: var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color: var(--ink-soft); font-weight:600; background: var(--surface); }
+  .tbl td:first-child{ font-weight:600; white-space:nowrap; }
+  .tbl-wrap{ overflow-x:auto; }
+  figure{ margin: 24px 0 28px; }
+  figure svg{ width:100%; height:auto; display:block; background:#fff; border:1px solid var(--line); border-radius: var(--radius); }
+  figcaption{ font-size:13.5px; color: var(--ink-soft); margin-top:10px; }
+  .prose ol li, .prose ul li{ padding-left:2px; }
+  .faq details{ border-bottom:1px solid var(--line); padding:12px 0; }
+  .faq summary{ cursor:pointer; font-weight:600; font-size:15.5px; }
+  .faq details p{ margin:10px 0 0; color: var(--ink-soft); }
+  .related-guides{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:12px; }
+  .related-guides a{ display:block; padding:14px 16px; border:1px solid var(--line); border-radius: var(--radius); background:#fff; text-decoration:none; color: var(--ink); font-weight:600; font-size:14.5px; }
+  .related-guides a span{ display:block; font-weight:400; color: var(--ink-soft); font-size:13px; margin-top:4px; }
+  .related-guides a:hover{ border-color: var(--accent); }
+  .footer-links{ flex-wrap:wrap; }
+  @media (max-width:600px){ .related-guides{ grid-template-columns:1fr; } }
+  .prose{ min-width:0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links">
+      <a href="/home">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article>
+    <section class="article-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="/home">Home</a> / <a href="/guides/">Guides</a> / Subtitles drifting out of sync? It&#x27;s probably the frame rate</div>
+        <div class="eyebrow">Guide · Sync</div>
+        <h1>Subtitles drifting out of sync? It&#x27;s probably the frame rate</h1>
+        <p class="article-lede">If subtitles are fine at the start but a little more out of sync with every scene, the file was almost certainly timed for a video with a different frame rate. Here's why that happens, how to work out which conversion you need, and how to fix it.</p>
+        <div class="article-meta">
+          <span>7 min read</span>
+          <span>Updated December 2026</span>
+          <span>By the SRT Creator team</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-body">
+      <div class="wrap article-grid">
+        <nav class="toc" aria-label="On this page">
+          <div class="label">On this page</div>
+          <ul><li><a href="#why">Why frame rate matters</a></li><li><a href="#rates">The common frame rates</a></li><li><a href="#which">Find the right pair</a></li><li><a href="#fix">Fix the file</a></li><li><a href="#not-fps">When it isn&#x27;t the frame rate</a></li><li><a href="#faq">FAQ</a></li></ul>
+        </nav>
+
+        <div class="prose">
+
+<section id="why">
+<h2>Why frame rate causes drift</h2>
+<p>Films are usually made at 24 frames per second (or 23.976 for video releases). Europe's broadcast standard, PAL, uses 25 frames per second, so for decades films shown in PAL countries were simply played about 4% faster: same frames, just more of them each second. The picture looks the same, but a 100-minute film finishes in about 96 minutes.</p>
+<p>Subtitle times are stored in hours, minutes and seconds, not frames. Subtitles made for the 23.976 fps version expect a line spoken at 1:00:00 in that version to appear at 1:00:00. In the faster 25 fps version, that line is spoken at about 0:57:33, and the error keeps growing as the film plays.</p>
+<figure><svg viewBox="0 0 800 240" role="img" aria-labelledby="syncsvg-t">
+<title id="syncsvg-t">Constant offset compared with gradual drift</title>
+<line x1="110" y1="206" x2="512" y2="206" stroke="#DEDCD5"/>
+<text x="110" y="226" font-size="11" fill="#55585E" font-family="Segoe UI, Arial">start of video</text>
+<text x="512" y="226" font-size="11" fill="#55585E" text-anchor="end" font-family="Segoe UI, Arial">end →</text>
+<text x="16" y="36" font-size="12" fill="#55585E" font-family="Segoe UI, Arial">Speech</text><rect x="110" y="24" width="40" height="16" rx="3" fill="#1B1C1E"/><rect x="190" y="24" width="40" height="16" rx="3" fill="#1B1C1E"/><rect x="270" y="24" width="40" height="16" rx="3" fill="#1B1C1E"/><rect x="350" y="24" width="40" height="16" rx="3" fill="#1B1C1E"/><rect x="430" y="24" width="40" height="16" rx="3" fill="#1B1C1E"/><text x="540" y="36" font-size="12" fill="#55585E" font-family="Segoe UI, Arial">when each line is spoken</text>
+<text x="16" y="86" font-size="12" fill="#55585E" font-family="Segoe UI, Arial">In sync</text><rect x="110" y="74" width="40" height="16" rx="3" fill="#2F6B3F"/><rect x="190" y="74" width="40" height="16" rx="3" fill="#2F6B3F"/><rect x="270" y="74" width="40" height="16" rx="3" fill="#2F6B3F"/><rect x="350" y="74" width="40" height="16" rx="3" fill="#2F6B3F"/><rect x="430" y="74" width="40" height="16" rx="3" fill="#2F6B3F"/><text x="540" y="86" font-size="12" fill="#2F6B3F" font-family="Segoe UI, Arial">subtitles match the speech</text>
+<text x="16" y="136" font-size="12" fill="#55585E" font-family="Segoe UI, Arial">Offset</text><rect x="134" y="124" width="40" height="16" rx="3" fill="#A86A00"/><rect x="214" y="124" width="40" height="16" rx="3" fill="#A86A00"/><rect x="294" y="124" width="40" height="16" rx="3" fill="#A86A00"/><rect x="374" y="124" width="40" height="16" rx="3" fill="#A86A00"/><rect x="454" y="124" width="40" height="16" rx="3" fill="#A86A00"/><text x="540" y="136" font-size="12" fill="#A86A00" font-family="Segoe UI, Arial">same delay everywhere: one shift fixes it</text>
+<text x="16" y="186" font-size="12" fill="#55585E" font-family="Segoe UI, Arial">Drift</text><rect x="110" y="174" width="40" height="16" rx="3" fill="#a1281e"/><rect x="200" y="174" width="40" height="16" rx="3" fill="#a1281e"/><rect x="289" y="174" width="40" height="16" rx="3" fill="#a1281e"/><rect x="379" y="174" width="40" height="16" rx="3" fill="#a1281e"/><rect x="468" y="174" width="40" height="16" rx="3" fill="#a1281e"/><text x="540" y="186" font-size="12" fill="#a1281e" font-family="Segoe UI, Arial">gap grows over time: needs a stretch</text>
+</svg><figcaption>A frame-rate mismatch shows up as drift: the gap between speech and subtitle grows steadily from the start of the video to the end.</figcaption></figure>
+</section>
+
+<section id="rates">
+<h2>The common frame rates</h2>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th>Frame rate</th><th>Where you'll find it</th></tr></thead>
+<tbody>
+<tr><td>23.976 fps</td><td>Most film and TV series releases, streaming, Blu-ray (24000/1001)</td></tr>
+<tr><td>24 fps</td><td>Cinema, some Blu-ray and digital releases</td></tr>
+<tr><td>25 fps</td><td>PAL TV and DVDs (Europe, India, Australia and others)</td></tr>
+<tr><td>29.97 fps</td><td>NTSC TV and DVDs (North America, Japan), many phone and camera videos</td></tr>
+<tr><td>30, 50, 60 fps</td><td>Phone and camera recordings, games, sports</td></tr>
+</tbody></table></div>
+<p>The mismatch that causes the most trouble by far is <strong>23.976 vs 25</strong>, because so many subtitle files were made for one and played with the other.</p>
+</section>
+
+<section id="which">
+<h2>Work out the right pair from the drift</h2>
+<p>You don't need to know either frame rate in advance. Measure how far out the subtitles are near the end of the video (see <a href="/guides/how-to-sync-subtitles.html#measure">how to measure</a>), then compare with this table for a 90-minute video:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th>Subtitles made for</th><th>Video is</th><th>Error after 90 min</th></tr></thead>
+<tbody>
+<tr><td>23.976 fps</td><td>25 fps</td><td>about 3 min 41 s <strong>late</strong></td></tr>
+<tr><td>25 fps</td><td>23.976 fps</td><td>about 3 min 50 s <strong>early</strong></td></tr>
+<tr><td>24 fps</td><td>25 fps</td><td>about 3 min 36 s late</td></tr>
+<tr><td>23.976 fps</td><td>24 fps</td><td>about 5 s late</td></tr>
+<tr><td>24 fps</td><td>23.976 fps</td><td>about 5 s early</td></tr>
+</tbody></table></div>
+<p>A drift of several minutes over a film is almost always 23.976 or 24 against 25. A drift of a few seconds is usually 23.976 against 24. Anything else probably isn't a frame-rate problem (see below).</p>
+<div class="callout"><div class="k">The maths</div><p>Every time is multiplied by the subtitle file's frame rate divided by the video's frame rate. For a file made for 23.976 fps played with a 25 fps video, that's 23.976 ÷ 25 ≈ 0.959, so a line at 1:00:00 moves to about 0:57:33.</p></div>
+</section>
+
+<section id="fix">
+<h2>Fix the file</h2>
+<p>In the <a href="https://creator.srtcreator.com">SRT Creator editor</a>, open the video and the subtitle file, then use <strong>Frame rate</strong>: choose the rate the subtitles were made for and the rate of your video. Check a line near the end before saving. If it's now in sync, you're done.</p>
+<p>If the subtitles are now close but still off by the same amount everywhere, there was an offset as well as the drift (a different intro, for example). Fix that with a <a href="/tools/shift-subtitles/">shift</a> afterwards. Or use <strong>Two-point sync</strong> instead, which fixes both in one step from two lines you've measured.</p>
+<div class="inline-cta"><p><strong>Fix drift with Frame rate or Two-point sync.</strong> Free, in your browser, with a preview before anything changes.</p><a href="https://creator.srtcreator.com" class="btn">Open the editor →</a></div>
+</section>
+
+<section id="not-fps">
+<h2>When it isn't the frame rate</h2>
+<ul>
+<li><strong>The subtitles are out by the same amount everywhere.</strong> That's an offset, not a drift. A single <a href="/tools/shift-subtitles/">shift</a> fixes it.</li>
+<li><strong>They're fine until one point, then suddenly off.</strong> Your video has a scene, recap or ad break that the subtitle version doesn't (or the reverse). Shift only from that point onward.</li>
+<li><strong>The error jumps around rather than growing steadily.</strong> The subtitles were probably made for a different cut of the film. Two-point sync between the scenes on either side of each cut, or find subtitles made for your version.</li>
+</ul>
+</section>
+
+          <section id="faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq"><details><summary>What&#x27;s the difference between 23.976 and 24 fps?</summary><p>23.976 fps (exactly 24000/1001) is 24 fps slowed down by 0.1% to fit old NTSC TV. The difference is tiny but adds up to about 5 seconds over 90 minutes.</p></details><details><summary>How do I find my video&#x27;s frame rate?</summary><p>In VLC, open Tools → Media Information → Codec. On Windows, right-click the file, choose Properties → Details and look for Frame rate.</p></details><details><summary>Does converting the frame rate change the subtitle text?</summary><p>No. Only start and end times change. The text and formatting stay the same.</p></details><details><summary>Can a player fix frame-rate drift?</summary><p>Mostly no. A player's subtitle delay moves everything by the same amount, so it can only line up one part of the video at a time. The file has to be converted.</p></details></div>
+          </section>
+
+          <section>
+            <h2>Related</h2>
+            <div class="related-guides"><a href="/guides/how-to-sync-subtitles.html">How to fix subtitles that are out of sync<span>Out-of-sync subtitles come in two kinds, and each needs a different fix.</span></a><a href="/tools/shift-subtitles/">Shift subtitles tool<span>Move every subtitle earlier or later</span></a><a href="/guides/fix-srt-overlap.html">How to fix SRT overlap and timing errors<span>Overlaps, sequence errors and cues that flash past</span></a></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-final">
+      <div class="wrap">
+        <h2>Edit subtitles in your browser</h2>
+        <p>Time cues on the waveform, fix sync and check for errors. Free, no account, nothing uploaded.</p>
+        <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/guides/">Guides &amp; tools</a>
+      <a href="/convert/">Subtitle converter</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -14,7 +14,11 @@
 <meta property="og:url" content="https://www.srtcreator.com/convert/vtt-to-srt/">
 <meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="google-adsense-account" content="ca-pub-4244969979682175">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244969979682175" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/convert.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VTT to SRT Converter", "url": "https://www.srtcreator.com/convert/vtt-to-srt/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert WebVTT (.vtt) subtitles to SRT for VLC, Premiere Pro, DaVinci Resolve, TVs and editors. Removes VTT-only tags and notes. Free, private, runs in your browser.", "publisher": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why won't my .vtt file open in VLC or Premiere Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Many desktop players and editing apps expect SRT, and some fail on VTT-only features like the WEBVTT header, speaker tags or cue settings. Converting to SRT removes all of that, leaving numbered cues with standard timestamps."}}, {"@type": "Question", "name": "Are speaker names kept?", "acceptedAnswer": {"@type": "Answer", "text": "The words spoken are kept, but WebVTT voice tags like <v John> are removed because SRT has no equivalent. To keep names visible, add them to the text in the editor, for example \"JOHN: Hello\"."}}, {"@type": "Question", "name": "Is my subtitle file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads."}}, {"@type": "Question", "name": "Can I convert Zoom or Microsoft Teams transcripts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Zoom and Teams export transcripts as .vtt, and they convert to SRT like any other WebVTT file. To get just the words without timings, choose Plain text as the output instead."}}]}</script>
@@ -36,8 +40,8 @@
     <nav class="links" aria-label="Main">
       <a href="/home">Home</a>
       <a href="/convert/">Converter</a>
-      <a href="/home#guides">Guides</a>
-      <a href="#faq">FAQ</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about.html">About</a>
       <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
     </nav>
   </div>
@@ -147,6 +151,7 @@
     <p>© 2026 SRT Creator. Converted in your browser, nothing is uploaded.</p>
     <div class="footer-links">
       <a href="/home">Home</a>
+      <a href="/guides/">Guides &amp; tools</a>
       <a href="/convert/">Subtitle converter</a>
       <a href="/tools/shift-subtitles/">Shift subtitles</a>
       <a href="/tools/fix-subtitle-encoding/">Fix encoding</a>

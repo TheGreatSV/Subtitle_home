@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subtitles Showing Strange Characters (Ã©, Ïðèâåò, ???)? Here&#x27;s the Fix — SRT Creator</title>
+<meta name="description" content="Why subtitles show Ã©, â€™, Ïðèâåò or question marks instead of letters, how to recognise the encoding from the garbage, and how to fix the file permanently by saving it as UTF-8.">
+<link rel="canonical" href="https://www.srtcreator.com/guides/fix-garbled-subtitle-characters.html">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why subtitles show strange characters, and how to fix them">
+<meta property="og:description" content="Why subtitles show Ã©, â€™, Ïðèâåò or question marks instead of letters, how to recognise the encoding from the garbage, and how to fix the file permanently by saving it as UTF-8.">
+<meta property="og:url" content="https://www.srtcreator.com/guides/fix-garbled-subtitle-characters.html">
+<meta property="og:site_name" content="SRT Creator">
+<meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="google-adsense-account" content="ca-pub-4244969979682175">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244969979682175" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why subtitles show strange characters, and how to fix them", "description": "Why subtitles show Ã©, â€™, Ïðèâåò or question marks instead of letters, how to recognise the encoding from the garbage, and how to fix the file permanently by saving it as UTF-8.", "author": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/about.html"}, "publisher": {"@type": "Organization", "name": "SRT Creator", "logo": {"@type": "ImageObject", "url": "https://www.srtcreator.com/icon-512.png"}}, "mainEntityOfPage": "https://www.srtcreator.com/guides/fix-garbled-subtitle-characters.html", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "image": "https://www.srtcreator.com/vector/cover.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What encoding should subtitle files use?", "acceptedAnswer": {"@type": "Answer", "text": "UTF-8. It covers every language and is the default for every modern player, editor and video site. WebVTT files are required to be UTF-8."}}, {"@type": "Question", "name": "Why do the subtitles work on my computer but not on my TV?", "acceptedAnswer": {"@type": "Answer", "text": "Many TVs and media boxes only recognise UTF-8 when the file starts with a byte order mark (BOM). Save the file as UTF-8 with a BOM."}}, {"@type": "Question", "name": "Will fixing the encoding change the timing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only the way the letters are stored changes. Timing, line breaks and formatting stay the same."}}, {"@type": "Question", "name": "Can I fix a file where every letter is a question mark?", "acceptedAnswer": {"@type": "Answer", "text": "No. The question marks are in the file itself, so the original letters were already lost when it was saved. You need another copy of the subtitles."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SRT Creator", "item": "https://www.srtcreator.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.srtcreator.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Why subtitles show strange characters, and how to fix them", "item": "https://www.srtcreator.com/guides/fix-garbled-subtitle-characters.html"}]}</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-412154504');
+</script>
+
+<style>
+  :root{
+    --bg:        #FAFAF8;
+    --surface:   #F1F0EC;
+    --ink:       #1B1C1E;
+    --ink-soft:  #55585E;
+    --line:      #DEDCD5;
+    --accent:    #24506E;
+    --accent-ink:#FFFFFF;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --radius: 3px;
+    --max: 1120px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height:1.6;
+    -webkit-font-smoothing: antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  a{ color: var(--accent); }
+  .wrap{ max-width: var(--max); margin:0 auto; padding: 0 24px; }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+
+  header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: saturate(140%) blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo{
+    font-family: var(--mono); font-size:15px; font-weight:600; letter-spacing:-0.02em;
+    text-decoration:none; color: var(--ink); display:flex; align-items:center; gap:6px;
+  }
+  .logo .bracket{ color: var(--ink-soft); font-weight:400; }
+  nav.links{ display:flex; align-items:center; gap:4px; }
+  nav.links a{
+    text-decoration:none; font-size:14px; color: var(--ink-soft);
+    padding: 8px 12px; border-radius: var(--radius);
+  }
+  nav.links a:hover{ color: var(--ink); background: var(--surface); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--accent); color: var(--accent-ink) !important;
+    font-size:14px; font-weight:600; padding: 9px 16px; border-radius: var(--radius);
+    text-decoration:none; border:1px solid var(--accent);
+    transition: background-color .15s ease;
+  }
+  .btn:hover{ background:#1c3f57; color: var(--accent-ink); }
+
+  main{ flex:1; }
+
+  .article-head{ padding: 56px 0 36px; border-bottom: 1px solid var(--line); }
+  .breadcrumb{ font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-bottom: 18px; }
+  .breadcrumb a{ color: var(--ink-soft); text-decoration:none; }
+  .breadcrumb a:hover{ color: var(--accent); }
+  .eyebrow{
+    font-family: var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:16px;
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; background: var(--accent); border-radius:50%; }
+  h1{ font-size: clamp(28px, 4vw, 42px); letter-spacing:-0.02em; margin:0 0 16px; max-width: 22ch; }
+  .article-meta{ display:flex; gap: 16px; flex-wrap:wrap; font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); }
+  .article-lede{ font-size: 17px; color: var(--ink-soft); max-width: 62ch; margin: 18px 0 0; }
+
+  .article-body{ padding: 44px 0 20px; }
+  .article-grid{ display:grid; grid-template-columns: 200px 1fr; gap: 48px; align-items:start; }
+
+  .toc{ position: sticky; top: 84px; border-left: 1px solid var(--line); padding-left: 16px; }
+  .toc .label{
+    font-family: var(--mono); font-size:11px; color: var(--ink-soft);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;
+  }
+  .toc ul{ list-style:none; margin:0; padding:0; }
+  .toc li{ margin-bottom: 10px; }
+  .toc a{ color: var(--ink-soft); text-decoration:none; font-size: 13px; }
+  .toc a:hover{ color: var(--accent); }
+
+  .prose{ max-width: 72ch; }
+  .prose h2{ font-size: clamp(20px, 2.2vw, 25px); letter-spacing:-0.015em; margin: 40px 0 14px; scroll-margin-top: 84px; }
+  .prose h2:first-child{ margin-top: 0; }
+  .prose h3{ font-size: 17px; margin: 26px 0 10px; color: var(--accent); }
+  .prose p{ font-size: 15.5px; color: var(--ink); margin: 0 0 16px; }
+  .prose ul, .prose ol{ margin: 0 0 16px; padding-left: 22px; }
+  .prose li{ font-size: 15.5px; margin-bottom: 8px; }
+  .prose strong{ color: var(--ink); }
+  .prose code{
+    font-family: var(--mono); font-size: 13.5px; background: var(--surface);
+    padding: 2px 5px; border-radius: var(--radius); color: var(--ink);
+  }
+
+  .callout{
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; margin: 24px 0;
+  }
+  .callout .k{
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    text-transform: uppercase; letter-spacing:.06em; margin-bottom: 8px;
+  }
+  .callout p{ margin:0; font-size:14.5px; color: var(--ink-soft); }
+  .callout p + p{ margin-top: 8px; }
+
+  .code-block{
+    background: var(--ink); color: #d7d8da; border-radius: var(--radius);
+    padding: 16px 18px; font-family: var(--mono); font-size: 13px; line-height:1.7;
+    overflow-x: auto; margin: 20px 0;
+  }
+  .code-block .tc{ color: #7fb3d5; }
+  .code-block .bad{ color: #ff8b88; }
+  .code-block .ok{ color: #8fd19e; }
+
+  .inline-cta{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; margin: 32px 0;
+  }
+  .inline-cta p{ margin:0; font-size:14.5px; color: var(--ink-soft); max-width:44ch; }
+  .inline-cta strong{ color: var(--ink); }
+
+  .cta-final{ text-align:center; padding: 72px 0 84px; border-top: 1px solid var(--line); }
+  .cta-final h2{ font-size: clamp(22px,2.6vw,28px); margin: 0 0 12px; letter-spacing:-0.015em; }
+  .cta-final p{ color: var(--ink-soft); margin: 0 0 26px; }
+
+  footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-row p{ font-size:13px; color: var(--ink-soft); margin:0; }
+  .footer-links{ display:flex; gap:18px; }
+  .footer-links a{ font-size:13px; color: var(--ink-soft); text-decoration:none; }
+  .footer-links a:hover{ color: var(--ink); }
+
+  @media (max-width: 860px){
+    .article-grid{ grid-template-columns: 1fr; }
+    .toc{ position:static; border-left:none; border-bottom:1px solid var(--line); padding-left:0; padding-bottom:20px; margin-bottom: 8px; }
+    .toc ul{ display:flex; flex-wrap:wrap; gap: 6px 16px; }
+    nav.links a:not(.always-show){ display:none; }
+  }
+  @media (max-width: 480px){
+    .inline-cta{ flex-direction:column; align-items:flex-start; }
+  }
+
+  .tbl{ width:100%; border-collapse:collapse; margin: 20px 0 24px; font-size:14.5px; }
+  .tbl th, .tbl td{ text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+  .tbl th{ font-family: var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color: var(--ink-soft); font-weight:600; background: var(--surface); }
+  .tbl td:first-child{ font-weight:600; white-space:nowrap; }
+  .tbl-wrap{ overflow-x:auto; }
+  figure{ margin: 24px 0 28px; }
+  figure svg{ width:100%; height:auto; display:block; background:#fff; border:1px solid var(--line); border-radius: var(--radius); }
+  figcaption{ font-size:13.5px; color: var(--ink-soft); margin-top:10px; }
+  .prose ol li, .prose ul li{ padding-left:2px; }
+  .faq details{ border-bottom:1px solid var(--line); padding:12px 0; }
+  .faq summary{ cursor:pointer; font-weight:600; font-size:15.5px; }
+  .faq details p{ margin:10px 0 0; color: var(--ink-soft); }
+  .related-guides{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:12px; }
+  .related-guides a{ display:block; padding:14px 16px; border:1px solid var(--line); border-radius: var(--radius); background:#fff; text-decoration:none; color: var(--ink); font-weight:600; font-size:14.5px; }
+  .related-guides a span{ display:block; font-weight:400; color: var(--ink-soft); font-size:13px; margin-top:4px; }
+  .related-guides a:hover{ border-color: var(--accent); }
+  .footer-links{ flex-wrap:wrap; }
+  @media (max-width:600px){ .related-guides{ grid-template-columns:1fr; } }
+  .prose{ min-width:0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links">
+      <a href="/home">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article>
+    <section class="article-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="/home">Home</a> / <a href="/guides/">Guides</a> / Why subtitles show strange characters, and how to fix them</div>
+        <div class="eyebrow">Guide · Troubleshooting</div>
+        <h1>Why subtitles show strange characters, and how to fix them</h1>
+        <p class="article-lede">When subtitles show <code>Ã©</code>, <code>â€™</code> or <code>Ïðèâåò</code> instead of real letters, the text isn't damaged: it's being read with the wrong character encoding. Here's how to recognise which encoding the file really uses, and fix it for good.</p>
+        <div class="article-meta">
+          <span>8 min read</span>
+          <span>Updated December 2026</span>
+          <span>By the SRT Creator team</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-body">
+      <div class="wrap article-grid">
+        <nav class="toc" aria-label="On this page">
+          <div class="label">On this page</div>
+          <ul><li><a href="#why">What&#x27;s going on</a></li><li><a href="#recognise">Recognise the pattern</a></li><li><a href="#fix">Fix the file</a></li><li><a href="#double">Double-encoded text</a></li><li><a href="#lost">When text is really lost</a></li><li><a href="#players">Player settings</a></li><li><a href="#faq">FAQ</a></li></ul>
+        </nav>
+
+        <div class="prose">
+
+<section id="why">
+<h2>What's actually going on</h2>
+<p>A subtitle file is stored as bytes. A <strong>character encoding</strong> is the table that says which letter each byte stands for. English letters are the same in almost every table, which is why the English parts of a broken file still look fine. Letters like é, ж, ש, ع or 中 are stored differently in each table, so if a player picks the wrong one, every such letter turns into something else.</p>
+<p>Old subtitle files were usually saved in a regional encoding: Windows-1251 for Russian, Windows-1256 for Arabic, Windows-1253 for Greek, GBK for Chinese, and so on. SRT files have no way to say which one they use, so the player has to guess. Modern files use <strong>UTF-8</strong>, a single encoding that covers every language, and that's what fixes the problem permanently.</p>
+</section>
+
+<section id="recognise">
+<h2>Recognise the pattern</h2>
+<p>The garbage isn't random. The same word always breaks the same way, so the pattern tells you which encoding the file really uses:</p>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th>You see</th><th>It should say</th><th>The file is really</th></tr></thead>
+<tbody>
+<tr><td><code>CafÃ©</code>, <code>donâ€™t</code></td><td>Café, don’t</td><td>UTF-8, read as Western European</td></tr>
+<tr><td><code>Ïðèâåò</code></td><td>Привет</td><td>Cyrillic, Windows-1251</td></tr>
+<tr><td><code>ÇáÓáÇã Úáíßã</code></td><td>السلام عليكم</td><td>Arabic, Windows-1256</td></tr>
+<tr><td><code>Ãåéá óïõ</code></td><td>Γεια σου</td><td>Greek, Windows-1253</td></tr>
+<tr><td><code>Günaydýn þimdi</code></td><td>Günaydın şimdi</td><td>Turkish, Windows-1254</td></tr>
+<tr><td>Runs of <code>Ä</code>, <code>Å</code>, <code>Ã</code> or <code>�</code></td><td>Chinese, Japanese or Korean</td><td>GBK, Big5, Shift_JIS or EUC-KR</td></tr>
+</tbody></table></div>
+<p>A quick rule: if accented letters turn into <strong>two</strong> characters starting with <code>Ã</code> or <code>â</code>, the file is UTF-8 and the player is the problem. If each letter turns into <strong>one</strong> wrong accented letter, the file is in a regional encoding.</p>
+</section>
+
+<section id="fix">
+<h2>Fix the file: re-read it, then save as UTF-8</h2>
+<p>The fix is to open the file's bytes with the <em>right</em> encoding and save the result as UTF-8. After that, every modern player reads it correctly without any settings.</p>
+<ol>
+<li>Open the file in the free <a href="/tools/fix-subtitle-encoding/">Fix subtitle encoding</a> tool. It tries every common encoding and picks the one that gives the most readable text.</li>
+<li>Read the sample it shows. If it's right, download. If it's still wrong, try the next suggested match or choose your language's encoding from the list.</li>
+<li>Save with <strong>Add UTF-8 BOM</strong> ticked if the file is for a TV or an older player. The BOM is three invisible bytes at the start of the file that announce "this is UTF-8", and many TVs need them.</li>
+</ol>
+<p>You can do the same in a text editor like Notepad++ (Encoding → Character sets → pick the language, then Encoding → Convert to UTF-8), but you need to know the right encoding first, and it's easy to convert from the wrong one and make things worse.</p>
+<div class="inline-cta"><p><strong>Fix the encoding in seconds.</strong> Detects the right encoding automatically and saves UTF-8. Nothing is uploaded.</p><a href="/tools/fix-subtitle-encoding/" class="btn">Fix encoding →</a></div>
+</section>
+
+<section id="double">
+<h2>Double-encoded text: when the file itself contains Ã©</h2>
+<p>Sometimes the garbage is saved <em>into</em> the file. This happens when a UTF-8 file was opened as Windows-1252 and then saved again as UTF-8: the broken characters become real characters. Re-reading the file with a different encoding won't help, because the file really does contain <code>Ã©</code> now.</p>
+<p>This kind of damage can still be undone, because the steps that caused it can be reversed exactly: turn each broken character back into its original byte, then read those bytes as UTF-8. The encoding tool offers <strong>Repair double-encoded characters</strong> whenever it spots the pattern, and it only changes sequences that decode cleanly, so real accented letters elsewhere in the file are left alone.</p>
+</section>
+
+<section id="lost">
+<h2>When the text is really lost</h2>
+<p>Two situations can't be fixed by changing the encoding:</p>
+<ul>
+<li><strong>Question marks in the file.</strong> If a program saved the file in an encoding that couldn't hold the letters, it replaced them with <code>?</code>. The original letters are gone. Look for another copy of the subtitles.</li>
+<li><strong>Old Indian-language font encodings.</strong> Some old Malayalam, Tamil and Hindi subtitles were typed with special fonts that drew local letters over English ones, so the file contains English letters like <code>aebmfw</code>. That isn't an encoding problem: the file needs a font converter to become Unicode text.</li>
+</ul>
+</section>
+
+<section id="players">
+<h2>Player settings (a temporary fix)</h2>
+<p>If you only need to watch something once, you can tell the player which encoding to use. In VLC, go to <strong>Tools → Preferences → Subtitles / OSD</strong> and set <strong>Default encoding</strong> to your language. That only affects VLC on that computer, though: the same file still breaks on your phone, your TV or a website. Fixing the file is the permanent solution.</p>
+</section>
+
+          <section id="faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq"><details><summary>What encoding should subtitle files use?</summary><p>UTF-8. It covers every language and is the default for every modern player, editor and video site. WebVTT files are required to be UTF-8.</p></details><details><summary>Why do the subtitles work on my computer but not on my TV?</summary><p>Many TVs and media boxes only recognise UTF-8 when the file starts with a byte order mark (BOM). Save the file as UTF-8 with a BOM.</p></details><details><summary>Will fixing the encoding change the timing?</summary><p>No. Only the way the letters are stored changes. Timing, line breaks and formatting stay the same.</p></details><details><summary>Can I fix a file where every letter is a question mark?</summary><p>No. The question marks are in the file itself, so the original letters were already lost when it was saved. You need another copy of the subtitles.</p></details></div>
+          </section>
+
+          <section>
+            <h2>Related</h2>
+            <div class="related-guides"><a href="/tools/fix-subtitle-encoding/">Fix subtitle encoding tool<span>Repair garbled characters and save as UTF-8</span></a><a href="/guides/srt-vs-vtt-vs-ass.html">SRT vs VTT vs ASS: which subtitle format should you use?<span>Subtitle formats all store the same basic thing, text with a start and end time, but they differ in styling, positioning and where they&#x27;re accepted.</span></a><a href="/guides/how-to-sync-subtitles.html">How to fix subtitles that are out of sync<span>Out-of-sync subtitles come in two kinds, and each needs a different fix.</span></a></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-final">
+      <div class="wrap">
+        <h2>Edit subtitles in your browser</h2>
+        <p>Time cues on the waveform, fix sync and check for errors. Free, no account, nothing uploaded.</p>
+        <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/guides/">Guides &amp; tools</a>
+      <a href="/convert/">Subtitle converter</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

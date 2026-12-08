@@ -1,0 +1,13 @@
+{
+  "name": "SRT Creator",
+  "short_name": "SRT Creator",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "start_url": "/home",
+  "display": "browser",
+  "theme_color": "#FAFAF8",
+  "background_color": "#FAFAF8"
+}

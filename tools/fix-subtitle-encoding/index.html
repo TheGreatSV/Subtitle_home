@@ -14,7 +14,11 @@
 <meta property="og:url" content="https://www.srtcreator.com/tools/fix-subtitle-encoding/">
 <meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/x-icon" href="/vector/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="google-adsense-account" content="ca-pub-4244969979682175">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244969979682175" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/convert.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fix subtitle encoding", "url": "https://www.srtcreator.com/tools/fix-subtitle-encoding/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Subtitles showing Ã©, Ð¿Ñ€Ð¸, Ïðèâåò or ? instead of letters? Detect the right encoding (Arabic, Cyrillic, Chinese, Greek, Turkish and more) and save as UTF-8. Free, private.", "publisher": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What encoding should subtitle files use?", "acceptedAnswer": {"@type": "Answer", "text": "UTF-8. It covers every language, and every modern player, TV, streaming site and editor supports it. That's why this tool always saves UTF-8, whichever encoding the original file used."}}, {"@type": "Question", "name": "My subtitles look fine on my computer but not on my TV. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Many TVs and media boxes only recognise UTF-8 when the file starts with a byte-order mark (BOM). Keep Add UTF-8 BOM ticked when you download. It's on by default on this page."}}, {"@type": "Question", "name": "How do I fix the encoding in VLC instead?", "acceptedAnswer": {"@type": "Answer", "text": "In VLC, go to Tools → Preferences → Subtitles / OSD and set Default encoding to your language. That only affects VLC on that computer, though. Fixing the file here works in every player."}}, {"@type": "Question", "name": "The text is still wrong with every encoding. What now?", "acceptedAnswer": {"@type": "Answer", "text": "The file may have been damaged by an earlier wrong conversion, with letters already replaced by ?, or it may use an old non-Unicode font for Indian scripts. In both cases the original letters are no longer in the file, so try to find another copy of the subtitles."}}, {"@type": "Question", "name": "Is my subtitle file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs entirely inside your browser using JavaScript. Your file is never sent to a server, so it's safe for unreleased or confidential videos, and it works even if your connection drops after the page loads."}}]}</script>
@@ -36,8 +40,8 @@
     <nav class="links" aria-label="Main">
       <a href="/home">Home</a>
       <a href="/convert/">Converter</a>
-      <a href="/home#guides">Guides</a>
-      <a href="#faq">FAQ</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about.html">About</a>
       <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
     </nav>
   </div>
@@ -130,6 +134,7 @@
 
   <h2>Malayalam, Hindi, Tamil and other Indian languages</h2>
   <p>Subtitles in Indian scripts are normally already UTF-8, so if they look broken, the usual cause is the player's font or settings rather than the file. Save the file here with <b>Add UTF-8 BOM</b> ticked, which helps TVs and older players recognise it. Very old Malayalam or Tamil subtitles typed with ASCII-based fonts (where the file shows English letters like <code>aebmfw</code>) aren't an encoding problem: they need a font converter to become Unicode, which this tool doesn't do.</p>
+  <p>For more on how to read the garbled text and what can and can't be recovered, see <a href="/guides/fix-garbled-subtitle-characters.html">why subtitles show strange characters</a>.</p>
 </section>
   </div>
 
@@ -161,6 +166,7 @@
     <p>© 2026 SRT Creator. Converted in your browser, nothing is uploaded.</p>
     <div class="footer-links">
       <a href="/home">Home</a>
+      <a href="/guides/">Guides &amp; tools</a>
       <a href="/convert/">Subtitle converter</a>
       <a href="/tools/shift-subtitles/">Shift subtitles</a>
       <a href="/tools/fix-subtitle-encoding/">Fix encoding</a>

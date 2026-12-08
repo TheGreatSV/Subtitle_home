@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRT vs VTT vs ASS vs SBV: Which Subtitle Format Should You Use? — SRT Creator</title>
+<meta name="description" content="A clear comparison of SRT, WebVTT, ASS/SSA and SBV subtitle formats: what each looks like, what it supports, which players and sites accept it, and when to convert.">
+<link rel="canonical" href="https://www.srtcreator.com/guides/srt-vs-vtt-vs-ass.html">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="SRT vs VTT vs ASS: which subtitle format should you use?">
+<meta property="og:description" content="A clear comparison of SRT, WebVTT, ASS/SSA and SBV subtitle formats: what each looks like, what it supports, which players and sites accept it, and when to convert.">
+<meta property="og:url" content="https://www.srtcreator.com/guides/srt-vs-vtt-vs-ass.html">
+<meta property="og:site_name" content="SRT Creator">
+<meta property="og:image" content="https://www.srtcreator.com/vector/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="google-adsense-account" content="ca-pub-4244969979682175">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244969979682175" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SRT vs VTT vs ASS: which subtitle format should you use?", "description": "A clear comparison of SRT, WebVTT, ASS/SSA and SBV subtitle formats: what each looks like, what it supports, which players and sites accept it, and when to convert.", "author": {"@type": "Organization", "name": "SRT Creator", "url": "https://www.srtcreator.com/about.html"}, "publisher": {"@type": "Organization", "name": "SRT Creator", "logo": {"@type": "ImageObject", "url": "https://www.srtcreator.com/icon-512.png"}}, "mainEntityOfPage": "https://www.srtcreator.com/guides/srt-vs-vtt-vs-ass.html", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "image": "https://www.srtcreator.com/vector/cover.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is VTT better than SRT?", "acceptedAnswer": {"@type": "Answer", "text": "For a website, yes, because browsers only support VTT. For everything else SRT is the safer choice, because more devices and programs accept it."}}, {"@type": "Question", "name": "Can I just rename .srt to .vtt?", "acceptedAnswer": {"@type": "Answer", "text": "No. A VTT file needs the WEBVTT header, and the milliseconds must use a dot instead of a comma. Renaming without changing those makes the file fail to load in browsers."}}, {"@type": "Question", "name": "Which format does YouTube accept?", "acceptedAnswer": {"@type": "Answer", "text": "YouTube accepts SRT, WebVTT and SBV among others. SRT is the simplest choice for uploading."}}, {"@type": "Question", "name": "Why does my ASS file look plain after converting to SRT?", "acceptedAnswer": {"@type": "Answer", "text": "SRT can't store fonts, colours or exact positions, so a converter has to drop them. Keep the ASS file if you want to play it with its styling in a player like VLC or mpv."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SRT Creator", "item": "https://www.srtcreator.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.srtcreator.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "SRT vs VTT vs ASS: which subtitle format should you use?", "item": "https://www.srtcreator.com/guides/srt-vs-vtt-vs-ass.html"}]}</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-412154504"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-412154504');
+</script>
+
+<style>
+  :root{
+    --bg:        #FAFAF8;
+    --surface:   #F1F0EC;
+    --ink:       #1B1C1E;
+    --ink-soft:  #55585E;
+    --line:      #DEDCD5;
+    --accent:    #24506E;
+    --accent-ink:#FFFFFF;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    --radius: 3px;
+    --max: 1120px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height:1.6;
+    -webkit-font-smoothing: antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  a{ color: var(--accent); }
+  .wrap{ max-width: var(--max); margin:0 auto; padding: 0 24px; }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+
+  header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: saturate(140%) blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo{
+    font-family: var(--mono); font-size:15px; font-weight:600; letter-spacing:-0.02em;
+    text-decoration:none; color: var(--ink); display:flex; align-items:center; gap:6px;
+  }
+  .logo .bracket{ color: var(--ink-soft); font-weight:400; }
+  nav.links{ display:flex; align-items:center; gap:4px; }
+  nav.links a{
+    text-decoration:none; font-size:14px; color: var(--ink-soft);
+    padding: 8px 12px; border-radius: var(--radius);
+  }
+  nav.links a:hover{ color: var(--ink); background: var(--surface); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--accent); color: var(--accent-ink) !important;
+    font-size:14px; font-weight:600; padding: 9px 16px; border-radius: var(--radius);
+    text-decoration:none; border:1px solid var(--accent);
+    transition: background-color .15s ease;
+  }
+  .btn:hover{ background:#1c3f57; color: var(--accent-ink); }
+
+  main{ flex:1; }
+
+  .article-head{ padding: 56px 0 36px; border-bottom: 1px solid var(--line); }
+  .breadcrumb{ font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-bottom: 18px; }
+  .breadcrumb a{ color: var(--ink-soft); text-decoration:none; }
+  .breadcrumb a:hover{ color: var(--accent); }
+  .eyebrow{
+    font-family: var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:16px;
+  }
+  .eyebrow::before{ content:""; width:6px; height:6px; background: var(--accent); border-radius:50%; }
+  h1{ font-size: clamp(28px, 4vw, 42px); letter-spacing:-0.02em; margin:0 0 16px; max-width: 22ch; }
+  .article-meta{ display:flex; gap: 16px; flex-wrap:wrap; font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); }
+  .article-lede{ font-size: 17px; color: var(--ink-soft); max-width: 62ch; margin: 18px 0 0; }
+
+  .article-body{ padding: 44px 0 20px; }
+  .article-grid{ display:grid; grid-template-columns: 200px 1fr; gap: 48px; align-items:start; }
+
+  .toc{ position: sticky; top: 84px; border-left: 1px solid var(--line); padding-left: 16px; }
+  .toc .label{
+    font-family: var(--mono); font-size:11px; color: var(--ink-soft);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;
+  }
+  .toc ul{ list-style:none; margin:0; padding:0; }
+  .toc li{ margin-bottom: 10px; }
+  .toc a{ color: var(--ink-soft); text-decoration:none; font-size: 13px; }
+  .toc a:hover{ color: var(--accent); }
+
+  .prose{ max-width: 72ch; }
+  .prose h2{ font-size: clamp(20px, 2.2vw, 25px); letter-spacing:-0.015em; margin: 40px 0 14px; scroll-margin-top: 84px; }
+  .prose h2:first-child{ margin-top: 0; }
+  .prose h3{ font-size: 17px; margin: 26px 0 10px; color: var(--accent); }
+  .prose p{ font-size: 15.5px; color: var(--ink); margin: 0 0 16px; }
+  .prose ul, .prose ol{ margin: 0 0 16px; padding-left: 22px; }
+  .prose li{ font-size: 15.5px; margin-bottom: 8px; }
+  .prose strong{ color: var(--ink); }
+  .prose code{
+    font-family: var(--mono); font-size: 13.5px; background: var(--surface);
+    padding: 2px 5px; border-radius: var(--radius); color: var(--ink);
+  }
+
+  .callout{
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; margin: 24px 0;
+  }
+  .callout .k{
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    text-transform: uppercase; letter-spacing:.06em; margin-bottom: 8px;
+  }
+  .callout p{ margin:0; font-size:14.5px; color: var(--ink-soft); }
+  .callout p + p{ margin-top: 8px; }
+
+  .code-block{
+    background: var(--ink); color: #d7d8da; border-radius: var(--radius);
+    padding: 16px 18px; font-family: var(--mono); font-size: 13px; line-height:1.7;
+    overflow-x: auto; margin: 20px 0;
+  }
+  .code-block .tc{ color: #7fb3d5; }
+  .code-block .bad{ color: #ff8b88; }
+  .code-block .ok{ color: #8fd19e; }
+
+  .inline-cta{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; margin: 32px 0;
+  }
+  .inline-cta p{ margin:0; font-size:14.5px; color: var(--ink-soft); max-width:44ch; }
+  .inline-cta strong{ color: var(--ink); }
+
+  .cta-final{ text-align:center; padding: 72px 0 84px; border-top: 1px solid var(--line); }
+  .cta-final h2{ font-size: clamp(22px,2.6vw,28px); margin: 0 0 12px; letter-spacing:-0.015em; }
+  .cta-final p{ color: var(--ink-soft); margin: 0 0 26px; }
+
+  footer{ padding: 32px 0 40px; border-top: 1px solid var(--line); }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-row p{ font-size:13px; color: var(--ink-soft); margin:0; }
+  .footer-links{ display:flex; gap:18px; }
+  .footer-links a{ font-size:13px; color: var(--ink-soft); text-decoration:none; }
+  .footer-links a:hover{ color: var(--ink); }
+
+  @media (max-width: 860px){
+    .article-grid{ grid-template-columns: 1fr; }
+    .toc{ position:static; border-left:none; border-bottom:1px solid var(--line); padding-left:0; padding-bottom:20px; margin-bottom: 8px; }
+    .toc ul{ display:flex; flex-wrap:wrap; gap: 6px 16px; }
+    nav.links a:not(.always-show){ display:none; }
+  }
+  @media (max-width: 480px){
+    .inline-cta{ flex-direction:column; align-items:flex-start; }
+  }
+
+  .tbl{ width:100%; border-collapse:collapse; margin: 20px 0 24px; font-size:14.5px; }
+  .tbl th, .tbl td{ text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+  .tbl th{ font-family: var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color: var(--ink-soft); font-weight:600; background: var(--surface); }
+  .tbl td:first-child{ font-weight:600; white-space:nowrap; }
+  .tbl-wrap{ overflow-x:auto; }
+  figure{ margin: 24px 0 28px; }
+  figure svg{ width:100%; height:auto; display:block; background:#fff; border:1px solid var(--line); border-radius: var(--radius); }
+  figcaption{ font-size:13.5px; color: var(--ink-soft); margin-top:10px; }
+  .prose ol li, .prose ul li{ padding-left:2px; }
+  .faq details{ border-bottom:1px solid var(--line); padding:12px 0; }
+  .faq summary{ cursor:pointer; font-weight:600; font-size:15.5px; }
+  .faq details p{ margin:10px 0 0; color: var(--ink-soft); }
+  .related-guides{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:12px; }
+  .related-guides a{ display:block; padding:14px 16px; border:1px solid var(--line); border-radius: var(--radius); background:#fff; text-decoration:none; color: var(--ink); font-weight:600; font-size:14.5px; }
+  .related-guides a span{ display:block; font-weight:400; color: var(--ink-soft); font-size:13px; margin-top:4px; }
+  .related-guides a:hover{ border-color: var(--accent); }
+  .footer-links{ flex-wrap:wrap; }
+  @media (max-width:600px){ .related-guides{ grid-template-columns:1fr; } }
+  .prose{ min-width:0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/home" class="logo"><span class="bracket">[</span>SRT Creator<span class="bracket">]</span></a>
+    <nav class="links">
+      <a href="/home">Home</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="https://creator.srtcreator.com" class="btn always-show">Open Editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article>
+    <section class="article-head">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="/home">Home</a> / <a href="/guides/">Guides</a> / SRT vs VTT vs ASS: which subtitle format should you use?</div>
+        <div class="eyebrow">Guide · Formats</div>
+        <h1>SRT vs VTT vs ASS: which subtitle format should you use?</h1>
+        <p class="article-lede">Subtitle formats all store the same basic thing, text with a start and end time, but they differ in styling, positioning and where they're accepted. Here's what each one is for, and how to pick.</p>
+        <div class="article-meta">
+          <span>8 min read</span>
+          <span>Updated December 2026</span>
+          <span>By the SRT Creator team</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-body">
+      <div class="wrap article-grid">
+        <nav class="toc" aria-label="On this page">
+          <div class="label">On this page</div>
+          <ul><li><a href="#short">The short answer</a></li><li><a href="#srt">SRT</a></li><li><a href="#vtt">WebVTT</a></li><li><a href="#ass">ASS / SSA</a></li><li><a href="#sbv">SBV</a></li><li><a href="#compare">Side by side</a></li><li><a href="#convert">Converting safely</a></li><li><a href="#faq">FAQ</a></li></ul>
+        </nav>
+
+        <div class="prose">
+
+<section id="short">
+<h2>The short answer</h2>
+<ul>
+<li><strong>Use SRT</strong> unless you have a reason not to. It's the most widely accepted format: desktop players, TVs, phones, video editors and video sites all read it.</li>
+<li><strong>Use WebVTT (.vtt)</strong> for video on your own website. It's the only format browsers support natively through the HTML <code>&lt;track&gt;</code> element.</li>
+<li><strong>Use ASS</strong> when the look matters: fonts, colours, outlines, signs placed on screen, or karaoke effects. It's the standard for anime fansubs and styled releases.</li>
+<li><strong>SBV</strong> is YouTube's older caption format. You'll mostly meet it when downloading captions from YouTube Studio, and you'll usually want to convert it.</li>
+</ul>
+</section>
+
+<section id="srt">
+<h2>SRT (SubRip)</h2>
+<p>SRT is a plain-text format with numbered blocks. Each block has a number, a time range, one or more lines of text and a blank line:</p>
+<div class="code-block">1<br><span class="tc">00:00:01,000 --&gt; 00:00:03,500</span><br>Where are we going?<br><br>2<br><span class="tc">00:00:04,000 --&gt; 00:00:06,200</span><br>&lt;i&gt;Somewhere quiet.&lt;/i&gt;</div>
+<p>Times use hours, minutes, seconds and milliseconds, with a <strong>comma</strong> before the milliseconds. Most players also understand a few simple tags: <code>&lt;i&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;u&gt;</code> and sometimes <code>&lt;font color&gt;</code>, plus <code>{\an8}</code> to move a line to the top of the screen. Anything more than that isn't reliably supported.</p>
+<p><strong>Strengths:</strong> supported almost everywhere and easy to read and edit in any text editor. <strong>Limits:</strong> no real styling or positioning, and no standard way to say which text encoding the file uses, which is why old SRT files often show <a href="/guides/fix-garbled-subtitle-characters.html">garbled characters</a>.</p>
+<p>Our guide to <a href="/guides/how-to-create-srt-file-from-scratch.html">creating an SRT file from scratch</a> covers the format in detail.</p>
+</section>
+
+<section id="vtt">
+<h2>WebVTT (.vtt)</h2>
+<p>WebVTT was designed for the web and looks a lot like SRT, with three visible differences: the file starts with <code>WEBVTT</code>, the milliseconds use a <strong>dot</strong>, and cue numbers are optional.</p>
+<div class="code-block">WEBVTT<br><br><span class="tc">00:00:01.000 --&gt; 00:00:03.500</span> line:10%<br>Where are we going?<br><br><span class="tc">00:00:04.000 --&gt; 00:00:06.200</span><br>&lt;v Maya&gt;Somewhere quiet.</div>
+<p>It adds features SRT lacks: cue settings that place a line on screen (<code>line</code>, <code>position</code>, <code>align</code>), speaker tags like <code>&lt;v Maya&gt;</code>, comment blocks, and styling with CSS through the <code>::cue</code> selector. Browsers only load subtitles from a <code>&lt;track&gt;</code> element when they're in WebVTT, so it's the format for HTML5 video, and most online video platforms accept it too.</p>
+<p><strong>Strengths:</strong> native in browsers, always UTF-8, positioning and styling. <strong>Limits:</strong> some older TVs, set-top boxes and editing programs don't read it, and how much styling is shown depends on the player.</p>
+</section>
+
+<section id="ass">
+<h2>ASS / SSA (Advanced SubStation Alpha)</h2>
+<p>ASS is a much richer format. A file has a header with the video resolution, a list of named <strong>styles</strong> (font, size, colours, outline, shadow, margins, position), and then one <code>Dialogue</code> line per subtitle:</p>
+<div class="code-block">[V4+ Styles]<br>Style: Default,Arial,48,&amp;H00FFFFFF,...<br>Style: Sign,Georgia,40,&amp;H0000FFFF,...<br><br>[Events]<br>Dialogue: 0,<span class="tc">0:00:01.00,0:00:03.50</span>,Default,,0,0,0,,Where are we going?<br>Dialogue: 0,<span class="tc">0:00:04.00,0:00:06.20</span>,Sign,,0,0,0,,{\pos(640,80)}EXIT</div>
+<p>Inline override tags in curly braces change things for a single line: <code>{\i1}</code> for italics, <code>{\pos(x,y)}</code> to place text exactly, <code>{\fad(200,200)}</code> to fade, and <code>{\k}</code> tags for karaoke timing. Times are in hundredths of a second. SSA is the older version of the same format; ASS replaced it, and most tools read both.</p>
+<p><strong>Strengths:</strong> full control of how subtitles look, several lines on screen at once, signs and song lyrics. <strong>Limits:</strong> needs a player with a proper ASS renderer (VLC, mpv, MPC-HC and Plex or Jellyfin with the right settings do; many TVs and websites don't), and the file is hard to edit by hand.</p>
+</section>
+
+<section id="sbv">
+<h2>SBV (YouTube)</h2>
+<p>SBV is the simple format YouTube used for captions. Each block has a time range on one line, with start and end separated by a comma, then the text:</p>
+<div class="code-block"><span class="tc">0:00:01.000,0:00:03.500</span><br>Where are we going?<br><br><span class="tc">0:00:04.000,0:00:06.200</span><br>Somewhere quiet.</div>
+<p>It has no styling at all. YouTube still accepts it, but almost nothing else does, so if you've downloaded SBV captions to use elsewhere, <a href="/convert/sbv-to-srt/">convert them to SRT</a>.</p>
+</section>
+
+<section id="compare">
+<h2>Side by side</h2>
+<div class="tbl-wrap"><table class="tbl">
+<thead><tr><th></th><th>SRT</th><th>WebVTT</th><th>ASS / SSA</th><th>SBV</th></tr></thead>
+<tbody>
+<tr><td>Time format</td><td><code>00:00:01,000</code></td><td><code>00:00:01.000</code></td><td><code>0:00:01.00</code></td><td><code>0:00:01.000</code></td></tr>
+<tr><td>Styling</td><td>Basic tags</td><td>CSS via <code>::cue</code></td><td>Full: fonts, colours, effects</td><td>None</td></tr>
+<tr><td>Positioning</td><td><code>{\an8}</code> in many players</td><td>Cue settings</td><td>Exact, per line</td><td>None</td></tr>
+<tr><td>Encoding</td><td>Not specified</td><td>Always UTF-8</td><td>Usually UTF-8</td><td>UTF-8</td></tr>
+<tr><td>Web browsers</td><td>No</td><td>Yes, native</td><td>No</td><td>No</td></tr>
+<tr><td>Desktop players</td><td>Yes</td><td>Most</td><td>VLC, mpv, MPC-HC</td><td>Rarely</td></tr>
+<tr><td>TVs and boxes</td><td>Almost all</td><td>Some</td><td>Some</td><td>Rarely</td></tr>
+<tr><td>Best for</td><td>Sharing, TVs, editors</td><td>Websites, online video</td><td>Styled subtitles, anime</td><td>YouTube only</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="convert">
+<h2>Converting between formats safely</h2>
+<p>Converting <em>up</em> (SRT to VTT, SBV to SRT) never loses anything, because the target format can hold everything the source had. Converting <em>down</em> loses what the target can't hold:</p>
+<ul>
+<li><strong>ASS to SRT</strong> keeps the text, timing, italics and bold, and a top-of-screen position, but drops fonts, colours, exact positions and effects. Lines that ASS drew in two places at the same time may end up as two overlapping SRT subtitles.</li>
+<li><strong>VTT to SRT</strong> drops cue settings, speaker tags and CSS styling, and keeps the rest.</li>
+<li><strong>Anything to plain text</strong> drops all timing. Useful for a transcript, not for playback.</li>
+</ul>
+<p>Keep the original file, especially an ASS one, in case you need the styling later. The free converters handle the details (time formats, tags, line breaks) for you:</p>
+<div class="inline-cta"><p><strong>Convert SRT, VTT, ASS and SBV.</strong> Uses the same parser as the editor. Nothing is uploaded.</p><a href="/convert/" class="btn">Open the converter →</a></div>
+</section>
+
+          <section id="faq">
+            <h2>Frequently asked questions</h2>
+            <div class="faq"><details><summary>Is VTT better than SRT?</summary><p>For a website, yes, because browsers only support VTT. For everything else SRT is the safer choice, because more devices and programs accept it.</p></details><details><summary>Can I just rename .srt to .vtt?</summary><p>No. A VTT file needs the WEBVTT header, and the milliseconds must use a dot instead of a comma. Renaming without changing those makes the file fail to load in browsers.</p></details><details><summary>Which format does YouTube accept?</summary><p>YouTube accepts SRT, WebVTT and SBV among others. SRT is the simplest choice for uploading.</p></details><details><summary>Why does my ASS file look plain after converting to SRT?</summary><p>SRT can't store fonts, colours or exact positions, so a converter has to drop them. Keep the ASS file if you want to play it with its styling in a player like VLC or mpv.</p></details></div>
+          </section>
+
+          <section>
+            <h2>Related</h2>
+            <div class="related-guides"><a href="/convert/">Subtitle converter<span>SRT, VTT, ASS, SBV and plain text</span></a><a href="/guides/how-to-create-srt-file-from-scratch.html">How to create an SRT file from scratch<span>The format, cue by cue, and the timing rules</span></a><a href="/guides/fix-garbled-subtitle-characters.html">Why subtitles show strange characters, and how to fix them<span>When subtitles show Ã©, â€™ or Ïðèâåò instead of real letters, the text isn&#x27;t damaged: it&#x27;s being read with the wrong character encoding.</span></a></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-final">
+      <div class="wrap">
+        <h2>Edit subtitles in your browser</h2>
+        <p>Time cues on the waveform, fix sync and check for errors. Free, no account, nothing uploaded.</p>
+        <a href="https://creator.srtcreator.com" class="btn">Open SRT Creator →</a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p>© 2026 SRT Creator. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="/home">Home</a>
+      <a href="/guides/">Guides &amp; tools</a>
+      <a href="/convert/">Subtitle converter</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
